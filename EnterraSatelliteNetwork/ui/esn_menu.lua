@@ -163,7 +163,10 @@ local function readNetworkSnapshot()
   end
 
   table.sort(result.sectors, function(a, b)
-    if a.covered ~= b.covered then return not a.covered end
+    if a.radarCoverage ~= b.radarCoverage then return a.radarCoverage < b.radarCoverage end
+    local aStationCoverage = a.tradeStations > 0 and (a.coveredStations / a.tradeStations) or 1
+    local bStationCoverage = b.tradeStations > 0 and (b.coveredStations / b.tradeStations) or 1
+    if aStationCoverage ~= bStationCoverage then return aStationCoverage < bStationCoverage end
     return string.lower(a.name) < string.lower(b.name)
   end)
   return result
