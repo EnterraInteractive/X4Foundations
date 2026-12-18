@@ -16,7 +16,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile, plus loss alerts when a satellite or resource probe is destroyed; network alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships, plus a manual refresh action.
-- Records player satellite and resource-probe launches through Mission Director events (save totals begin when the extension is installed; they are not retroactive).
+- Records player satellite/resource-probe launches and losses through Mission Director events (save totals begin when the extension is installed; they are not retroactive).
 - Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, obtains collision-safe deployment positions, and deploys only where coverage is missing. Empty sectors receive a central sensor. Expiring shared target reservations prevent multiple assigned ships from racing to deploy at the same gap. The order requests normal X4 resupply when stock is empty.
@@ -45,7 +45,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, the selected-ware resource-survey order, hostile-attack alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
+The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, the selected-ware resource-survey order, hostile-detection, attack, and deployable-loss alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
 
 ## Installation
 
