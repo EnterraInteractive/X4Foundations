@@ -227,6 +227,7 @@ function menu.createFrame()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
   end
   addTextRow(tableWidget, " ", false)
+  addTextRow(tableWidget, "Ship orders: Maintain Satellite Network  |  Survey Resource Fields (choose a ware)", false)
 
   local snapshot = menu.snapshot
   if not snapshot then
