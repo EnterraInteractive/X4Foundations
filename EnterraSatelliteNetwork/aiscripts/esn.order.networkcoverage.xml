@@ -29,11 +29,13 @@
   <attention min="unknown">
     <actions>
       <set_value name="$category" exact="deployablecategory.satellite"/>
-      <label name="NETWORK_CYCLE"/>
-
       <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
         <resume label="FINISH"/>
       </do_if>
+      <do_if value="@this.assignedcontrolled.order.isinfinite">
+        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
+      </do_if>
+      <label name="NETWORK_CYCLE"/>
 
       <!-- Ask X4's normal resupply system for satellite stock before searching for work. -->
       <do_if value="not global.$ESN_Settings.$automationEnabled">
@@ -270,9 +272,6 @@
       </do_if>
 
       <launch_satellite object="this.assignedcontrolled" category="$category" name="$newSatellite"/>
-      <do_if value="@this.assignedcontrolled.order.isinfinite">
-        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
-      </do_if>
 
       <set_value name="$deploymentWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_SATELLITE_OPERATIONAL"/>
