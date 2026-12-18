@@ -157,8 +157,15 @@ jobs:
               'name="minrating"',
               'minrating="$minrating"',
               'find_closest_resource',
-              'onlyundetected="true"',
-              'ignoredangerousregions="true"',
+              'find_sector',
+              'yieldrating.{$ware}',
+              'bestSectorRating',
+              'class.resourceprobe',
+              'useundiscovered="true"',
+              'bestyieldrating.{$ware}',
+              'get_zone_at_position',
+              'position value="$safeResourcePosition"',
+              'input_param name="max" value="15"',
               'launch_resourceprobe',
               'WAIT_FOR_PROBE_OPERATIONAL',
               'WAIT_FOR_RESOURCE_DETECTION',
@@ -171,6 +178,10 @@ jobs:
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
+          unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions=", "resourcearea="]
+          present_unsupported = [feature for feature in unsupported_resource_args if feature in resource_order_text]
+          if present_unsupported:
+              raise SystemExit(f"Unsupported resource-search attributes remain: {present_unsupported}")
           satellite_order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
           if satellite_order_text.count("set_order_syncpoint_reached") != 1 or resource_order_text.count("set_order_syncpoint_reached") != 1:
               raise SystemExit("Each infinite fleet order must signal its syncpoint exactly once at startup")
