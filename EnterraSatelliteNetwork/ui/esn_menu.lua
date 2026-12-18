@@ -126,6 +126,7 @@ local function readNetworkSnapshot()
 
   local result = {
     known = tonumber(data.knownSectorCount) or 0,
+    averageRadarCoverage = tonumber(data.averageRadarCoverage) or 0,
     covered = tonumber(data.coveredSectorCount) or 0,
     uncovered = tonumber(data.uncoveredSectorCount) or 0,
     satellites = tonumber(data.satelliteCount) or 0,
@@ -145,6 +146,7 @@ local function readNetworkSnapshot()
       stations = tonumber(sector.stationCount) or 0,
       tradeStations = tonumber(sector.tradeStationCount) or 0,
       coveredStations = tonumber(sector.coveredStationCount) or 0,
+      radarCoverage = tonumber(sector.sectorRadarCoverage) or 0,
       satellites = tonumber(sector.satelliteCount) or 0,
       probes = tonumber(sector.resourceProbeCount) or 0,
       covered = asBoolean(sector.hasSatelliteCoverage),
@@ -233,6 +235,7 @@ function menu.createFrame()
   else
     addTextRow(tableWidget, string.format("Known sectors: %d    Sectors with satellite: %d    Without satellite: %d",
       snapshot.known, snapshot.covered, snapshot.uncovered), false)
+    addTextRow(tableWidget, string.format("Average 50 km core-area satellite coverage: %.1f%%", snapshot.averageRadarCoverage), false)
     addTextRow(tableWidget, string.format("Functional satellites: %d    Known stations: %d",
       snapshot.satellites, snapshot.knownStations), false)
     addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
@@ -242,14 +245,14 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Recorded launches in this save: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Radar     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
+    addTextRow(tableWidget, "50 km core     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
       local status = sector.covered and "HAS SAT" or "NO SAT"
       local probeStatus = sector.surveyed and "ACTIVE" or "—"
       local ratings = string.format("Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f  Best probe %.1f",
         sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane, sector.bestProbeRating)
-      addTextRow(tableWidget, string.format("%-8s  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
-        status, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
+      addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
+        sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
   end
 
