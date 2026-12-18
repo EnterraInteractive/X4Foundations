@@ -248,11 +248,10 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Known sectors: %d    With operational satellites: %d    Without satellites: %d",
       snapshot.known, snapshot.covered, snapshot.uncovered), false)
     addTextRow(tableWidget, string.format("Average 50 km core-area satellite coverage: %.1f%%", snapshot.averageRadarCoverage), false)
-    addTextRow(tableWidget, string.format("Operational satellites: %d    Known stations: %d",
-      snapshot.satellites, snapshot.knownStations), false)
+    addTextRow(tableWidget, string.format("Known stations: %d", snapshot.knownStations), false)
     addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
-    addTextRow(tableWidget, string.format("Operational satellites: %d    Non-operational: %d    Operational resource probes: %d in %d sectors    Non-operational: %d",
+    addTextRow(tableWidget, string.format("Operational satellites: %d    Inactive satellites: %d    Operational resource probes: %d in %d sectors    Inactive probes: %d",
       snapshot.satellites, snapshot.inactiveSatellites, snapshot.probes, snapshot.probeSectors, snapshot.inactiveProbes), false)
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
