@@ -132,6 +132,7 @@ local function readNetworkSnapshot()
     covered = tonumber(data.coveredSectorCount) or 0,
     uncovered = tonumber(data.uncoveredSectorCount) or 0,
     satellites = tonumber(data.satelliteCount) or 0,
+    inactiveSatellites = tonumber(data.nonOperationalSatelliteCount) or 0,
     probeSectors = tonumber(data.sectorsWithResourceProbes) or 0,
     probes = tonumber(data.resourceProbeCount) or 0,
     inactiveProbes = tonumber(data.nonOperationalResourceProbeCount) or 0,
@@ -153,6 +154,7 @@ local function readNetworkSnapshot()
       coveredStations = tonumber(sector.coveredStationCount) or 0,
       radarCoverage = tonumber(sector.sectorRadarCoverage) or 0,
       satellites = tonumber(sector.satelliteCount) or 0,
+      inactiveSatellites = tonumber(sector.nonOperationalSatelliteCount) or 0,
       probes = tonumber(sector.resourceProbeCount) or 0,
       inactiveProbes = tonumber(sector.nonOperationalResourceProbeCount) or 0,
       hasInactiveProbe = asBoolean(sector.hasNonOperationalResourceProbe),
@@ -250,12 +252,12 @@ function menu.createFrame()
       snapshot.satellites, snapshot.knownStations), false)
     addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
-    addTextRow(tableWidget, string.format("Operational resource probes: %d in %d sectors    Non-operational: %d",
-      snapshot.probes, snapshot.probeSectors, snapshot.inactiveProbes), false)
+    addTextRow(tableWidget, string.format("Operational satellites: %d    Non-operational: %d    Operational resource probes: %d in %d sectors    Non-operational: %d",
+      snapshot.satellites, snapshot.inactiveSatellites, snapshot.probes, snapshot.probeSectors, snapshot.inactiveProbes), false)
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites     Probes active/inactive     Best yield reported by operational probes", false)
+    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites active/inactive     Probes active/inactive     Best yield reported by operational probes", false)
     for _, sector in ipairs(snapshot.sectors) do
       local ratings
       if sector.surveyed then
@@ -267,8 +269,8 @@ function menu.createFrame()
       else
         ratings = "Resource data undiscovered — no probe"
       end
-      addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d/%d   %s",
-        sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, sector.inactiveProbes, ratings), false)
+      addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d/%d         %3d/%d   %s",
+        sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.inactiveSatellites, sector.probes, sector.inactiveProbes, ratings), false)
     end
   end
 
