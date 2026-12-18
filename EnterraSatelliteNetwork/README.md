@@ -10,7 +10,8 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Maintains a shared network snapshot in the global MD namespace.
 - Performs a low-frequency audit of known sectors and functional player-owned satellites.
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
-- Counts player-owned resource probes and sectors containing them, independently of satellite radar coverage.
+- Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
+- Reports the best live probe yield rating per resource ware (ore, silicon, ice, nividium, hydrogen, helium, methane) in each known sector.
 - Publishes a per-known-sector record containing the sector component/name, functional satellite count, resource-probe count, and separate coverage flags.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
 - Publishes the launch counters and per-sector records to a native X4 management menu.
