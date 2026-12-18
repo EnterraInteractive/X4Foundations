@@ -12,7 +12,8 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
 - Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Reports the best live probe yield rating per resource ware (ore, silicon, ice, nividium, hydrogen, helium, methane) in each known sector.
-- Publishes a per-known-sector record containing the sector component/name, functional satellite count, resource-probe count, and separate coverage flags.
+- Publishes a per-known-sector record containing the sector name, known station count, functional satellite count, resource-probe count, and separate coverage flags.
+- Reports known stations in the network and in satellite-covered sectors as a trade-intelligence coverage indicator.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
 - Publishes the launch counters and per-sector records to a native X4 management menu.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
