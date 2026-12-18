@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.resourcesurvey" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Surveys undetected resource areas for the selected minable ware above the minimum yield rating. Avoids dangerous regions, deploys probes from safe positions, waits for each probe to become operational and reveal its field, and requests normal X4 resupply. Repeats until no undetected areas remain." category="trade" infinite="true" allowinloop="false">
+  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Selects known, safe sectors with the strongest yield for the chosen minable ware and no player resource probe. Travels to a resource position, deploys one probe per sector, waits for the probe reading, and requests normal X4 resupply." category="trade" infinite="true" allowinloop="false">
     <params>
       <param name="ware" type="ware" default="ware.ore" text="Resource to survey" comment="Choose the minable resource ware whose undetected resource areas should be surveyed.">
         <input_param name="isminable" value="true"/>
       </param>
-      <param name="minrating" type="number" default="0" text="Minimum yield rating" comment="Use 0 to survey all undetected fields; raise this to skip low-yield areas.">
+      <param name="minrating" type="number" default="0" text="Minimum yield rating" comment="X4 sector yield ratings range from 0 to 15. Zero includes every sector with a non-zero rating.">
         <input_param name="min" value="0"/>
-        <input_param name="max" value="100"/>
+        <input_param name="max" value="15"/>
       </param>
     </params>
     <requires>
@@ -55,17 +55,42 @@
       <set_value name="$targetposition" exact="null"/>
       <set_value name="$safeResourcePosition" exact="null"/>
       <set_value name="$targetzone" exact="null"/>
-      <set_value name="$targetResourceArea" exact="null"/>
-      <set_value name="$resourceDistance" exact="null"/>
-
-      <!-- X4 9.00 resource-area search: only choose areas not already detected by the player. -->
-      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" sector="$targetsector" position="$targetposition" resourcearea="$targetResourceArea" distance="$resourceDistance"/>
-
-      <do_if value="not $targetResourceArea or not $targetsector or not $targetposition">
+      <set_value name="$bestSectorRating" exact="-1"/>
+      <set_value name="$bestSectorDistance" exact="9999"/>
+      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true"/>
+      <create_list name="$existingProbes"/>
+      <do_for_each name="$candidateSector" in="$knownSectors">
+        <do_if value="not ($candidateSector.owner and $candidateSector.owner.mayattack.faction.player) and (not $candidateSector.hashazardousregion or $candidateSector.containsthewave or not this.assignedcontrolled.takesregiondamage) and not $candidateSector.iscontested">
+          <set_value name="$candidateRating" exact="$candidateSector.yieldrating.{$ware}"/>
+          <do_if value="$candidateRating gt 0 and $candidateRating ge $minrating">
+            <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$candidateSector" class="class.resourceprobe"/>
+            <do_if value="not $existingProbes.count">
+              <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
+              <do_if value="not $targetsector or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
+                <set_value name="$targetsector" exact="$candidateSector"/>
+                <set_value name="$bestSectorRating" exact="$candidateRating"/>
+                <set_value name="$bestSectorDistance" exact="$candidateDistance"/>
+              </do_if>
+            </do_if>
+            <clear_list list="$existingProbes"/>
+          </do_if>
+        </do_if>
+      </do_for_each>
+      <remove_value name="$knownSectors"/>
+      <remove_value name="$candidateSector"/>
+      <remove_value name="$existingProbes"/>
+      <remove_value name="$candidateRating"/>
+      <remove_value name="$candidateDistance"/>
+      <do_if value="not $targetsector">
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
-      <do_if value="not $targetsector.known or ($targetsector.owner and $targetsector.owner.mayattack.faction.player)">
+
+      <!-- Use X4's native resource locator in the selected sector. Its output is a sector and a position. -->
+      <find_closest_resource sector="$resourceSector" position="$targetposition" ware="$ware" refobject="$targetsector" minrating="$minrating" useundiscovered="true">
+        <refposition value="$targetsector.coreposition" object="$targetsector" max="$targetsector.coresize / 4m"/>
+      </find_closest_resource>
+      <do_if value="not $resourceSector or $resourceSector != $targetsector or not $targetposition">
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -106,7 +131,8 @@
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetposition"/>
-        <remove_value name="$targetResourceArea"/>
+    <remove_value name="$resourceSector"/>
+      <remove_value name="$resourceSector"/>
         <remove_value name="$reservationKey"/>
         <remove_value name="$safeResourcePosition"/>
         <remove_value name="$targetzone"/>
@@ -123,8 +149,7 @@
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetposition"/>
-        <remove_value name="$targetResourceArea"/>
-        <remove_value name="$reservationKey"/>
+          <remove_value name="$reservationKey"/>
         <remove_value name="$safeResourcePosition"/>
         <remove_value name="$targetzone"/>
         <wait exact="60s"/>
@@ -137,14 +162,16 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- Another probe may have revealed the area while this ship was travelling. -->
-      <set_value name="$currentResourceArea" exact="null"/>
-      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
-      <do_if value="$currentResourceArea != $targetResourceArea">
+      <!-- A different ship may have deployed a probe during travel; recheck before spending stock. -->
+      <create_list name="$existingProbes"/>
+      <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$targetsector" class="class.resourceprobe"/>
+      <do_if value="$existingProbes.count">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <clear_list list="$existingProbes"/>
         <wait exact="5s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
+      <clear_list list="$existingProbes"/>
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
@@ -168,38 +195,20 @@
         <remove_value name="$targetposition"/>
         <remove_value name="$targetResourceArea"/>
         <remove_value name="$reservationKey"/>
-        <remove_value name="$currentResourceArea"/>
-        <remove_value name="$currentResourcePosition"/>
         <remove_value name="$safeResourcePosition"/>
         <remove_value name="$targetzone"/>
         <remove_value name="$probeWaitUntil"/>
+    <remove_value name="$probeReadingWaitUntil"/>
+      <remove_value name="$probeReadingWaitUntil"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- Wait for the operational probe to reveal its field before searching again; this prevents duplicate deployment. -->
+      <!-- Give the operational probe time to publish its 9.0 best-yield reading. -->
+      <set_value name="$probeReadingWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_RESOURCE_DETECTION"/>
-      <wait exact="5s"/>
-      <set_value name="$currentResourceArea" exact="null"/>
-      <set_value name="$currentResourcePosition" exact="null"/>
-      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
-      <do_if value="$currentResourceArea == $targetResourceArea">
-        <do_if value="not $newProbe or not $newProbe.exists">
-          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
-          <remove_value name="$newProbe"/>
-          <remove_value name="$targetsector"/>
-          <remove_value name="$targetposition"/>
-          <remove_value name="$targetResourceArea"/>
-          <remove_value name="$reservationKey"/>
-          <remove_value name="$currentResourceArea"/>
-          <remove_value name="$currentResourcePosition"/>
-          <remove_value name="$safeResourcePosition"/>
-          <remove_value name="$targetzone"/>
-          <wait exact="5s"/>
-          <resume label="SURVEY_CYCLE"/>
-        </do_if>
-        <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
-        <wait exact="300s"/>
+      <do_if value="$newProbe and $newProbe.exists and $newProbe.bestyieldrating.{$ware} le 0 and player.age lt $probeReadingWaitUntil">
+        <wait exact="5s"/>
         <resume label="WAIT_FOR_RESOURCE_DETECTION"/>
       </do_if>
 
@@ -212,8 +221,6 @@
       <remove_value name="$safeResourcePosition"/>
       <remove_value name="$targetzone"/>
       <remove_value name="$probeWaitUntil"/>
-      <remove_value name="$currentResourceArea"/>
-      <remove_value name="$currentResourcePosition"/>
       <wait exact="15s"/>
       <resume label="SURVEY_CYCLE"/>
 
