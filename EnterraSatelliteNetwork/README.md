@@ -37,7 +37,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Release gate
 
-- Full X4 9.00 schema validation and in-game integration/performance testing remain. GitHub Actions checks XML well-formedness, Lua 5.1 syntax, snapshot/UI field contracts, required order/event wiring, save compatibility, and equipment price values; these checks do not replace Egosoft XSD validation or a live game test.
+- GitHub Actions now validates Mission Director and AI-script XML against a pinned, recovered X4 9.00 schema reference, in addition to XML well-formedness, Lua 5.1 syntax, snapshot/UI field contracts, required order/event wiring, save migrations, and equipment prices. The final gate still requires checking against the user's installed 9.00 schemas and exercising the mod in a live game save, including performance.
 
 ## Optional future refinements
 
@@ -46,7 +46,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, the selected-ware resource-survey order, hostile-detection, attack, and deployable-loss alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
+The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, the selected-ware resource-survey order, hostile-detection, attack, and deployable-loss alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions now checks recovered X4 9.00 Mission Director/AI schemas, XML well-formedness, Lua 5.1 syntax, and required feature wiring; these checks still do not replace validation against the installed game build or an in-game test save.
 
 ## Installation
 
