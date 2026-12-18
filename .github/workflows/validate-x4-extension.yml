@@ -112,7 +112,6 @@ jobs:
               'event_player_owned_attacked',
               'LastHostileAlertByTarget',
               'RefreshNetwork',
-              'AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RefreshNetwork", "")',
               'write_incoming_message',
               'ESN_ToggleAlerts',
               'ESN_ToggleAutomation',
@@ -209,6 +208,7 @@ jobs:
               '$ESN_NetworkSnapshot',
               'AddUITriggeredEvent',
               'RefreshNetwork',
+              'AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RefreshNetwork", "")',
               'ESN.SettingsUpdated',
           ]
           missing_ui = [feature for feature in required_ui_features if feature not in ui_text]
