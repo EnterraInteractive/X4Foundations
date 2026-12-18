@@ -81,13 +81,18 @@
         <find_sector name="$knownSectors" multiple="true" space="player.galaxy" knownto="faction.player" />
         <do_all exact="$knownSectors.count" counter="$sectorIndex">
           <set_value name="$sector" exact="$knownSectors.{$sectorIndex}" />
-          <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite" />
+          <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" space="$sector" class="class.satellite" />
           <set_value name="$sectorOperationalSatelliteCount" exact="0" />
+          <set_value name="$sectorNonOperationalSatelliteCount" exact="0" />
           <do_for_each name="$satellite" in="$sectorSatellites">
             <do_if value="$satellite.isoperational">
               <set_value name="$sectorOperationalSatelliteCount" operation="add" exact="1" />
             </do_if>
+            <do_else>
+              <set_value name="$sectorNonOperationalSatelliteCount" operation="add" exact="1" />
+            </do_else>
           </do_for_each>
+          <set_value name="$nonOperationalSatelliteCount" operation="add" exact="$sectorNonOperationalSatelliteCount" />
           <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station">
             <match knownto="faction.player" />
           </find_object>
@@ -173,7 +178,7 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $nonOperationalResourceProbeCount = $sectorNonOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $hasNonOperationalResourceProbe = $sectorNonOperationalResourceProbeCount gt 0, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $nonOperationalSatelliteCount = $sectorNonOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $nonOperationalResourceProbeCount = $sectorNonOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $hasNonOperationalResourceProbe = $sectorNonOperationalResourceProbeCount gt 0, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         <clear_list list="$sectorStations" />
