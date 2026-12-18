@@ -200,6 +200,19 @@
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
+    <cue name="ESN_HostileDetectionAlert" instantiate="true" namespace="this">
+      <conditions>
+        <event_object_enemy_found group="global.$ESN_PlayerAssetGroup" />
+        <check_value value="global.$ESN_Settings.$alertsEnabled" />
+        <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
+      </conditions>
+      <actions>
+        <do_if value="not global.$ESN_LastHostileAlertByTarget.{$event.param}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{$event.param} + 30s)">
+          <write_incoming_message title="'[Satellite Network] Hostile contact detected'" text="'Hostile ' + event.param.knownname + ' detected by ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
+          <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.param}" exact="player.age" />
+        </do_if>
+      </actions>
+    </cue>
     <cue name="ESN_HostileAttackAlert" instantiate="true" namespace="this">
       <conditions>
         <event_object_attacked group="global.$ESN_PlayerAssetGroup" />
