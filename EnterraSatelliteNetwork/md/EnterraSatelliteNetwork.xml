@@ -39,6 +39,9 @@
         <do_if value="not global.$ESN_ResourceReservations?">
           <set_value name="global.$ESN_ResourceReservations" exact="table[]" />
         </do_if>
+        <do_if value="not global.$ESN_ResourceAreaAssignments?">
+          <set_value name="global.$ESN_ResourceAreaAssignments" exact="table[]" />
+        </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <do_if value="not global.$ESN_LastHostileAlertByTarget?">
           <set_value name="global.$ESN_LastHostileAlertByTarget" exact="table[]" />
