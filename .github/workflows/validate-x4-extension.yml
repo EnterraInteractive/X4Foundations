@@ -132,7 +132,7 @@ jobs:
               'move.generic',
               'maxradarrange',
               'match_distance',
-              'safepos',
+              'get_safe_pos',
               'class.station',
               'ESN_CoverageReservations',
               'expires',
@@ -156,7 +156,7 @@ jobs:
               'probeWaitUntil',
               'isoperational',
               'set_order_syncpoint_reached',
-              'safepos',
+              'get_safe_pos',
               'ESN_ResourceReservations',
           ]
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
