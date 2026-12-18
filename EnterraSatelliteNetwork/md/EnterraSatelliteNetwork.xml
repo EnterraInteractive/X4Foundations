@@ -59,6 +59,13 @@
           <clear_list list="$sectorResourceProbes" />
         </do_all>
         <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $sectors = $sectorRecords, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
+        <set_value name="$sectorReport" exact="''" />
+        <do_all exact="$sectorRecords.count" counter="$recordIndex">
+          <set_value name="$record" exact="$sectorRecords.{$recordIndex}" />
+          <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + ';'" />
+        </do_all>
+        <set_value name="$networkReport" exact="$knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
+        <raise_lua_event name="'ESN.NetworkSnapshot'" param="$networkReport" />
         <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
           <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
           <set_value name="global.$ESN_LastSatelliteCount" exact="$satelliteCount" />
@@ -69,6 +76,9 @@
         <remove_value name="$sectorSatellites" />
         <remove_value name="$sectorResourceProbes" />
         <remove_value name="$sectorRecords" />
+        <remove_value name="$sectorReport" />
+        <remove_value name="$networkReport" />
+        <remove_value name="$record" />
         <remove_value name="$sector" />
       </actions>
     </cue>
