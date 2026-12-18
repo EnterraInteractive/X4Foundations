@@ -124,6 +124,31 @@
       <do_if value="@this.assignedcontrolled.order.isinfinite">
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
+
+      <!-- Wait for the probe to reveal its field before searching again; this prevents duplicate deployment. -->
+      <label name="WAIT_FOR_RESOURCE_DETECTION"/>
+      <wait exact="60s"/>
+      <set_value name="$currentResourceArea" exact="null"/>
+      <set_value name="$currentResourcePosition" exact="null"/>
+      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
+      <do_if value="$currentResourceArea == $targetResourceArea">
+        <do_if value="not $newProbe or not $newProbe.exists">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+          <remove_value name="$newProbe"/>
+          <remove_value name="$targetsector"/>
+          <remove_value name="$targetposition"/>
+          <remove_value name="$targetResourceArea"/>
+          <remove_value name="$reservationKey"/>
+          <remove_value name="$currentResourceArea"/>
+          <remove_value name="$currentResourcePosition"/>
+          <wait exact="5s"/>
+          <resume label="SURVEY_CYCLE"/>
+        </do_if>
+        <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+        <wait exact="300s"/>
+        <resume label="WAIT_FOR_RESOURCE_DETECTION"/>
+      </do_if>
+
       <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
       <remove_value name="$newProbe"/>
       <remove_value name="$targetsector"/>
@@ -132,7 +157,7 @@
       <remove_value name="$reservationKey"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
-        <wait exact="5s"/>
+      <wait exact="5s"/>
       <resume label="SURVEY_CYCLE"/>
 
       <label name="FINISH"/>
