@@ -81,6 +81,9 @@ jobs:
               'event_resourceprobe_launched',
               'event.param2.isplayerowned',
               'event.param2.deployablecategory',
+              'ESN_LastSatelliteLaunchedByShip',
+              'ESN_LastResourceProbeLaunchedByShip',
+              'event.object and event.object.exists',
               'event.param.owner.mayattack.faction.player',
               'event.param.deployablecategory',
               'event.param2.isplayerowned',
@@ -165,8 +168,10 @@ jobs:
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
               raise SystemExit(f"Missing fleet coverage order elements: {missing_order}")
-          if 'category=' in next(line for line in order_text.splitlines() if '<launch_satellite' in line) or 'name=' in next(line for line in order_text.splitlines() if '<launch_satellite' in line):
-              raise SystemExit("launch_satellite must use the supported object and macro attributes only")
+          network_order_xml = ET.fromstring(order_text)
+          satellite_launch = network_order_xml.find(".//launch_satellite")
+          if satellite_launch is None or set(satellite_launch.attrib) != {"object", "macro"}:
+              raise SystemExit("launch_satellite must use exactly the supported object and macro attributes")
           if order_text.count('find_object groupname="$sectorStations"') != 1:
               raise SystemExit("Global station-priority pass must scan each sector's stations only once per pass")
           if 'wait exact="15s"' in order_text:
@@ -207,8 +212,10 @@ jobs:
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
-          if 'name=' in next(line for line in resource_order_text.splitlines() if '<launch_resourceprobe' in line):
-              raise SystemExit("launch_resourceprobe must use the supported object and macro attributes only")
+          resource_order_xml = ET.fromstring(resource_order_text)
+          resource_launch = resource_order_xml.find(".//launch_resourceprobe")
+          if resource_launch is None or set(resource_launch.attrib) != {"object", "macro"}:
+              raise SystemExit("launch_resourceprobe must use exactly the supported object and macro attributes")
           if 'wait exact="15s"' in resource_order_text:
               raise SystemExit("Resource survey must not rescan the galaxy every 15 seconds")
           unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions=", "resourcearea="]
