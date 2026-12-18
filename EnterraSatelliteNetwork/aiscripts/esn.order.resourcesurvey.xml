@@ -76,7 +76,7 @@
               <!-- An operational probe already assigned to this exact area blocks repeat deployment, even if the field has not published a reading yet. -->
               <set_value name="$areaAlreadyAssigned" exact="false"/>
               <do_if value="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}?">
-                <do_if value="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}.$probe.exists">
+                <do_if value="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}.$probe.exists and global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}.$created + 1800s gt player.age">
                   <set_value name="$areaAlreadyAssigned" exact="true"/>
                 </do_if>
                 <do_else>
@@ -186,6 +186,10 @@
       <!-- Use the resource-probe macro and capture the launched object through X4's name output. -->
       <set_value name="$newProbe" exact="null"/>
       <launch_resourceprobe object="this.assignedcontrolled" macro="$probeMacro" name="$newProbe"/>
+      <!-- Reserve the exact field immediately after launch, before waiting for the probe to activate. -->
+      <do_if value="$newProbe and $newProbe.exists">
+        <set_value name="global.$ESN_ResourceAreaAssignments.{$targetResourceArea}" exact="table[$probe = $newProbe, $area = $targetResourceArea, $sector = $targetsector, $ware = $ware, $created = player.age]"/>
+      </do_if>
       <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
       <do_if value="$newProbe and $newProbe.exists and not $newProbe.isoperational and player.age lt $probeWaitUntil">
@@ -206,9 +210,6 @@
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
-
-      <!-- Keep a save-safe assignment to this exact field until its probe is removed. This prevents duplicate probes if detection takes longer than the reading timeout. -->
-      <set_value name="global.$ESN_ResourceAreaAssignments.{$targetResourceArea}" exact="table[$probe = $newProbe, $area = $targetResourceArea, $sector = $targetsector, $ware = $ware, $created = player.age]"/>
 
       <!-- The 9.0 bestyieldrating property is the probe's published reading for the selected ware. -->
       <set_value name="$probeReadingWaitUntil" exact="player.age + 120s"/>
