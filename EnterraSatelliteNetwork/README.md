@@ -34,11 +34,14 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware in the order parameter. Each survey ship works on the selected ware and skips areas already detected by the player.
 - Both orders use normal navigation and X4 resupply requests. The management menu's fleet-automation switch pauses both orders after their current operation.
 
-## Remaining work
+## Release gate
 
-1. More granular hostile-contact filtering and alert routing; alerts are triggered by hostile detections and attacks on player-owned assets.
-2. User-adjustable price profiles; the current economy rebalance uses fixed low prices while preserving vanilla production recipes.
-3. Full X4 9.00 schema validation and in-game integration/performance testing.
+- Full X4 9.00 schema validation and in-game integration/performance testing remain. GitHub Actions checks XML well-formedness, Lua 5.1 syntax, snapshot/UI field contracts, required order/event wiring, save compatibility, and equipment price values; these checks do not replace Egosoft XSD validation or a live game test.
+
+## Optional future refinements
+
+- Independent alert filters for hostile detection, attacks, and asset losses.
+- Additional user-selectable satellite/probe price profiles beyond the current low-cost rebalance.
 
 ## Development status
 
