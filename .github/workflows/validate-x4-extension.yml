@@ -196,6 +196,7 @@ jobs:
               '$existingProbes.count',
               'nonOperationalResourceProbeCount',
               'hasNonOperationalResourceProbe',
+              'hasNonOperationalResourceProbe',
               'useundiscovered="true"',
               'bestyieldrating.{$ware}',
               'get_zone_at_position',
