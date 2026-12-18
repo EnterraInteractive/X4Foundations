@@ -335,6 +335,31 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
+      <!-- A long route may outlive the reservation; never deploy after another ship has taken over. -->
+      <do_if value="$targetobject">
+        <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship != this.assignedcontrolled">
+          <remove_value name="$targetsector"/>
+          <remove_value name="$targetobject"/>
+          <remove_value name="$targetposition"/>
+          <remove_value name="$safeDeployPosition"/>
+          <remove_value name="$moveDestination"/>
+          <remove_value name="$targetzone"/>
+          <wait exact="60s"/>
+          <resume label="NETWORK_CYCLE"/>
+        </do_if>
+      </do_if>
+      <do_else>
+        <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship != this.assignedcontrolled">
+          <remove_value name="$targetsector"/>
+          <remove_value name="$targetposition"/>
+          <remove_value name="$safeDeployPosition"/>
+          <remove_value name="$moveDestination"/>
+          <remove_value name="$targetzone"/>
+          <wait exact="60s"/>
+          <resume label="NETWORK_CYCLE"/>
+        </do_if>
+      </do_else>
+
       <do_if value="this.assignedcontrolled.distanceto.{$safeDeployPosition} gt 2km">
         <do_if value="$targetobject">
           <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
