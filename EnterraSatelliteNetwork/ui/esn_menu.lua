@@ -110,8 +110,11 @@ local playerId = 0
 
 local function ensurePlayerId()
   if playerId == 0 then
-    playerId = ConvertStringTo64Bit(tostring(C.GetPlayerID()))
+    local ok, rawPlayerId = pcall(function() return C.GetPlayerID() end)
+    if not ok or rawPlayerId == nil then return false end
+    playerId = ConvertStringTo64Bit(tostring(rawPlayerId))
   end
+  return playerId ~= 0
 end
 
 local function asBoolean(value)
@@ -119,7 +122,7 @@ local function asBoolean(value)
 end
 
 local function readNetworkSnapshot()
-  ensurePlayerId()
+  if not ensurePlayerId() then return nil end
   local ok, data = pcall(GetNPCBlackboard, playerId, "$ESN_NetworkSnapshot")
   if not ok or type(data) ~= "table" then return nil end
 
