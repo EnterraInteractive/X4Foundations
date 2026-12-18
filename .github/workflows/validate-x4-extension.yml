@@ -132,6 +132,7 @@ jobs:
               'isoperational',
               'move.generic',
               'maxradarrange',
+              '200km',
               'coreposition',
               'le 20km',
               'match_distance',
