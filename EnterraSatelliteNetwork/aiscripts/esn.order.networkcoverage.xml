@@ -71,7 +71,7 @@
           <do_for_each name="$station" in="$sectorStations">
             <do_if value="(($prioritizeTrade and $station.istradestation) or (not $prioritizeTrade and not $station.istradestation)) and (not $station.owner or not $station.owner.mayattack.faction.player)">
               <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                <match_distance value="$station" space="$sector" max="75km"/>
+                <match_distance value="$station" space="$sector" max="200km"/>
               </find_object>
               <set_value name="$isCovered" exact="false"/>
               <do_for_each name="$satellite" in="$nearbySatellites">
@@ -109,7 +109,7 @@
             <do_for_each name="$gate" in="$sectorGates">
               <do_if value="not $gate.owner or not $gate.owner.mayattack.faction.player">
                 <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                  <match_distance value="$gate" space="$sector" max="75km"/>
+                  <match_distance value="$gate" space="$sector" max="200km"/>
                 </find_object>
                 <set_value name="$isCovered" exact="false"/>
                 <do_for_each name="$satellite" in="$nearbySatellites">
@@ -141,7 +141,7 @@
           <!-- Empty sectors still get one central sensor if no existing satellite reaches the core. -->
           <do_if value="not $targetobject">
             <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-              <match_distance value="$sector.coreposition" space="$sector" max="75km"/>
+              <match_distance value="$sector.coreposition" space="$sector" max="200km"/>
             </find_object>
             <set_value name="$isCovered" exact="false"/>
             <do_for_each name="$satellite" in="$nearbySatellites">
@@ -291,7 +291,7 @@
       <set_value name="$targetCovered" exact="false"/>
       <do_if value="$targetobject">
         <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$targetsector" class="class.satellite">
-          <match_distance value="$targetobject" space="$targetsector" max="75km"/>
+          <match_distance value="$targetobject" space="$targetsector" max="200km"/>
         </find_object>
         <do_for_each name="$satellite" in="$nearbySatellites">
           <do_if value="$satellite.isoperational and $satellite.distanceto.{$targetobject} le $satellite.maxradarrange">
@@ -302,7 +302,7 @@
       </do_if>
       <do_else>
         <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$targetsector" class="class.satellite">
-          <match_distance value="$targetposition" space="$targetsector" max="75km"/>
+          <match_distance value="$targetposition" space="$targetsector" max="200km"/>
         </find_object>
         <do_for_each name="$satellite" in="$nearbySatellites">
           <do_if value="$satellite.isoperational and $satellite.distanceto.{$targetposition} le 20km and $satellite.distanceto.{$targetposition} le $satellite.maxradarrange">
