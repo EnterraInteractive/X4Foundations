@@ -47,7 +47,7 @@
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
         <remove_value name="$targetzone"/>
-        <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="$debugchance" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -366,7 +366,7 @@
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
         <remove_value name="$targetzone"/>
-        <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="$debugchance" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
