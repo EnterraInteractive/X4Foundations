@@ -7,6 +7,9 @@ local menu = {
   page = 1,
   infoLayer = 4,
   snapshot = nil,
+  settingsLoaded = false,
+  alertsEnabled = true,
+  automationEnabled = true,
 }
 
 local TOP_LEVEL_ID = "enterrasatellitenetwork"
@@ -202,6 +205,20 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, " ", false)
+    addTextRow(tableWidget, "NETWORK CONTROLS", false, 14)
+    local alertRow = tableWidget:addRow(true, {})
+    local alertButton = alertRow[1]:createButton({ height = 28 })
+    alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Hostile alerts: ON  — click to disable" or "Hostile alerts: OFF  — click to enable") or "Hostile alerts: loading...")
+    alertRow[1].handlers.onClick = function()
+      AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
+    end
+    local automationRow = tableWidget:addRow(true, {})
+    local automationButton = automationRow[1]:createButton({ height = 28 })
+    automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet coverage automation: ON  — click to pause" or "Fleet coverage automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
+    automationRow[1].handlers.onClick = function()
+      AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
+    end
+    addTextRow(tableWidget, " ", false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "Status     Sector     Stations     Satellites     Probes     Best yield rating by ware (0-15)", false)
     for _, sector in ipairs(snapshot.sectors) do
@@ -220,6 +237,7 @@ end
 
 function menu.onShowMenu()
   syncTopLevelEntry()
+  AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RequestSettings", "")
   Helper.setTabScrollCallback(menu, menu.onTabScroll)
   menu.createFrame()
 end
@@ -238,6 +256,15 @@ function menu.onCloseElement(dueToClose)
   menu.cleanup()
 end
 
+local function onSettingsUpdated(_, payload)
+  local values = split(payload, "|")
+  if #values < 2 then return end
+  menu.alertsEnabled = values[1] == "1"
+  menu.automationEnabled = values[2] == "1"
+  menu.settingsLoaded = true
+  if menu.infoFrame then menu.createFrame() end
+end
+
 local function onNetworkSnapshot(_, payload)
   if type(payload) ~= "string" then return end
   local parsed = parseSnapshot(payload)
@@ -254,6 +281,7 @@ local function init()
   Helper.registerMenu(menu)
   syncTopLevelEntry()
   RegisterEvent("ESN.NetworkSnapshot", onNetworkSnapshot)
+  RegisterEvent("ESN.SettingsUpdated", onSettingsUpdated)
 end
 
 Register_OnLoad_Init(init)
