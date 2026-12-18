@@ -212,6 +212,7 @@ jobs:
               'global.$ESN_ResourceReservations.{$reservationKey}',
               'onlyundetected="true"',
               'candidateResourceArea',
+              '1800s',
               'Reserve the specific undetected resource area',
               'ignoredangerousregions="true"',
               'not $targetResourceArea',
@@ -260,6 +261,8 @@ jobs:
               raise SystemExit("Resource survey must not block separate undetected fields in a sector that already has a probe")
           if 'name="global.$ESN_ResourceAreaAssignments.{$targetResourceArea}"' not in resource_order_text:
               raise SystemExit("Resource survey must persist probe assignments by resource area")
+          if resource_order_text.index('name="global.$ESN_ResourceAreaAssignments.{$targetResourceArea}"') > resource_order_text.index('<label name="WAIT_FOR_PROBE_OPERATIONAL"/>'):
+              raise SystemExit("Resource area assignment must be saved immediately after launch, before activation wait")
           unsupported_resource_args = ["useundiscovered="]
           present_unsupported = [feature for feature in unsupported_resource_args if feature in resource_order_text]
           if present_unsupported:
