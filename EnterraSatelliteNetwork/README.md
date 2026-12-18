@@ -12,10 +12,14 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Counts known sectors, covered sectors, and deployed player satellites.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
+- Rebalances vanilla equipment prices while preserving the vanilla production recipes:
+  - Basic satellite: 1,000 Cr average.
+  - Advanced satellite: 11,000 Cr average.
+  - Resource probe: 1,150 Cr average.
 
 ## Planned systems
 
-1. Configurable satellite/probe acquisition and deployment costs.
+1. Configurable satellite/probe acquisition and deployment costs (initial economy rebalance is in place).
 2. Fleet-operated deployment, gap filling, and maintenance.
 3. Shared station discovery and trade-intelligence refresh.
 4. Hostile-contact detection, filtering, and alert routing.
@@ -25,7 +29,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package is the first executable core: initialization and shared coverage telemetry. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
+The current package contains the first network telemetry core and the initial equipment-price rebalance. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
 
 ## Installation
 
