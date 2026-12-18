@@ -3,7 +3,7 @@
 
 local menu = {
   name = "EnterraSatelliteNetworkMenu",
-  updateInterval = 1,
+  updateInterval = 5,
   page = 1,
   infoLayer = 4,
   snapshot = nil,
