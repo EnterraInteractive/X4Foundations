@@ -92,7 +92,7 @@
       <set_value name="$resourceSector" exact="null"/>
       <set_value name="$targetposition" exact="null"/>
       <set_value name="$targetResourceArea" exact="null"/>
-      <find_closest_resource sector="$resourceSector" position="$targetposition" resourcearea="$targetResourceArea" ware="$ware" refobject="$targetsector" minrating="$minrating" useundiscovered="true">
+      <find_closest_resource sector="$resourceSector" position="$targetposition" resourcearea="$targetResourceArea" ware="$ware" refobject="$targetsector" minrating="$minrating" onlyundetected="true" ignoredangerousregions="true">
         <refposition value="$targetsector.coreposition" object="$targetsector" max="$targetsector.coresize / 4m"/>
       </find_closest_resource>
       <do_if value="not $resourceSector or $resourceSector != $targetsector or not $targetposition or not $targetResourceArea">
@@ -182,25 +182,9 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- X4's launch_resourceprobe action accepts a macro, not a result name. -->
-      <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
+      <!-- Use the resource-probe macro and capture the launched object through X4's name output. -->
       <set_value name="$newProbe" exact="null"/>
-      <launch_resourceprobe object="this.assignedcontrolled" macro="$probeMacro"/>
-      <set_value name="$launchWaitUntil" exact="player.age + 30s"/>
-      <label name="WAIT_FOR_PROBE_LAUNCH"/>
-      <do_if value="not global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}? and player.age lt $launchWaitUntil">
-        <wait exact="1s"/>
-        <resume label="WAIT_FOR_PROBE_LAUNCH"/>
-      </do_if>
-      <set_value name="$newProbe" exact="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
-      <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
-      <do_if value="not $newProbe">
-        <find_object name="$newProbe" owner="faction.player" space="$targetsector" class="class.resourceprobe">
-          <match macro="$probeMacro"/>
-          <match_distance value="$safeResourcePosition" max="10km"/>
-        </find_object>
-      </do_if>
-      <remove_value name="$launchWaitUntil"/>
+      <launch_resourceprobe object="this.assignedcontrolled" macro="$probeMacro" name="$newProbe"/>
       <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
       <do_if value="$newProbe and $newProbe.exists and not $newProbe.isoperational and player.age lt $probeWaitUntil">
