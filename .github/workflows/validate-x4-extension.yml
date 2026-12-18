@@ -185,6 +185,8 @@ jobs:
               'name="minrating"',
               'minrating="$minrating"',
               'find_closest_resource',
+              'resourcearea="$targetResourceArea"',
+              'not $targetResourceArea',
               'result="$movesuccess"',
               'not $movesuccess',
               'find_sector',
@@ -222,7 +224,7 @@ jobs:
               raise SystemExit("launch_resourceprobe must use exactly the supported object and macro attributes")
           if 'wait exact="15s"' in resource_order_text:
               raise SystemExit("Resource survey must not rescan the galaxy every 15 seconds")
-          unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions=", "resourcearea="]
+          unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions="]
           present_unsupported = [feature for feature in unsupported_resource_args if feature in resource_order_text]
           if present_unsupported:
               raise SystemExit(f"Unsupported resource-search attributes remain: {present_unsupported}")
