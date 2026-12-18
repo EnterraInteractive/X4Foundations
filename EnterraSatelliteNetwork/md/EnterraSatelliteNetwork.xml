@@ -27,6 +27,9 @@
         <do_if value="not global.$ESN_EventStats?">
           <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0]" />
         </do_if>
+        <do_if value="not global.$ESN_CoverageReservations?">
+          <set_value name="global.$ESN_CoverageReservations" exact="table[]" />
+        </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <do_if value="not global.$ESN_LastHostileAlertTime?">
           <set_value name="global.$ESN_LastHostileAlertTime" exact="0s" />
