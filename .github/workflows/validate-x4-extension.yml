@@ -95,6 +95,8 @@ jobs:
               'sectorRadarCoverage',
               'sectorCoveredStationCount',
               'maxradarrange',
+              'coreposition',
+              'le 20km',
               'ESN_CoverageReservations',
               'player.entity.$ESN_NetworkSnapshot',
               'ESN.NetworkSnapshot',
