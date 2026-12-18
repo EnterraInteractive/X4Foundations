@@ -187,7 +187,7 @@
       <remove_value name="$probeWaitUntil"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
-      <wait exact="5s"/>
+      <wait exact="15s"/>
       <resume label="SURVEY_CYCLE"/>
 
       <label name="FINISH"/>
