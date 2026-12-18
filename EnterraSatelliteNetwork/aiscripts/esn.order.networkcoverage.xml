@@ -32,8 +32,8 @@
       <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
         <resume label="FINISH"/>
       </do_if>
-      <do_if value="@this.assignedcontrolled.order.isinfinite">
-        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
+      <do_if value="@this.ship.order.isinfinite">
+        <set_order_syncpoint_reached order="this.ship.order"/>
       </do_if>
       <label name="NETWORK_CYCLE"/>
 
