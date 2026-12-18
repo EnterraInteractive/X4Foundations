@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.networkcoverage" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Automatically cover known, non-hostile stations and gates that are outside the radar range of every functional player satellite. The ship travels normally, deploys only where coverage is missing, and requests normal X4 resupply." category="trade" infinite="true" allowinloop="false">
+  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Prioritises known non-hostile trade stations, then other stations and active jump/highway gates. Deploys only where operational player satellites do not provide coverage, adds a central sensor within 20 km of each known sector core, and uses normal navigation and X4 resupply." category="trade" infinite="true" allowinloop="false">
     <params>
       <param name="debugchance" type="bool" default="0" advanced="true" text="Debug output">
         <input_param name="truevalue" value="100"/>
