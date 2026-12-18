@@ -177,6 +177,7 @@ jobs:
               'position value="$safeResourcePosition"',
               'input_param name="max" value="15"',
               'launch_resourceprobe',
+              'param2="[false, null, $category]"',
               'WAIT_FOR_PROBE_OPERATIONAL',
               'WAIT_FOR_RESOURCE_DETECTION',
               'probeWaitUntil',
