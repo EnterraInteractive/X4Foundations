@@ -82,6 +82,14 @@
                   <remove_value name="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}"/>
                 </do_else>
               </do_if>
+              <do_if value="global.$ESN_ResourceReservations.{$candidateResourceArea}?">
+                <do_if value="global.$ESN_ResourceReservations.{$candidateResourceArea}.$expires gt player.age and global.$ESN_ResourceReservations.{$candidateResourceArea}.$ship.exists and global.$ESN_ResourceReservations.{$candidateResourceArea}.$ship != this.assignedcontrolled">
+                  <set_value name="$areaAlreadyAssigned" exact="true"/>
+                </do_if>
+                <do_else>
+                  <remove_value name="global.$ESN_ResourceReservations.{$candidateResourceArea}"/>
+                </do_else>
+              </do_if>
               <do_if value="not $areaAlreadyAssigned">
                 <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
                 <do_if value="not $targetResourceArea or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
@@ -112,7 +120,7 @@
       <!-- Reserve the specific undetected resource area, not the entire sector, so multiple fields in one sector can be surveyed. -->
       <set_value name="$reservationKey" exact="$targetResourceArea"/>
       <do_if value="global.$ESN_ResourceReservations.{$reservationKey}?">
-        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$expires gt player.age and global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists">
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$expires gt player.age and global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists and global.$ESN_ResourceReservations.{$reservationKey}.$ship != this.assignedcontrolled">
           <wait exact="60s"/>
           <resume label="SURVEY_CYCLE"/>
         </do_if>
@@ -131,7 +139,7 @@
           <param name="recallsubordinates" value="true"/>
         </run_script>
         <do_if value="not $movesuccess">
-          <remove_value name="global.$ESN_ResourceReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled"><remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/></do_if>
           <remove_value name="$targetsector"/>
           <remove_value name="$resourceSector"/>
           <remove_value name="$targetposition"/>
@@ -238,7 +246,7 @@
   </attention>
 
   <on_abort>
-    <do_if value="$reservationKey">
+    <do_if value="$reservationKey and global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
       <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
     </do_if>
     <remove_value name="$newProbe"/>
