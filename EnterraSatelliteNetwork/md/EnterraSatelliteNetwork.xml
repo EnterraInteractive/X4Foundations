@@ -87,9 +87,7 @@
             </do_else>
           </do_for_each>
           <set_value name="$nonOperationalSatelliteCount" operation="add" exact="$sectorNonOperationalSatelliteCount" />
-          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station">
-            <match knownto="faction.player" />
-          </find_object>
+          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" knownto="faction.player" />
           <set_value name="$knownStationCount" operation="add" exact="$sectorStations.count" />
           <set_value name="$sectorTradeStationCount" exact="0" />
           <set_value name="$sectorCoveredStationCount" exact="0" />
