@@ -55,6 +55,7 @@
       <set_value name="$targetposition" exact="null"/>
       <set_value name="$safeDeployPosition" exact="null"/>
       <set_value name="$moveDestination" exact="null"/>
+      <set_value name="$targetzone" exact="null"/>
       <set_value name="$sectorStations" exact="null"/>
       <set_value name="$sectorGates" exact="null"/>
       <set_value name="$nearbySatellites" exact="null"/>
@@ -203,15 +204,23 @@
         </do_if>
       </do_if>
 
-      <do_if value="$targetobject">
+      <do_if value="$targetobject and ($targetobject.isclass.highwayentrygate or $targetobject.isclass.highwayexitgate)">
+        <find_zone name="$targetzone" space="$targetsector" normalzone="true"/>
         <set_value name="$targetposition" exact="$targetobject.position"/>
-        <get_safe_pos result="$safeDeployPosition" zone="$targetobject.zone" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
-        <set_value name="$moveDestination" exact="$targetobject.zone"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetzone" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <set_value name="$moveDestination" exact="$targetzone"/>
       </do_if>
+      <do_elseif value="$targetobject">
+        <set_value name="$targetzone" exact="$targetobject.zone"/>
+        <set_value name="$targetposition" exact="$targetobject.position"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetzone" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <set_value name="$moveDestination" exact="$targetzone"/>
+      </do_elseif>
       <do_else>
+        <find_zone name="$targetzone" space="$targetsector" normalzone="true"/>
         <set_value name="$targetposition" exact="$targetsector.coreposition"/>
-        <get_safe_pos result="$safeDeployPosition" zone="$targetsector" value="$targetsector.coreposition" directionobject="this.assignedcontrolled" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
-        <set_value name="$moveDestination" exact="$targetsector"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetzone" value="$targetsector.coreposition" directionobject="this.assignedcontrolled" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <set_value name="$moveDestination" exact="$targetzone"/>
       </do_else>
       <do_if value="not $safeDeployPosition">
         <do_if value="$targetobject">
@@ -225,6 +234,9 @@
         <remove_value name="$targetposition"/>
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
+    <remove_value name="$targetzone"/>
+      <remove_value name="$targetzone"/>
+        <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
