@@ -134,6 +134,8 @@ jobs:
           required_resource_order_features = [
               'id="ESNResourceSurvey"',
               'type="ware"',
+              'name="minrating"',
+              'minrating="$minrating"',
               'find_closest_resource',
               'onlyundetected="true"',
               'ignoredangerousregions="true"',
