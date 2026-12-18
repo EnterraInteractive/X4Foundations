@@ -268,6 +268,7 @@
     <cue name="ESN_DeployableLossTelemetry" instantiate="true" namespace="this">
       <conditions>
         <event_player_owned_destroyed />
+        <check_value value="event.param3 != killmethod.collected and event.param3 != killmethod.removed" />
         <check_value value="(event.param.deployablecategory == deployablecategory.satellite or event.param.deployablecategory == deployablecategory.resourceprobe)" />
       </conditions>
       <actions>
@@ -292,6 +293,7 @@
     <cue name="ESN_DeployableLostAlert" instantiate="true" namespace="this">
       <conditions>
         <event_player_owned_destroyed />
+        <check_value value="event.param3 != killmethod.collected and event.param3 != killmethod.removed" />
         <check_value value="global.$ESN_Settings.$alertsEnabled" />
         <check_value value="event.param.deployablecategory == deployablecategory.satellite or event.param.deployablecategory == deployablecategory.resourceprobe" />
       </conditions>
