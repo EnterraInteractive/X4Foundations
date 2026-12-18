@@ -29,7 +29,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Assign **Survey Resource Fields** to a player ship carrying resource probes.
 - [ ] Select ore, set a minimum yield rating, then repeat with silicon and at least one gas ware.
 - [ ] Confirm the ship selects a known, non-hostile, non-contested, non-hazardous sector with non-zero yield and no existing player probe, then deploys at a safe resource position.
-- [ ] Confirm the probe becomes operational and publishes its 9.0 best-yield reading; confirm the order then selects another eligible sector.
+- [ ] Confirm the probe becomes operational and publishes its 9.0 best-yield reading; confirm the order then selects another eligible sector after a 60-second deployment cooldown.
 - [ ] Assign two survey ships to the same ware and confirm sector reservations prevent duplicate work.
 - [ ] Confirm no eligible unprobed sector causes the order to idle and retry later.
 - [ ] Confirm no-probe stock requests X4 resupply specifically for resource probes.
