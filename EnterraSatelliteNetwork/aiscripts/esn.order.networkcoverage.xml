@@ -113,7 +113,9 @@
                   <set_value name="$isReserved" exact="true"/>
                 </do_if>
                 <do_else>
-                  <remove_value name="global.$ESN_CoverageReservations.{$station}"/>
+                  <do_if value="global.$ESN_CoverageReservations.{$station}.$ship == this.assignedcontrolled or global.$ESN_CoverageReservations.{$station}.$expires le player.age or not global.$ESN_CoverageReservations.{$station}.$ship.exists">
+                    <remove_value name="global.$ESN_CoverageReservations.{$station}"/>
+                  </do_if>
                 </do_else>
               </do_if>
               <do_if value="not $isCovered and not $isReserved">
@@ -158,7 +160,9 @@
                     <set_value name="$isReserved" exact="true"/>
                   </do_if>
                   <do_else>
-                    <remove_value name="global.$ESN_CoverageReservations.{$gate}"/>
+                    <do_if value="global.$ESN_CoverageReservations.{$gate}.$ship == this.assignedcontrolled or global.$ESN_CoverageReservations.{$gate}.$expires le player.age or not global.$ESN_CoverageReservations.{$gate}.$ship.exists">
+                      <remove_value name="global.$ESN_CoverageReservations.{$gate}"/>
+                    </do_if>
                   </do_else>
                 </do_if>
                 <do_if value="not $isCovered and not $isReserved">
@@ -197,7 +201,9 @@
                 <set_value name="$isReserved" exact="true"/>
               </do_if>
               <do_else>
-                <remove_value name="global.$ESN_CoverageReservations.{$sector}"/>
+                <do_if value="global.$ESN_CoverageReservations.{$sector}.$ship == this.assignedcontrolled or global.$ESN_CoverageReservations.{$sector}.$expires le player.age or not global.$ESN_CoverageReservations.{$sector}.$ship.exists">
+                  <remove_value name="global.$ESN_CoverageReservations.{$sector}"/>
+                </do_if>
               </do_else>
             </do_if>
             <do_if value="not $isCovered and not $isReserved">
