@@ -130,7 +130,7 @@ local function parseSnapshot(payload)
   local sectorBlob = fields[12] or ""
   for _, item in ipairs(split(sectorBlob, ";")) do
     local parts = split(item, "|")
-    if #parts >= 15 then
+    if #parts >= 16 then
       result.sectors[#result.sectors + 1] = {
         name = parts[1],
         stations = tonumber(parts[2]) or 0,
@@ -147,6 +147,7 @@ local function parseSnapshot(payload)
         hydrogen = tonumber(parts[13]) or 0,
         helium = tonumber(parts[14]) or 0,
         methane = tonumber(parts[15]) or 0,
+        bestProbeRating = tonumber(parts[16]) or 0,
       }
     end
   end
@@ -226,12 +227,12 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Radar     Sector     Stations covered / trade / known     Satellites     Probes     Best yield rating by ware (0-15)", false)
+    addTextRow(tableWidget, "Radar     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
       local status = sector.covered and "HAS SAT" or "NO SAT"
       local probeStatus = sector.surveyed and "ACTIVE" or "—"
-      local ratings = string.format("Ore %2d  Si %2d  Ice %2d  Niv %2d  H2 %2d  He %2d  CH4 %2d",
-        sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane)
+      local ratings = string.format("Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f  Best probe %.1f",
+        sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane, sector.bestProbeRating)
       addTextRow(tableWidget, string.format("%-8s  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
         status, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
