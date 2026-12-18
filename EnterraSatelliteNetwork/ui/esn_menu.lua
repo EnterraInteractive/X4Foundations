@@ -106,13 +106,13 @@ end
 local function parseSnapshot(payload)
   local fields = {}
   local cursor = 1
-  for index = 1, 10 do
+  for index = 1, 11 do
     local delimiter = string.find(payload, "|", cursor, true)
     if not delimiter then return nil end
     fields[index] = string.sub(payload, cursor, delimiter - 1)
     cursor = delimiter + 1
   end
-  fields[11] = string.sub(payload, cursor)
+  fields[12] = string.sub(payload, cursor)
   local result = {
     known = tonumber(fields[1]) or 0,
     covered = tonumber(fields[2]) or 0,
@@ -121,29 +121,32 @@ local function parseSnapshot(payload)
     probeSectors = tonumber(fields[5]) or 0,
     probes = tonumber(fields[6]) or 0,
     knownStations = tonumber(fields[7]) or 0,
-    stationsInCoveredSectors = tonumber(fields[8]) or 0,
-    satelliteLaunches = tonumber(fields[9]) or 0,
-    probeLaunches = tonumber(fields[10]) or 0,
+    tradeStations = tonumber(fields[8]) or 0,
+    stationsWithRadarCoverage = tonumber(fields[9]) or 0,
+    satelliteLaunches = tonumber(fields[10]) or 0,
+    probeLaunches = tonumber(fields[11]) or 0,
     sectors = {},
   }
-  local sectorBlob = fields[11] or ""
+  local sectorBlob = fields[12] or ""
   for _, item in ipairs(split(sectorBlob, ";")) do
     local parts = split(item, "|")
-    if #parts >= 13 then
+    if #parts >= 15 then
       result.sectors[#result.sectors + 1] = {
         name = parts[1],
         stations = tonumber(parts[2]) or 0,
-        satellites = tonumber(parts[3]) or 0,
-        probes = tonumber(parts[4]) or 0,
-        covered = parts[5] == "1",
-        surveyed = parts[6] == "1",
-        ore = tonumber(parts[7]) or 0,
-        silicon = tonumber(parts[8]) or 0,
-        ice = tonumber(parts[9]) or 0,
-        nividium = tonumber(parts[10]) or 0,
-        hydrogen = tonumber(parts[11]) or 0,
-        helium = tonumber(parts[12]) or 0,
-        methane = tonumber(parts[13]) or 0,
+        tradeStations = tonumber(parts[3]) or 0,
+        coveredStations = tonumber(parts[4]) or 0,
+        satellites = tonumber(parts[5]) or 0,
+        probes = tonumber(parts[6]) or 0,
+        covered = parts[7] == "1",
+        surveyed = parts[8] == "1",
+        ore = tonumber(parts[9]) or 0,
+        silicon = tonumber(parts[10]) or 0,
+        ice = tonumber(parts[11]) or 0,
+        nividium = tonumber(parts[12]) or 0,
+        hydrogen = tonumber(parts[13]) or 0,
+        helium = tonumber(parts[14]) or 0,
+        methane = tonumber(parts[15]) or 0,
       }
     end
   end
@@ -212,23 +215,25 @@ function menu.createFrame()
     addTextRow(tableWidget, "Waiting for the first network audit...", false)
     addTextRow(tableWidget, "The network monitor runs automatically after the game loads.", false)
   else
-    addTextRow(tableWidget, string.format("Known sectors: %d    Covered: %d    Uncovered: %d",
+    addTextRow(tableWidget, string.format("Known sectors: %d    Sectors with satellite: %d    Without satellite: %d",
       snapshot.known, snapshot.covered, snapshot.uncovered), false)
-    addTextRow(tableWidget, string.format("Functional satellites: %d    Known stations: %d (%d in covered sectors)",
-      snapshot.satellites, snapshot.knownStations, snapshot.stationsInCoveredSectors), false)
+    addTextRow(tableWidget, string.format("Functional satellites: %d    Known stations: %d",
+      snapshot.satellites, snapshot.knownStations), false)
+    addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
+      snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
     addTextRow(tableWidget, string.format("Functional resource probes: %d in %d sectors",
       snapshot.probes, snapshot.probeSectors), false)
     addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Status     Sector     Stations     Satellites     Probes     Best yield rating by ware (0-15)", false)
+    addTextRow(tableWidget, "Radar     Sector     Stations covered / trade / known     Satellites     Probes     Best yield rating by ware (0-15)", false)
     for _, sector in ipairs(snapshot.sectors) do
-      local status = sector.covered and "COVERED" or "GAP"
+      local status = sector.covered and "HAS SAT" or "NO SAT"
       local probeStatus = sector.surveyed and "ACTIVE" or "—"
       local ratings = string.format("Ore %2d  Si %2d  Ice %2d  Niv %2d  H2 %2d  He %2d  CH4 %2d",
         sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane)
-      addTextRow(tableWidget, string.format("%-8s  %-24s  %3d       %3d         %3d       %s",
-        status, sector.name, sector.stations, sector.satellites, sector.probes, ratings), false)
+      addTextRow(tableWidget, string.format("%-8s  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
+        status, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
   end
 
