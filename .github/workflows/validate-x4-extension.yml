@@ -92,6 +92,7 @@ jobs:
               'knownStationCount',
               'stationsWithRadarCoverage',
               'get_satellite_coverage',
+              'knownto="faction.player"',
               'istradestation',
               'bestyieldrating',
               'nonOperationalResourceProbeCount',
