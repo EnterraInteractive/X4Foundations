@@ -113,7 +113,7 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
-      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} gt 500m">
+      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} gt 1km">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetposition"/>
