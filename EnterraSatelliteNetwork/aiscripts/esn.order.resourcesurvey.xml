@@ -73,14 +73,26 @@
               <refposition value="$candidateSector.coreposition" object="$candidateSector" max="$candidateSector.coresize / 4m"/>
             </find_closest_resource>
             <do_if value="$candidateResourceSector == $candidateSector and $candidateResourcePosition and $candidateResourceArea">
-              <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
-              <do_if value="not $targetResourceArea or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
-                <set_value name="$targetsector" exact="$candidateSector"/>
-                <set_value name="$targetposition" exact="$candidateResourcePosition"/>
-                <set_value name="$targetResourceArea" exact="$candidateResourceArea"/>
-                <set_value name="$bestResourceSector" exact="$candidateResourceSector"/>
-                <set_value name="$bestSectorRating" exact="$candidateRating"/>
-                <set_value name="$bestSectorDistance" exact="$candidateDistance"/>
+              <!-- An operational probe already assigned to this exact area blocks repeat deployment, even if the field has not published a reading yet. -->
+              <set_value name="$areaAlreadyAssigned" exact="false"/>
+              <do_if value="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}?">
+                <do_if value="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}.$probe.exists">
+                  <set_value name="$areaAlreadyAssigned" exact="true"/>
+                </do_if>
+                <do_else>
+                  <remove_value name="global.$ESN_ResourceAreaAssignments.{$candidateResourceArea}"/>
+                </do_else>
+              </do_if>
+              <do_if value="not $areaAlreadyAssigned">
+                <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
+                <do_if value="not $targetResourceArea or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
+                  <set_value name="$targetsector" exact="$candidateSector"/>
+                  <set_value name="$targetposition" exact="$candidateResourcePosition"/>
+                  <set_value name="$targetResourceArea" exact="$candidateResourceArea"/>
+                  <set_value name="$bestResourceSector" exact="$candidateResourceSector"/>
+                  <set_value name="$bestSectorRating" exact="$candidateRating"/>
+                  <set_value name="$bestSectorDistance" exact="$candidateDistance"/>
+                </do_if>
               </do_if>
             </do_if>
           </do_if>
@@ -194,6 +206,9 @@
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
+
+      <!-- Keep a save-safe assignment to this exact field until its probe is removed. This prevents duplicate probes if detection takes longer than the reading timeout. -->
+      <set_value name="global.$ESN_ResourceAreaAssignments.{$targetResourceArea}" exact="table[$probe = $newProbe, $area = $targetResourceArea, $sector = $targetsector, $ware = $ware, $created = player.age]"/>
 
       <!-- The 9.0 bestyieldrating property is the probe's published reading for the selected ware. -->
       <set_value name="$probeReadingWaitUntil" exact="player.age + 120s"/>
