@@ -238,10 +238,14 @@
         </run_script>
         <do_if value="not $movesuccess">
           <do_if value="$targetobject">
-            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+            <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+              <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+            </do_if>
           </do_if>
           <do_else>
-            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+            <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+              <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+            </do_if>
           </do_else>
           <remove_value name="$targetsector"/>
           <remove_value name="$targetobject"/>
@@ -280,10 +284,14 @@
       </do_else>
       <do_if value="not $safeDeployPosition">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
@@ -302,10 +310,14 @@
 
       <do_if value="this.assignedcontrolled.distanceto.{$safeDeployPosition} gt 2km">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
@@ -319,7 +331,9 @@
 
       <!-- Skip a station or gate that disappeared while the ship was travelling. -->
       <do_if value="$targetobject and not $targetobject.exists">
-        <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
         <remove_value name="$targetposition"/>
@@ -333,10 +347,14 @@
       <!-- Recheck ownership after the trip; do not deploy into a sector or target that became hostile. -->
       <do_if value="($targetsector.owner and $targetsector.owner.mayattack.faction.player) or ($targetobject and $targetobject.owner and $targetobject.owner.mayattack.faction.player)">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
@@ -375,10 +393,14 @@
       <clear_list list="$nearbySatellites"/>
       <do_if value="$targetCovered">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
@@ -401,10 +423,14 @@
       </do_if>
       <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
@@ -429,10 +455,14 @@
       </do_if>
       <do_if value="not $newSatellite or not $newSatellite.exists or not $newSatellite.isoperational">
         <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_if>
         </do_else>
         <remove_value name="$newSatellite"/>
         <remove_value name="$targetsector"/>
@@ -452,10 +482,14 @@
 
       </do_if>
       <do_if value="$targetobject">
-        <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
       </do_if>
       <do_else>
-        <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_if>
       </do_else>
       <remove_value name="$newSatellite"/>
         <remove_value name="$deploymentWaitUntil"/>
