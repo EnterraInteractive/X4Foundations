@@ -65,6 +65,8 @@ jobs:
               'yieldrating.{ware.methane}',
               'knownStationCount',
               'stationsWithRadarCoverage',
+              'get_satellite_coverage',
+              'sectorRadarCoverage',
               'sectorCoveredStationCount',
               'maxradarrange',
               'ESN_CoverageReservations',
@@ -123,6 +125,7 @@ jobs:
           ui_text = (root / "ui" / "esn_menu.lua").read_text(encoding="utf-8")
           required_ui_features = [
               'GetNPCBlackboard',
+              'averageRadarCoverage',
               '$ESN_NetworkSnapshot',
               'AddUITriggeredEvent',
               'RefreshNetwork',
