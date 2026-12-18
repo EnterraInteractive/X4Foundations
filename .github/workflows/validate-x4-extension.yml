@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - "EnterraSatelliteNetwork/**/*.xml"
+      - "EnterraSatelliteNetwork/**/*.lua"
       - "EnterraSatelliteNetwork/content.xml"
+      - "EnterraSatelliteNetwork/ui.xml"
       - ".github/workflows/validate-x4-extension.yml"
   pull_request:
     paths:
@@ -17,7 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Parse extension XML
+      - name: Install Lua syntax checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+      - name: Parse extension XML and Lua
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -53,5 +59,13 @@ jobs:
               raise SystemExit(f"Missing required network telemetry elements: {missing}")
           if not (root / "libraries" / "wares.xml").is_file():
               raise SystemExit("Missing equipment price diff")
-          print(f"Validated {len(files)} XML files and required network telemetry")
+          ui = ET.parse(root / "ui.xml").getroot()
+          if ui.tag != "addon" or ui.attrib.get("name") != "EnterraSatelliteNetwork":
+              raise SystemExit("Unexpected ui.xml identity")
+          lua_files = sorted(root.rglob("*.lua"))
+          for path in lua_files:
+              import subprocess
+              subprocess.run(["luac5.1", "-p", str(path)], check=True)
+              print(f"Lua syntax OK: {path}")
+          print(f"Validated {len(files)} XML files, {len(lua_files)} Lua files, and required network telemetry")
           PY
