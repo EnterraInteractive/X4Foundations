@@ -138,7 +138,7 @@
 
       <get_zone_at_position name="$targetzone" sector="$targetsector" value="$targetposition"/>
       <do_if value="not $targetzone">
-        <find_zone name="$targetzone" space="$targetsector" normalzone="true"/>
+        <find_zone name="$targetzone" space="$targetsector"/>
       </do_if>
       <get_safe_pos result="$safeResourcePosition" zone="$targetzone" radius="this.assignedcontrolled.safesize" max="this.assignedcontrolled.safesize * 3" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg" allowyaxis="true"/>
       <do_if value="not $safeResourcePosition">
