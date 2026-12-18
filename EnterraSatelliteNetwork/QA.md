@@ -15,7 +15,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 
 ## Network coverage order
 
-- [ ] Assign **Maintain Satellite Network** to a player ship carrying basic satellites.
+- [ ] Assign **Maintain Satellite Network** to a player ship carrying advanced satellites; confirm the order prefers advanced stock, then repeat with only basic satellites and confirm fallback.
 - [ ] Confirm it globally prioritises uncovered non-hostile trade stations across the galaxy before other stations, then active jump/highway gates, and finally central sector sensors; it obtains a safe position and deploys a satellite.
 - [ ] Confirm a station inside the satellite's actual radar range is reported as covered. Confirm sectors without an operational central sensor receive one within 20 km of the core.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
