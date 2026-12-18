@@ -5,8 +5,7 @@
       <param name="preferAdvanced" type="bool" default="false" text="Prefer advanced satellites" comment="Disabled by default to keep network deployment inexpensive. Enable to use 75 km advanced satellites first; the order falls back to basic satellites if needed."/>
     </params>
     <requires>
-      <match shiptype="shiptype.lasertower" negate="true"/>
-      <match class="class.spacesuit" negate="true"/>
+      <match class="class.ship"/>
     </requires>
     <location condition="this.ship.isplayerowned"/>
   </order>
