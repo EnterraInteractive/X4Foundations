@@ -138,6 +138,7 @@ jobs:
           required_order_features = [
               'id="ESNNetworkCoverage"',
               'category="navigation"',
+              '<match class="class.ship"/>',
               'deployablecategory.satellite',
               'find_sector_in_range',
               'knownto="faction.player"',
@@ -203,6 +204,7 @@ jobs:
           resource_order_text = (root / "aiscripts" / "esn.order.resourcesurvey.xml").read_text(encoding="utf-8")
           required_resource_order_features = [
               'id="ESNResourceSurvey"',
+              '<match class="class.ship"/>',
               'type="ware"',
               'name="minrating"',
               'minrating="$minrating"',
