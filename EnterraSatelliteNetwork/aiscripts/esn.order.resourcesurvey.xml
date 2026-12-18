@@ -80,7 +80,7 @@
           <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         </do_else>
       </do_if>
-      <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+      <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
 
       <label name="MOVE_TO_RESOURCE_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
@@ -187,7 +187,7 @@
           <wait exact="5s"/>
           <resume label="SURVEY_CYCLE"/>
         </do_if>
-        <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+        <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
         <wait exact="300s"/>
         <resume label="WAIT_FOR_RESOURCE_DETECTION"/>
       </do_if>
