@@ -133,6 +133,7 @@ jobs:
               'category="navigation"',
               'deployablecategory.satellite',
               'find_sector_in_range',
+              'knownto="faction.player"',
               'maxdistance="1000"',
               'object="this.assignedcontrolled"',
               'knownto="faction.player"',
