@@ -5,6 +5,10 @@
       <param name="ware" type="ware" default="ware.ore" text="Resource to survey" comment="Choose the minable resource ware whose undetected resource areas should be surveyed.">
         <input_param name="isminable" value="true"/>
       </param>
+      <param name="minrating" type="number" default="0" text="Minimum yield rating" comment="Use 0 to survey all undetected fields; raise this to skip low-yield areas.">
+        <input_param name="min" value="0"/>
+        <input_param name="max" value="100"/>
+      </param>
     </params>
     <requires>
       <match shiptype="shiptype.lasertower" negate="true"/>
@@ -51,7 +55,7 @@
       <set_value name="$resourceDistance" exact="null"/>
 
       <!-- X4 9.00 resource-area search: only choose areas not already detected by the player. -->
-      <find_closest_resource ware="$ware" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" sector="$targetsector" position="$targetposition" resourcearea="$targetResourceArea" distance="$resourceDistance"/>
+      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" sector="$targetsector" position="$targetposition" resourcearea="$targetResourceArea" distance="$resourceDistance"/>
 
       <do_if value="not $targetResourceArea or not $targetsector or not $targetposition">
         <wait exact="300s"/>
