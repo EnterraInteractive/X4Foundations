@@ -210,6 +210,9 @@
         <do_if value="not $targetzone">
           <get_zone_at_position name="$targetzone" sector="$targetsector" value="$targetposition"/>
         </do_if>
+        <do_if value="not $targetzone">
+          <find_zone name="$targetzone" space="$targetsector" normalzone="true"/>
+        </do_if>
         <get_safe_pos result="$safeDeployPosition" zone="$targetzone" value="$targetposition" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
         <set_value name="$moveDestination" exact="$targetzone"/>
       </do_if>
