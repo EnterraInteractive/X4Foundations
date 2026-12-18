@@ -64,14 +64,7 @@
           <set_value name="$candidateRating" exact="$candidateSector.yieldrating.{$ware}"/>
           <do_if value="$candidateRating gt 0 and $candidateRating ge $minrating">
             <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$candidateSector" class="class.resourceprobe"/>
-            <set_value name="$sectorHasOperationalProbe" exact="false"/>
-            <do_for_each name="$existingProbe" in="$existingProbes">
-              <do_if value="$existingProbe.isoperational">
-                <set_value name="$sectorHasOperationalProbe" exact="true"/>
-                <break/>
-              </do_if>
-            </do_for_each>
-            <do_if value="not $sectorHasOperationalProbe">
+            <do_if value="not $existingProbes.count">
               <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
               <do_if value="not $targetsector or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
                 <set_value name="$targetsector" exact="$candidateSector"/>
@@ -88,7 +81,6 @@
       <remove_value name="$existingProbes"/>
       <remove_value name="$candidateRating"/>
       <remove_value name="$candidateDistance"/>
-      <remove_value name="$sectorHasOperationalProbe"/>
       <do_if value="not $targetsector">
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -134,7 +126,6 @@
           <remove_value name="$targetposition"/>
           <remove_value name="$reservationKey"/>
           <remove_value name="$movesuccess"/>
-    <remove_value name="$sectorHasOperationalProbe"/>
           <wait exact="300s"/>
           <resume label="SURVEY_CYCLE"/>
         </do_if>
@@ -169,14 +160,7 @@
       <!-- Recheck the sector after travel: another ship may have deployed a probe meanwhile. -->
       <create_list name="$existingProbes"/>
       <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$targetsector" class="class.resourceprobe"/>
-      <set_value name="$sectorHasOperationalProbe" exact="false"/>
-      <do_for_each name="$existingProbe" in="$existingProbes">
-        <do_if value="$existingProbe.isoperational">
-          <set_value name="$sectorHasOperationalProbe" exact="true"/>
-          <break/>
-        </do_if>
-      </do_for_each>
-      <do_if value="$sectorHasOperationalProbe">
+      <do_if value="$existingProbes.count">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <clear_list list="$existingProbes"/>
         <wait exact="5s"/>
