@@ -206,7 +206,7 @@
       <remove_value name="$safeResourcePosition"/>
       <remove_value name="$targetzone"/>
       <remove_value name="$reservationKey"/>
-      <wait exact="15s"/>
+      <wait exact="60s"/>
       <resume label="SURVEY_CYCLE"/>
 
       <label name="FINISH"/>
