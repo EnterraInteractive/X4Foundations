@@ -120,7 +120,7 @@
         <clear_list list="$sectorStations" />
         <clear_list list="$nearbySatellites" />
         </do_all>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
         <remove_value name="$knownSectors" />
