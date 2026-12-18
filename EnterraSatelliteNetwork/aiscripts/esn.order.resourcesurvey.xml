@@ -109,8 +109,6 @@
         <remove_value name="$targetResourceArea"/>
         <remove_value name="$reservationKey"/>
         <remove_value name="$safeResourcePosition"/>
-    <remove_value name="$targetzone"/>
-      <remove_value name="$targetzone"/>
         <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -128,6 +126,7 @@
         <remove_value name="$targetResourceArea"/>
         <remove_value name="$reservationKey"/>
         <remove_value name="$safeResourcePosition"/>
+        <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -171,6 +170,8 @@
         <remove_value name="$reservationKey"/>
         <remove_value name="$currentResourceArea"/>
         <remove_value name="$currentResourcePosition"/>
+        <remove_value name="$safeResourcePosition"/>
+        <remove_value name="$targetzone"/>
         <remove_value name="$probeWaitUntil"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -192,6 +193,8 @@
           <remove_value name="$reservationKey"/>
           <remove_value name="$currentResourceArea"/>
           <remove_value name="$currentResourcePosition"/>
+          <remove_value name="$safeResourcePosition"/>
+          <remove_value name="$targetzone"/>
           <wait exact="5s"/>
           <resume label="SURVEY_CYCLE"/>
         </do_if>
@@ -207,6 +210,7 @@
       <remove_value name="$targetResourceArea"/>
       <remove_value name="$reservationKey"/>
       <remove_value name="$safeResourcePosition"/>
+      <remove_value name="$targetzone"/>
       <remove_value name="$probeWaitUntil"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
@@ -229,6 +233,7 @@
     <remove_value name="$resourceDistance"/>
     <remove_value name="$reservationKey"/>
     <remove_value name="$safeResourcePosition"/>
+    <remove_value name="$targetzone"/>
     <remove_value name="$probeWaitUntil"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
