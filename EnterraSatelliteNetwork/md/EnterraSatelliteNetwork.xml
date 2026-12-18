@@ -42,7 +42,13 @@
         <do_all exact="$knownSectors.count" counter="$sectorIndex">
           <set_value name="$sector" exact="$knownSectors.{$sectorIndex}" />
           <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite" />
-          <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
+          <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
+          <set_value name="$bestProbeYieldRating" exact="0" />
+          <do_for_each name="$probe" in="$sectorResourceProbes">
+            <do_if value="$probe.bestyieldrating gt $bestProbeYieldRating">
+              <set_value name="$bestProbeYieldRating" exact="$probe.bestyieldrating" />
+            </do_if>
+          </do_for_each>
           <do_if value="$sectorResourceProbes.count gt 0">
             <set_value name="$sectorsWithResourceProbes" operation="add" exact="1" />
             <set_value name="$resourceProbeCount" operation="add" exact="$sectorResourceProbes.count" />
@@ -54,7 +60,7 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0]" />
+          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $bestProbeYieldRating = $bestProbeYieldRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         </do_all>
@@ -62,9 +68,9 @@
         <set_value name="$sectorReport" exact="''" />
         <do_all exact="$sectorRecords.count" counter="$recordIndex">
           <set_value name="$record" exact="$sectorRecords.{$recordIndex}" />
-          <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + ';'" />
+          <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + '|' + $record.$bestProbeYieldRating + ';'" />
         </do_all>
-        <set_value name="$networkReport" exact="$knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
+        <set_value name="$networkReport" exact="'' + $knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" param="$networkReport" />
         <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
           <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
@@ -79,6 +85,8 @@
         <remove_value name="$sectorReport" />
         <remove_value name="$networkReport" />
         <remove_value name="$record" />
+        <remove_value name="$probe" />
+        <remove_value name="$bestProbeYieldRating" />
         <remove_value name="$sector" />
       </actions>
     </cue>
