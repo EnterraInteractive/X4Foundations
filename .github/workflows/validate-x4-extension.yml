@@ -93,6 +93,7 @@ jobs:
               'stationsWithRadarCoverage',
               'get_satellite_coverage',
               'knownto="faction.player"',
+              'match_gate_distance object="this.assignedcontrolled" min="0"',
               'istradestation',
               'bestyieldrating',
               'nonOperationalResourceProbeCount',
