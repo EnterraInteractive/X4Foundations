@@ -31,11 +31,8 @@
           <set_value name="global.$ESN_CoverageReservations" exact="table[]" />
         </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
-        <do_if value="not global.$ESN_LastHostileAlertTime?">
-          <set_value name="global.$ESN_LastHostileAlertTime" exact="0s" />
-        </do_if>
-        <do_if value="not global.$ESN_LastHostileAlertTarget?">
-          <set_value name="global.$ESN_LastHostileAlertTarget" exact="null" />
+        <do_if value="not global.$ESN_LastHostileAlertByTarget?">
+          <set_value name="global.$ESN_LastHostileAlertByTarget" exact="table[]" />
         </do_if>
         <debug_text text="'[Enterra Satellite Network] Network monitor initialized.'" filter="general" />
       </actions>
@@ -191,10 +188,9 @@
         <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
       </conditions>
       <actions>
-        <do_if value="player.age ge (global.$ESN_LastHostileAlertTime + 30s) or event.object != global.$ESN_LastHostileAlertTarget">
+        <do_if value="not global.$ESN_LastHostileAlertByTarget.{$event.object}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{$event.object} + 30s)">
           <write_incoming_message title="'[Satellite Network] Hostile attack detected'" text="'Hostile ' + event.param.knownname + ' attacked ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
-          <set_value name="global.$ESN_LastHostileAlertTime" exact="player.age" />
-          <set_value name="global.$ESN_LastHostileAlertTarget" exact="event.object" />
+          <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.object}" exact="player.age" />
         </do_if>
       </actions>
     </cue>
