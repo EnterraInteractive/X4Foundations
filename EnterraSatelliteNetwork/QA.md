@@ -30,7 +30,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Select ore, set a minimum yield rating, then repeat with silicon and at least one gas ware.
 - [ ] Confirm the ship targets an undetected resource area in a known non-hostile sector and deploys a probe from a safe position.
 - [ ] Confirm the probe reveals the area and the order moves to the next undetected area.
-- [ ] Assign two survey ships to the same ware and confirm sector/ware reservations prevent duplicate work.
+- [ ] Assign two survey ships to the same ware and confirm sector reservations prevent duplicate work.
 - [ ] Confirm no undetected area causes the order to idle and retry later.
 - [ ] Confirm no-probe stock requests normal X4 resupply.
 
