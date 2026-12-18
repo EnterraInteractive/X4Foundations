@@ -12,6 +12,12 @@
         <do_if value="not global.$ESN_Settings?">
           <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 300s, $enabled = true, $alertsEnabled = true, $automationEnabled = true]" />
         </do_if>
+        <do_if value="not global.$ESN_Settings.$enabled?">
+          <set_value name="global.$ESN_Settings.$enabled" exact="true" />
+        </do_if>
+        <do_if value="not global.$ESN_Settings.$auditInterval?">
+          <set_value name="global.$ESN_Settings.$auditInterval" exact="300s" />
+        </do_if>
         <do_if value="not global.$ESN_Settings.$alertsEnabled?">
           <set_value name="global.$ESN_Settings.$alertsEnabled" exact="true" />
         </do_if>
@@ -26,6 +32,12 @@
         </do_if>
         <do_if value="not global.$ESN_EventStats?">
           <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0, $satellitesLost = 0, $resourceProbesLost = 0]" />
+        </do_if>
+        <do_if value="not global.$ESN_EventStats.$satellitesLaunched?">
+          <set_value name="global.$ESN_EventStats.$satellitesLaunched" exact="0" />
+        </do_if>
+        <do_if value="not global.$ESN_EventStats.$resourceProbesLaunched?">
+          <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" exact="0" />
         </do_if>
         <do_if value="not global.$ESN_EventStats.$satellitesLost?">
           <set_value name="global.$ESN_EventStats.$satellitesLost" exact="0" />
