@@ -60,6 +60,7 @@
         <set_value name="$knownStationCount" exact="0" />
         <set_value name="$tradeStationCount" exact="0" />
         <set_value name="$stationsWithRadarCoverage" exact="0" />
+        <set_value name="$totalRadarCoverage" exact="0" />
         <set_value name="$sectorsWithResourceProbes" exact="0" />
         <set_value name="$coveredSectorCount" exact="0" />
         <set_value name="$uncoveredSectorCount" exact="0" />
@@ -71,6 +72,11 @@
           <set_value name="$knownStationCount" operation="add" exact="$sectorStations.count" />
           <set_value name="$sectorTradeStationCount" exact="0" />
           <set_value name="$sectorCoveredStationCount" exact="0" />
+          <set_value name="$sectorRadarCoverage" exact="0" />
+          <get_satellite_coverage result="$sectorRadarCoverage" sector="$sector" radius="50km">
+            <position value="$sector.coreposition" />
+          </get_satellite_coverage>
+          <set_value name="$totalRadarCoverage" operation="add" exact="$sectorRadarCoverage" />
           <do_for_each name="$station" in="$sectorStations">
             <do_if value="not $station.owner or not $station.owner.mayattack.faction.player">
               <set_value name="$sectorTradeStationCount" operation="add" exact="1" />
@@ -117,13 +123,14 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $sectorOreRating = $sectorOreRating, $sectorSiliconRating = $sectorSiliconRating, $sectorIceRating = $sectorIceRating, $sectorNividiumRating = $sectorNividiumRating, $sectorHydrogenRating = $sectorHydrogenRating, $sectorHeliumRating = $sectorHeliumRating, $sectorMethaneRating = $sectorMethaneRating, $bestProbeRating = $bestProbeRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $sectorOreRating = $sectorOreRating, $sectorSiliconRating = $sectorSiliconRating, $sectorIceRating = $sectorIceRating, $sectorNividiumRating = $sectorNividiumRating, $sectorHydrogenRating = $sectorHydrogenRating, $sectorHeliumRating = $sectorHeliumRating, $sectorMethaneRating = $sectorMethaneRating, $bestProbeRating = $bestProbeRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         <clear_list list="$sectorStations" />
         <clear_list list="$nearbySatellites" />
         </do_all>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
+        <set_value name="$averageRadarCoverage" exact="if $knownSectors.count gt 0 then $totalRadarCoverage / $knownSectors.count else 0" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
         <remove_value name="$knownSectors" />
@@ -136,6 +143,9 @@
         <remove_value name="$stationCovered" />
         <remove_value name="$sectorTradeStationCount" />
         <remove_value name="$sectorCoveredStationCount" />
+        <remove_value name="$sectorRadarCoverage" />
+        <remove_value name="$totalRadarCoverage" />
+        <remove_value name="$averageRadarCoverage" />
         <remove_value name="$sectorOreRating" />
         <remove_value name="$sectorSiliconRating" />
         <remove_value name="$sectorIceRating" />
