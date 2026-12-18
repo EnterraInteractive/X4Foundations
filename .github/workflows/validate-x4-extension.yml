@@ -68,8 +68,6 @@ jobs:
               'sectorCoveredStationCount',
               'maxradarrange',
               'ESN_CoverageReservations',
-              'expires',
-              '600s',
               'stationsInCoveredSectors',
               'class.station',
               'automationEnabled',
@@ -94,6 +92,9 @@ jobs:
               'maxradarrange',
               'match_distance',
               'class.station',
+              'ESN_CoverageReservations',
+              'expires',
+              '600s',
           ]
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
