@@ -234,6 +234,27 @@
         <set_value name="global.$ESN_CoverageReservations.{$targetsector}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
       </do_else>
 
+      <!-- Confirm this ship won the shared reservation before starting a long trip. -->
+      <wait exact="1s"/>
+      <set_value name="$ownsReservation" exact="false"/>
+      <do_if value="$targetobject">
+        <do_if value="global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+          <set_value name="$ownsReservation" exact="true"/>
+        </do_if>
+      </do_if>
+      <do_else>
+        <do_if value="global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+          <set_value name="$ownsReservation" exact="true"/>
+        </do_if>
+      </do_else>
+      <do_if value="not $ownsReservation">
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
       <label name="MOVE_TO_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
         <set_command command="command.move" param="$targetsector"/>
