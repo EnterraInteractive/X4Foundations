@@ -232,6 +232,9 @@ jobs:
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
               raise SystemExit(f"Missing fleet coverage order elements: {missing_order}")
+          network_abort = order_text.split("<on_abort>", 1)[1]
+          if '$ship != this.assignedcontrolled' not in order_text or '$ship == this.assignedcontrolled' not in network_abort:
+              raise SystemExit("Coverage reservations must be owned by the issuing ship and protected on abort")
           if 'known="true"' in order_text:
               raise SystemExit("Fleet coverage must use the supported knownto selector")
           network_order_xml = ET.fromstring(order_text)
@@ -300,6 +303,11 @@ jobs:
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
+          resource_abort = resource_order_text.split("<on_abort>", 1)[1]
+          if '$ship != this.assignedcontrolled' not in resource_order_text or '$ship == this.assignedcontrolled' not in resource_abort:
+              raise SystemExit("Resource-area reservations must be owned by the issuing ship and protected on abort")
+          if 'global.$ESN_ResourceReservations.{$targetsector}' in resource_order_text:
+              raise SystemExit("Resource movement failure must release the resource-area key, not the sector key")
           if 'known="true"' in resource_order_text:
               raise SystemExit("Resource survey must use the supported knownto selector")
           resource_order_xml = ET.fromstring(resource_order_text)
