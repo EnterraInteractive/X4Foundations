@@ -17,7 +17,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 
 - [ ] Assign **Maintain Satellite Network** to a player ship carrying basic satellites.
 - [ ] Confirm it prioritises an uncovered known non-hostile trade station, then other stations and active jump/highway gates, obtains a safe position, and deploys a satellite.
-- [ ] Confirm a station inside the satellite's actual radar range is reported as covered.
+- [ ] Confirm a station inside the satellite's actual radar range is reported as covered. Confirm sectors without an operational central sensor receive one within 20 km of the core.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
 - [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
 - [ ] Confirm a ship with no satellite stock requests normal X4 resupply and resumes after stock is restored.
