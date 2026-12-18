@@ -87,7 +87,9 @@
                   <set_value name="$areaAlreadyAssigned" exact="true"/>
                 </do_if>
                 <do_else>
-                  <remove_value name="global.$ESN_ResourceReservations.{$candidateResourceArea}"/>
+                  <do_if value="global.$ESN_ResourceReservations.{$candidateResourceArea}.$ship == this.assignedcontrolled or global.$ESN_ResourceReservations.{$candidateResourceArea}.$expires le player.age or not global.$ESN_ResourceReservations.{$candidateResourceArea}.$ship.exists">
+                    <remove_value name="global.$ESN_ResourceReservations.{$candidateResourceArea}"/>
+                  </do_if>
                 </do_else>
               </do_if>
               <do_if value="not $areaAlreadyAssigned">
@@ -125,7 +127,9 @@
           <resume label="SURVEY_CYCLE"/>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+          <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled or global.$ESN_ResourceReservations.{$reservationKey}.$expires le player.age or not global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists">
+            <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+          </do_if>
         </do_else>
       </do_if>
       <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
