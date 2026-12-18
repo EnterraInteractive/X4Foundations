@@ -124,14 +124,20 @@ local function parseSnapshot(payload)
   local sectorBlob = fields[9] or ""
   for _, item in ipairs(split(sectorBlob, ";")) do
     local parts = split(item, "|")
-    if #parts >= 6 then
+    if #parts >= 12 then
       result.sectors[#result.sectors + 1] = {
         name = parts[1],
         satellites = tonumber(parts[2]) or 0,
         probes = tonumber(parts[3]) or 0,
         covered = parts[4] == "1",
         surveyed = parts[5] == "1",
-        bestYieldRating = tonumber(parts[6]) or 0,
+        ore = tonumber(parts[6]) or 0,
+        silicon = tonumber(parts[7]) or 0,
+        ice = tonumber(parts[8]) or 0,
+        nividium = tonumber(parts[9]) or 0,
+        hydrogen = tonumber(parts[10]) or 0,
+        helium = tonumber(parts[11]) or 0,
+        methane = tonumber(parts[12]) or 0,
       }
     end
   end
@@ -192,12 +198,14 @@ function menu.createFrame()
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, " ", false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Status     Sector     Satellites     Probes     Best probe rating", false)
+    addTextRow(tableWidget, "Status     Sector     Satellites     Probes     Best yield rating by ware (0-15)", false)
     for _, sector in ipairs(snapshot.sectors) do
       local status = sector.covered and "COVERED" or "GAP"
       local probeStatus = sector.surveyed and "ACTIVE" or "—"
-      addTextRow(tableWidget, string.format("%-8s  %-32s  %3d         %3d       %2d/15 %s",
-        status, sector.name, sector.satellites, sector.probes, sector.bestYieldRating, probeStatus), false)
+      local ratings = string.format("Ore %2d  Si %2d  Ice %2d  Niv %2d  H2 %2d  He %2d  CH4 %2d",
+        sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane)
+      addTextRow(tableWidget, string.format("%-8s  %-26s  %3d         %3d       %s",
+        status, sector.name, sector.satellites, sector.probes, ratings), false)
     end
   end
 
