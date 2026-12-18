@@ -34,7 +34,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Confirm the ship selects a known, non-hostile, non-contested, non-hazardous sector with non-zero yield and no existing player probe, then deploys at a safe resource position.
 - [ ] Confirm the probe becomes operational and publishes its 9.0 best-yield reading; confirm the order then selects another eligible sector after a 60-second deployment cooldown.
 - [ ] Confirm the management menu shows probe readings only, reports non-operational probes separately, and labels sectors without any probe as undiscovered.
-- [ ] Assign two survey ships to the same ware and confirm sector reservations prevent duplicate work.
+- [ ] Assign two survey ships to the same ware and confirm resource-area reservations prevent duplicate deployments. In a sector with multiple resource areas, confirm the order continues to the next undetected area after the first probe becomes operational.
 - [ ] Confirm failed navigation releases the resource-sector reservation and retries later; no eligible unprobed sector causes the order to idle and retry later.
 - [ ] Confirm no-probe stock requests X4 resupply specifically for resource probes.
 
