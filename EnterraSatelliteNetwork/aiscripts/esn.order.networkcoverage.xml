@@ -61,16 +61,18 @@
       <do_for_each name="$sector" in="$knownSectors">
         <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
 
-          <!-- Prioritise known, non-hostile stations: these are the trade-intelligence targets. -->
+          <!-- Prioritise trade stations first, then cover the remaining non-hostile stations. -->
           <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true"/>
+          <set_value name="$prioritizeTrade" exact="true"/>
+          <label name="SCAN_STATIONS"/>
           <do_for_each name="$station" in="$sectorStations">
-            <do_if value="not $station.owner or not $station.owner.mayattack.faction.player">
+            <do_if value="$station.istradestation == $prioritizeTrade and (not $station.owner or not $station.owner.mayattack.faction.player)">
               <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
                 <match_distance value="$station" space="$sector" max="75km"/>
               </find_object>
               <set_value name="$isCovered" exact="false"/>
               <do_for_each name="$satellite" in="$nearbySatellites">
-                <do_if value="$satellite.distanceto.{$station} le $satellite.maxradarrange">
+                <do_if value="$satellite.isoperational and $satellite.distanceto.{$station} le $satellite.maxradarrange">
                   <set_value name="$isCovered" exact="true"/>
                   <break/>
                 </do_if>
@@ -92,6 +94,10 @@
               </do_if>
             </do_if>
           </do_for_each>
+          <do_if value="not $targetobject and $prioritizeTrade">
+            <set_value name="$prioritizeTrade" exact="false"/>
+            <resume label="SCAN_STATIONS"/>
+          </do_if>
           <clear_list list="$sectorStations"/>
 
           <!-- If stations are covered, check active gates so transit corridors are not left blind. -->
