@@ -207,6 +207,20 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
+      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} gt 10km">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
       <!-- Recheck ownership after the trip; do not deploy into a sector or target that became hostile. -->
       <do_if value="($targetsector.owner and $targetsector.owner.mayattack.faction.player) or ($targetobject and $targetobject.owner and $targetobject.owner.mayattack.faction.player)">
         <do_if value="$targetobject">
