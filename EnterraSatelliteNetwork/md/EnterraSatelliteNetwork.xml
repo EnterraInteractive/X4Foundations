@@ -119,7 +119,7 @@
           </do_for_each>
           <set_value name="$tradeStationCount" operation="add" exact="$sectorTradeStationCount" />
           <set_value name="$stationsWithRadarCoverage" operation="add" exact="$sectorCoveredStationCount" />
-          <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
+          <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
           <set_value name="$sectorOperationalResourceProbeCount" exact="0" />
           <set_value name="$sectorNonOperationalResourceProbeCount" exact="0" />
           <set_value name="$bestProbeOreRating" exact="0" />
