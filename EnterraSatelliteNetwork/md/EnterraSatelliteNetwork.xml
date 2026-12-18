@@ -91,34 +91,17 @@
           <set_value name="$tradeStationCount" operation="add" exact="$sectorTradeStationCount" />
           <set_value name="$stationsWithRadarCoverage" operation="add" exact="$sectorCoveredStationCount" />
           <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
-          <set_value name="$bestOreRating" exact="0" />
-          <set_value name="$bestSiliconRating" exact="0" />
-          <set_value name="$bestIceRating" exact="0" />
-          <set_value name="$bestNividiumRating" exact="0" />
-          <set_value name="$bestHydrogenRating" exact="0" />
-          <set_value name="$bestHeliumRating" exact="0" />
-          <set_value name="$bestMethaneRating" exact="0" />
+          <set_value name="$sectorOreRating" exact="$sector.yieldrating.{ware.ore}" />
+          <set_value name="$sectorSiliconRating" exact="$sector.yieldrating.{ware.silicon}" />
+          <set_value name="$sectorIceRating" exact="$sector.yieldrating.{ware.ice}" />
+          <set_value name="$sectorNividiumRating" exact="$sector.yieldrating.{ware.nividium}" />
+          <set_value name="$sectorHydrogenRating" exact="$sector.yieldrating.{ware.hydrogen}" />
+          <set_value name="$sectorHeliumRating" exact="$sector.yieldrating.{ware.helium}" />
+          <set_value name="$sectorMethaneRating" exact="$sector.yieldrating.{ware.methane}" />
+          <set_value name="$bestProbeRating" exact="0" />
           <do_for_each name="$probe" in="$sectorResourceProbes">
-            <do_if value="$probe.bestyieldrating.{ware.ore} gt $bestOreRating">
-              <set_value name="$bestOreRating" exact="$probe.bestyieldrating.{ware.ore}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.silicon} gt $bestSiliconRating">
-              <set_value name="$bestSiliconRating" exact="$probe.bestyieldrating.{ware.silicon}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.ice} gt $bestIceRating">
-              <set_value name="$bestIceRating" exact="$probe.bestyieldrating.{ware.ice}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.nividium} gt $bestNividiumRating">
-              <set_value name="$bestNividiumRating" exact="$probe.bestyieldrating.{ware.nividium}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.hydrogen} gt $bestHydrogenRating">
-              <set_value name="$bestHydrogenRating" exact="$probe.bestyieldrating.{ware.hydrogen}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.helium} gt $bestHeliumRating">
-              <set_value name="$bestHeliumRating" exact="$probe.bestyieldrating.{ware.helium}" />
-            </do_if>
-            <do_if value="$probe.bestyieldrating.{ware.methane} gt $bestMethaneRating">
-              <set_value name="$bestMethaneRating" exact="$probe.bestyieldrating.{ware.methane}" />
+            <do_if value="$probe.bestyieldrating gt $bestProbeRating">
+              <set_value name="$bestProbeRating" exact="$probe.bestyieldrating" />
             </do_if>
           </do_for_each>
           <do_if value="$sectorResourceProbes.count gt 0">
@@ -133,7 +116,7 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $bestOreRating = $bestOreRating, $bestSiliconRating = $bestSiliconRating, $bestIceRating = $bestIceRating, $bestNividiumRating = $bestNividiumRating, $bestHydrogenRating = $bestHydrogenRating, $bestHeliumRating = $bestHeliumRating, $bestMethaneRating = $bestMethaneRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $sectorOreRating = $sectorOreRating, $sectorSiliconRating = $sectorSiliconRating, $sectorIceRating = $sectorIceRating, $sectorNividiumRating = $sectorNividiumRating, $sectorHydrogenRating = $sectorHydrogenRating, $sectorHeliumRating = $sectorHeliumRating, $sectorMethaneRating = $sectorMethaneRating, $bestProbeRating = $bestProbeRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         <clear_list list="$sectorStations" />
@@ -143,7 +126,7 @@
         <set_value name="$sectorReport" exact="''" />
         <do_all exact="$sectorRecords.count" counter="$recordIndex">
           <set_value name="$record" exact="$sectorRecords.{$recordIndex}" />
-          <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$stationCount + '|' + $record.$tradeStationCount + '|' + $record.$coveredStationCount + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + '|' + $record.$bestOreRating + '|' + $record.$bestSiliconRating + '|' + $record.$bestIceRating + '|' + $record.$bestNividiumRating + '|' + $record.$bestHydrogenRating + '|' + $record.$bestHeliumRating + '|' + $record.$bestMethaneRating + ';'" />
+          <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$stationCount + '|' + $record.$tradeStationCount + '|' + $record.$coveredStationCount + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + '|' + $record.$sectorOreRating + '|' + $record.$sectorSiliconRating + '|' + $record.$sectorIceRating + '|' + $record.$sectorNividiumRating + '|' + $record.$sectorHydrogenRating + '|' + $record.$sectorHeliumRating + '|' + $record.$sectorMethaneRating + '|' + $record.$bestProbeRating + ';'" />
         </do_all>
         <set_value name="$networkReport" exact="'' + $knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + $knownStationCount + '|' + $tradeStationCount + '|' + $stationsWithRadarCoverage + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" param="$networkReport" />
@@ -163,18 +146,19 @@
         <remove_value name="$stationCovered" />
         <remove_value name="$sectorTradeStationCount" />
         <remove_value name="$sectorCoveredStationCount" />
+        <remove_value name="$sectorOreRating" />
+        <remove_value name="$sectorSiliconRating" />
+        <remove_value name="$sectorIceRating" />
+        <remove_value name="$sectorNividiumRating" />
+        <remove_value name="$sectorHydrogenRating" />
+        <remove_value name="$sectorHeliumRating" />
+        <remove_value name="$sectorMethaneRating" />
+        <remove_value name="$bestProbeRating" />
         <remove_value name="$sectorRecords" />
         <remove_value name="$sectorReport" />
         <remove_value name="$networkReport" />
         <remove_value name="$record" />
         <remove_value name="$probe" />
-        <remove_value name="$bestOreRating" />
-        <remove_value name="$bestSiliconRating" />
-        <remove_value name="$bestIceRating" />
-        <remove_value name="$bestNividiumRating" />
-        <remove_value name="$bestHydrogenRating" />
-        <remove_value name="$bestHeliumRating" />
-        <remove_value name="$bestMethaneRating" />
         <remove_value name="$sector" />
       </actions>
     </cue>
