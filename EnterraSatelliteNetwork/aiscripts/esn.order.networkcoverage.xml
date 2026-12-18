@@ -206,8 +206,14 @@
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
-      <!-- Stock may have changed while travelling. Resupply rather than issuing an invalid deploy. -->
+      <!-- Stock may have changed while travelling. Release the target reservation before resupplying. -->
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
         <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
