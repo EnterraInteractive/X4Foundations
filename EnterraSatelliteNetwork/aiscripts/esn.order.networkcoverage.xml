@@ -3,9 +3,6 @@
   <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Prioritises known non-hostile trade stations, then other stations and active jump/highway gates. Deploys only where operational player satellites do not provide coverage, adds a central sensor within 20 km of each known sector core, and uses normal navigation and X4 resupply." category="navigation" infinite="true" allowinloop="false">
     <params>
       <param name="preferAdvanced" type="bool" default="false" text="Prefer advanced satellites" comment="Disabled by default to keep network deployment inexpensive. Enable to use 75 km advanced satellites first; the order falls back to basic satellites if needed."/>
-      <param name="debugchance" type="bool" default="0" advanced="true" text="Debug output">
-        <input_param name="truevalue" value="100"/>
-      </param>
     </params>
     <requires>
       <match shiptype="shiptype.lasertower" negate="true"/>
@@ -68,7 +65,7 @@
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
         <remove_value name="$targetzone"/>
-        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="$debugchance" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -414,7 +411,7 @@
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
         <remove_value name="$targetzone"/>
-        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="$debugchance" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
