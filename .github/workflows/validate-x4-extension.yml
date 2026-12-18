@@ -95,6 +95,7 @@ jobs:
               'move.generic',
               'maxradarrange',
               'match_distance',
+              'get_safe_pos',
               'class.station',
               'set_order_syncpoint_reached',
               'ESN_CoverageReservations',
@@ -112,6 +113,7 @@ jobs:
               'onlyundetected="true"',
               'ignoredangerousregions="true"',
               'launch_resourceprobe',
+              'get_safe_pos',
               'ESN_ResourceReservations',
           ]
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
