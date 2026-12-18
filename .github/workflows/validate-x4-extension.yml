@@ -41,6 +41,11 @@ jobs:
           content = ET.parse(root / "content.xml").getroot()
           if content.tag != "content" or content.attrib.get("id") != "EnterraSatelliteNetwork":
               raise SystemExit("Unexpected extension content.xml identity")
+          aiscript_files = list((root / "aiscripts").glob("*.xml"))
+          for path in aiscript_files:
+              script = ET.parse(path).getroot()
+              if script.tag != "aiscript":
+                  raise SystemExit(f"Expected aiscript root: {path}")
           md_files = list((root / "md").glob("*.xml"))
           for path in md_files:
               md = ET.parse(path).getroot()
@@ -59,6 +64,17 @@ jobs:
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
               raise SystemExit(f"Missing required network telemetry elements: {missing}")
+          order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
+          required_order_features = [
+              'id="ESNNetworkCoverage"',
+              'deployablecategory.satellite',
+              'find_sector',
+              'launch_satellite',
+              'move.generic',
+          ]
+          missing_order = [feature for feature in required_order_features if feature not in order_text]
+          if missing_order:
+              raise SystemExit(f"Missing fleet coverage order elements: {missing_order}")
           if not (root / "libraries" / "wares.xml").is_file():
               raise SystemExit("Missing equipment price diff")
           ui = ET.parse(root / "ui.xml").getroot()
@@ -69,5 +85,5 @@ jobs:
               import subprocess
               subprocess.run(["luac5.1", "-p", str(path)], check=True)
               print(f"Lua syntax OK: {path}")
-          print(f"Validated {len(files)} XML files, {len(lua_files)} Lua files, and required network telemetry")
+          print(f"Validated {len(files)} XML files, {len(lua_files)} Lua files, the network telemetry contract, and fleet order structure")
           PY
