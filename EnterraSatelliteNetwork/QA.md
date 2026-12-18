@@ -9,7 +9,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Install only the `EnterraSatelliteNetwork` folder under `extensions`; leave the original `sectorsatellites` package untouched and disable that original extension while testing to avoid overlapping behavior.
 - [ ] Confirm the extension is enabled and X4 reports no Mission Director, AI-script, or UI Lua errors.
 - [ ] Open the top-level **Enterra Satellite Network** menu.
-- [ ] Confirm the initial snapshot appears after the first audit.
+- [ ] Confirm opening the management menu requests an immediate network refresh and the initial snapshot appears without waiting for the five-minute background interval.
 - [ ] Use **Refresh network now** and confirm the report updates.
 - [ ] Save, reload, and confirm alert/automation settings and launch/loss counters persist.
 
