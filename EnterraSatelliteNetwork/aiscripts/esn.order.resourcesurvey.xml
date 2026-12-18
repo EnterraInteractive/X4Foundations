@@ -99,7 +99,9 @@
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
       <!-- Another probe may have revealed the area while this ship was travelling. -->
-      <do_if value="$targetResourceArea.isdetectedby.faction.player">
+      <set_value name="$currentResourceArea" exact="null"/>
+      <find_closest_resource ware="$ware" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
+      <do_if value="$currentResourceArea != $targetResourceArea">
         <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
         <wait exact="5s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -117,9 +119,6 @@
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
       <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
-      <do_if value="$newProbe">
-        <debug_text text="'[Enterra Satellite Network] Survey probe deployed for ' + $ware + ' in ' + $targetsector.knownname + '.'" chance="100"/>
-      </do_if>
       <remove_value name="$newProbe"/>
       <remove_value name="$targetsector"/>
       <remove_value name="$targetposition"/>
@@ -141,6 +140,8 @@
     <remove_value name="$targetposition"/>
     <remove_value name="$targetResourceArea"/>
     <remove_value name="$resourceDistance"/>
+    <remove_value name="$currentResourceArea"/>
+    <remove_value name="$currentResourcePosition"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
