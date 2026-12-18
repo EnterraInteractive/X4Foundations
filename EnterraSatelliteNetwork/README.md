@@ -49,4 +49,4 @@ The current package includes the native management menu and save-safe snapshot b
 
 ## Installation
 
-Copy the EnterraSatelliteNetwork folder into the game's extensions directory. Do not install it over the original Sector Satellites folder. Keep only one copy of this extension ID installed.
+Copy the EnterraSatelliteNetwork folder into the game's extensions directory. This is a standalone alternative: do not install it over the original Sector Satellites folder, and disable the original Sector Satellites extension while using this one to avoid overlapping satellite behavior. Keep only one copy of this extension ID installed.
