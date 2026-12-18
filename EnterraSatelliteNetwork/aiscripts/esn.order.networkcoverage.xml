@@ -179,7 +179,20 @@
 
       <!-- Place the deployable near the uncovered station or gate, not blindly at sector centre. -->
       <do_if value="$targetobject">
-        <create_position name="$targetposition" space="$targetsector" object="$targetobject" z="2km + this.assignedcontrolled.size" max="[1500m - this.assignedcontrolled.size, 1m].max"/>
+        <get_safe_pos result="$targetposition" zone="$targetsector" radius="5km" value="$targetobject.position" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+      </do_if>
+      <do_else>
+        <get_safe_pos result="$targetposition" zone="$targetsector" radius="5km" value="$targetsector.coreposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+      </do_else>
+      <do_if value="not $targetposition">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
       </do_if>
 
       <label name="MOVE_TO_SECTOR"/>
