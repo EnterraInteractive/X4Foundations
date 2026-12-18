@@ -213,7 +213,13 @@ jobs:
               ("$sectorHydrogenRating", "sectorHydrogenRating"),
               ("$sectorHeliumRating", "sectorHeliumRating"),
               ("$sectorMethaneRating", "sectorMethaneRating"),
-              ("$bestProbeRating", "bestProbeRating"),
+              ("$bestProbeOreRating", "bestProbeOreRating"),
+              ("$bestProbeSiliconRating", "bestProbeSiliconRating"),
+              ("$bestProbeIceRating", "bestProbeIceRating"),
+              ("$bestProbeNividiumRating", "bestProbeNividiumRating"),
+              ("$bestProbeHydrogenRating", "bestProbeHydrogenRating"),
+              ("$bestProbeHeliumRating", "bestProbeHeliumRating"),
+              ("$bestProbeMethaneRating", "bestProbeMethaneRating"),
           ]
           missing_contract = [
               f"{md_key} -> {lua_key}"
