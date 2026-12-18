@@ -43,6 +43,8 @@ jobs:
               raise SystemExit("Unexpected extension content.xml identity")
           if content.attrib.get("save") != "1":
               raise SystemExit("Extension must declare save compatibility")
+          if content.attrib.get("version") != "101" or content.attrib.get("date") != "2026-12-18":
+              raise SystemExit("Extension version/date metadata is stale")
           wares_text = (root / "libraries" / "wares.xml").read_text(encoding="utf-8")
           required_prices = [
               "satellite_mk1",
