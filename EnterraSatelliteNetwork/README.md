@@ -9,7 +9,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Initializes on new games and save loads.
 - Maintains a shared network snapshot in the global MD namespace.
 - Performs a low-frequency audit of known sectors and operational player-owned satellites.
-- Counts known sectors with and without operational satellites, plus the operational player satellite total.
+- Counts known sectors with and without operational satellites, plus operational and non-operational satellite totals.
 - Counts operational player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Reports the best yield readings from operational resource probes for ore, silicon, ice, nividium, hydrogen, helium, and methane. Sectors without a probe are marked undiscovered; non-operational probes are counted separately, and the menu does not expose hidden sector-wide yield data.
 - Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, operational satellite counts, resource-probe counts, and probe-reported resource yields while preserving resource discovery fog.
