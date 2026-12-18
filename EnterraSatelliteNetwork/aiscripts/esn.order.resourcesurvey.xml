@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="esn.order.resourcesurvey" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
+  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Finds the nearest undetected resource area for the selected minable ware, travels there, and deploys a resource probe. Repeats until no undetected areas remain. Requires resource-probe ammunition." category="trade" infinite="true" allowinloop="false">
+    <params>
+      <param name="ware" type="ware" default="ware.ore" text="Resource to survey" comment="Choose the minable resource ware whose undetected resource areas should be surveyed.">
+        <input_param name="isminable" value="true"/>
+      </param>
+    </params>
+    <requires>
+      <match shiptype="shiptype.lasertower" negate="true"/>
+      <match class="class.spacesuit" negate="true"/>
+    </requires>
+    <location condition="this.ship.isplayerowned"/>
+  </order>
+
+  <interrupts>
+    <handler ref="SectorChangeHandler"/>
+    <handler ref="TargetInvalidHandler"/>
+    <handler ref="AttackHandler"/>
+    <handler ref="MissileLockHandler"/>
+    <handler ref="ScannedHandler"/>
+    <handler ref="InspectedHandler"/>
+    <handler ref="FoundAbandonedHandler"/>
+    <handler ref="FoundLockboxHandler"/>
+    <handler ref="ResupplyHandler"/>
+    <handler ref="TideHandler"/>
+  </interrupts>
+
+  <attention min="unknown">
+    <actions>
+      <set_value name="$category" exact="deployablecategory.resourceprobe"/>
+      <label name="SURVEY_CYCLE"/>
+
+      <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
+        <resume label="FINISH"/>
+      </do_if>
+      <do_if value="not global.$ESN_Settings.$automationEnabled">
+        <wait exact="30s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <set_value name="$targetsector" exact="null"/>
+      <set_value name="$targetposition" exact="null"/>
+      <set_value name="$targetResourceArea" exact="null"/>
+      <set_value name="$resourceDistance" exact="null"/>
+
+      <!-- X4 9.00 resource-area search: only choose areas not already detected by the player. -->
+      <find_closest_resource ware="$ware" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" sector="$targetsector" position="$targetposition" resourcearea="$targetResourceArea" distance="$resourceDistance"/>
+
+      <do_if value="not $targetResourceArea or not $targetsector or not $targetposition">
+        <wait exact="300s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+      <do_if value="not $targetsector.known or ($targetsector.owner and $targetsector.owner.mayattack.faction.player)">
+        <wait exact="300s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <!-- Avoid two assigned survey ships racing to the same resource area. -->
+      <do_if value="global.$ESN_ResourceReservations.{$targetResourceArea}?">
+        <do_if value="global.$ESN_ResourceReservations.{$targetResourceArea}.$expires gt player.age and global.$ESN_ResourceReservations.{$targetResourceArea}.$ship.exists">
+          <wait exact="60s"/>
+          <resume label="SURVEY_CYCLE"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        </do_else>
+      </do_if>
+      <set_value name="global.$ESN_ResourceReservations.{$targetResourceArea}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+
+      <label name="MOVE_TO_RESOURCE_SECTOR"/>
+      <do_if value="this.assignedcontrolled.sector != $targetsector">
+        <set_command command="command.move" param="$targetsector"/>
+        <run_script name="'move.generic'">
+          <param name="destination" value="$targetsector"/>
+          <param name="endintargetzone" value="true"/>
+          <param name="recallsubordinates" value="true"/>
+        </run_script>
+        <wait exact="1s"/>
+        <do_if value="this.assignedcontrolled.sector != $targetsector">
+          <resume label="MOVE_TO_RESOURCE_SECTOR"/>
+        </do_if>
+      </do_if>
+
+      <label name="POSITION_AT_RESOURCE_AREA"/>
+      <move_to object="this.assignedcontrolled" destination="$targetposition" finishonapproach="false" forceposition="true" travel="true">
+        <position value="$targetposition"/>
+        <interrupt_after_time time="1s"/>
+      </move_to>
+      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} ge 1km">
+        <resume label="POSITION_AT_RESOURCE_AREA"/>
+      </do_if>
+      <stop_moving object="this.assignedcontrolled" immediate="true"/>
+
+      <!-- Another probe may have revealed the area while this ship was travelling. -->
+      <do_if value="$targetResourceArea.isdetectedby.faction.player">
+        <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        <wait exact="5s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <launch_resourceprobe object="this.assignedcontrolled" category="$category" name="$newProbe"/>
+      <do_if value="@this.assignedcontrolled.order.isinfinite">
+        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
+      </do_if>
+      <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+      <do_if value="$newProbe">
+        <debug_text text="'[Enterra Satellite Network] Survey probe deployed for ' + $ware + ' in ' + $targetsector.knownname + '.'" chance="100"/>
+      </do_if>
+      <remove_value name="$newProbe"/>
+      <remove_value name="$targetsector"/>
+      <remove_value name="$targetposition"/>
+      <remove_value name="$targetResourceArea"/>
+      <wait exact="5s"/>
+      <resume label="SURVEY_CYCLE"/>
+
+      <label name="FINISH"/>
+      <remove_value name="$category"/>
+    </actions>
+  </attention>
+
+  <on_abort>
+    <do_if value="$targetResourceArea">
+      <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+    </do_if>
+    <remove_value name="$newProbe"/>
+    <remove_value name="$targetsector"/>
+    <remove_value name="$targetposition"/>
+    <remove_value name="$targetResourceArea"/>
+    <remove_value name="$resourceDistance"/>
+    <remove_value name="$category"/>
+  </on_abort>
+</aiscript>
