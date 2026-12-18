@@ -39,6 +39,12 @@
         <do_if value="not global.$ESN_ResourceReservations?">
           <set_value name="global.$ESN_ResourceReservations" exact="table[]" />
         </do_if>
+        <do_if value="not global.$ESN_LastSatelliteLaunchedByShip?">
+          <set_value name="global.$ESN_LastSatelliteLaunchedByShip" exact="table[]" />
+        </do_if>
+        <do_if value="not global.$ESN_LastResourceProbeLaunchedByShip?">
+          <set_value name="global.$ESN_LastResourceProbeLaunchedByShip" exact="table[]" />
+        </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <do_if value="not global.$ESN_LastHostileAlertByTarget?">
           <set_value name="global.$ESN_LastHostileAlertByTarget" exact="table[]" />
@@ -312,6 +318,7 @@
         <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.satellite" />
       </conditions>
       <actions>
+        <set_value name="global.$ESN_LastSatelliteLaunchedByShip.{$event.object}" exact="event.param2" />
         <set_value name="global.$ESN_EventStats.$satellitesLaunched" operation="add" exact="1" />
         <do_if value="global.$ESN_NetworkSnapshot?">
           <set_value name="global.$ESN_NetworkSnapshot.$satellitesLaunched" exact="global.$ESN_EventStats.$satellitesLaunched" />
@@ -327,6 +334,7 @@
         <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
       </conditions>
       <actions>
+        <set_value name="global.$ESN_LastResourceProbeLaunchedByShip.{$event.object}" exact="event.param2" />
         <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
         <do_if value="global.$ESN_NetworkSnapshot?">
           <set_value name="global.$ESN_NetworkSnapshot.$resourceProbesLaunched" exact="global.$ESN_EventStats.$resourceProbesLaunched" />
