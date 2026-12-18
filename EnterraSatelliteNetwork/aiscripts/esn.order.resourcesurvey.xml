@@ -33,6 +33,7 @@
   <attention min="unknown">
     <actions>
       <set_value name="$category" exact="deployablecategory.resourceprobe"/>
+      <set_value name="$probeMacro" exact="macro.eq_arg_resourceprobe_01_macro"/>
       <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
         <resume label="FINISH"/>
       </do_if>
@@ -46,7 +47,7 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+      <do_if value="not this.assignedcontrolled.ammostorage.{$probeMacro}.count">
         <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="0"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -178,7 +179,19 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <launch_resourceprobe object="this.assignedcontrolled" name="$newProbe"/>
+      <!-- X4's launch_resourceprobe action accepts a macro, not a result name. -->
+      <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
+      <set_value name="$newProbe" exact="null"/>
+      <launch_resourceprobe object="this.assignedcontrolled" macro="$probeMacro"/>
+      <set_value name="$launchWaitUntil" exact="player.age + 30s"/>
+      <label name="WAIT_FOR_PROBE_LAUNCH"/>
+      <do_if value="not global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}? and player.age lt $launchWaitUntil">
+        <wait exact="1s"/>
+        <resume label="WAIT_FOR_PROBE_LAUNCH"/>
+      </do_if>
+      <set_value name="$newProbe" exact="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
+      <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
+      <remove_value name="$launchWaitUntil"/>
       <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
       <do_if value="$newProbe and $newProbe.exists and not $newProbe.isoperational and player.age lt $probeWaitUntil">
@@ -209,6 +222,7 @@
 
       <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
       <remove_value name="$newProbe"/>
+      <remove_value name="$launchWaitUntil"/>
       <remove_value name="$probeWaitUntil"/>
       <remove_value name="$probeReadingWaitUntil"/>
       <remove_value name="$targetsector"/>
@@ -230,6 +244,8 @@
       <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
     </do_if>
     <remove_value name="$newProbe"/>
+    <remove_value name="$launchWaitUntil"/>
+    <remove_value name="$probeMacro"/>
     <remove_value name="$probeWaitUntil"/>
     <remove_value name="$probeReadingWaitUntil"/>
     <remove_value name="$targetsector"/>
