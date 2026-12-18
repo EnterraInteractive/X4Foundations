@@ -121,8 +121,8 @@ end
 
 local function readNetworkSnapshot()
   ensurePlayerId()
-  local data = GetNPCBlackboard(playerId, "$ESN_NetworkSnapshot")
-  if type(data) ~= "table" then return nil end
+  local ok, data = pcall(GetNPCBlackboard, playerId, "$ESN_NetworkSnapshot")
+  if not ok or type(data) ~= "table" then return nil end
 
   local result = {
     known = tonumber(data.knownSectorCount) or 0,
