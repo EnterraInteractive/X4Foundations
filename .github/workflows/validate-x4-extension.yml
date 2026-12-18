@@ -81,9 +81,6 @@ jobs:
               'event_resourceprobe_launched',
               'event.param2.isplayerowned',
               'event.param2.deployablecategory',
-              'ESN_LastSatelliteLaunchedByShip',
-              'ESN_LastResourceProbeLaunchedByShip',
-              'event.object and event.object.exists',
               'event.param.owner.mayattack.faction.player',
               'event.param.deployablecategory',
               'event.param2.isplayerowned',
@@ -144,10 +141,8 @@ jobs:
               '$preferAdvanced',
               'macro.eq_arg_satellite_01_macro',
               'macro="$satelliteMacro"',
+              'name="$newSatellite"',
               'ESN_LastSatelliteLaunchedByShip',
-              'WAIT_FOR_SATELLITE_LAUNCH',
-              'match macro="$satelliteMacro"',
-              'match_distance value="$safeDeployPosition" max="10km"',
               'param2="[false, null, $category]"',
               'set_order_syncpoint_reached',
               'WAIT_FOR_SATELLITE_OPERATIONAL',
@@ -185,7 +180,7 @@ jobs:
               raise SystemExit("Fleet coverage must use the supported knownto selector")
           network_order_xml = ET.fromstring(order_text)
           satellite_launch = network_order_xml.find(".//launch_satellite")
-          if satellite_launch is None or set(satellite_launch.attrib) != {"object", "macro"}:
+          if satellite_launch is None or set(satellite_launch.attrib) != {"object", "macro", "name"}:
               raise SystemExit("launch_satellite must use exactly the supported object and macro attributes")
           if order_text.count('find_object groupname="$sectorStations"') != 1:
               raise SystemExit("Global station-priority pass must scan each sector's stations only once per pass")
@@ -199,6 +194,8 @@ jobs:
               'minrating="$minrating"',
               'find_closest_resource',
               'resourcearea="$targetResourceArea"',
+              'onlyundetected="true"',
+              'ignoredangerousregions="true"',
               'not $targetResourceArea',
               'result="$movesuccess"',
               'not $movesuccess',
@@ -217,10 +214,8 @@ jobs:
               'launch_resourceprobe',
               'macro.eq_arg_resourceprobe_01_macro',
               'macro="$probeMacro"',
+              'name="$newProbe"',
               'ESN_LastResourceProbeLaunchedByShip',
-              'WAIT_FOR_PROBE_LAUNCH',
-              'match macro="$probeMacro"',
-              'match_distance value="$safeResourcePosition" max="10km"',
               'param2="[false, null, $category]"',
               'WAIT_FOR_PROBE_OPERATIONAL',
               'WAIT_FOR_RESOURCE_DETECTION',
@@ -240,11 +235,11 @@ jobs:
               raise SystemExit("Resource survey must use the supported knownto selector")
           resource_order_xml = ET.fromstring(resource_order_text)
           resource_launch = resource_order_xml.find(".//launch_resourceprobe")
-          if resource_launch is None or set(resource_launch.attrib) != {"object", "macro"}:
+          if resource_launch is None or set(resource_launch.attrib) != {"object", "macro", "name"}:
               raise SystemExit("launch_resourceprobe must use exactly the supported object and macro attributes")
           if 'wait exact="15s"' in resource_order_text:
               raise SystemExit("Resource survey must not rescan the galaxy every 15 seconds")
-          unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions="]
+          unsupported_resource_args = ["useundiscovered="]
           present_unsupported = [feature for feature in unsupported_resource_args if feature in resource_order_text]
           if present_unsupported:
               raise SystemExit(f"Unsupported resource-search attributes remain: {present_unsupported}")
