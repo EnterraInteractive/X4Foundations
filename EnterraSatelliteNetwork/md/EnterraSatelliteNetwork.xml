@@ -261,9 +261,9 @@
         <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
       </conditions>
       <actions>
-        <do_if value="not global.$ESN_LastHostileAlertByTarget.{$event.param}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{$event.param} + 30s)">
+        <do_if value="not global.$ESN_LastHostileAlertByTarget.{event.param}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{event.param} + 30s)">
           <write_incoming_message title="'[Satellite Network] Hostile contact detected'" text="'Hostile ' + event.param.knownname + ' detected by ' + event.object.knownname + ' in ' + event.param.sector.knownname + '.'" source="event.param" highpriority="true" />
-          <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.param}" exact="player.age" />
+          <set_value name="global.$ESN_LastHostileAlertByTarget.{event.param}" exact="player.age" />
         </do_if>
       </actions>
     </cue>
@@ -274,9 +274,9 @@
         <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
       </conditions>
       <actions>
-        <do_if value="not global.$ESN_LastHostileAlertByTarget.{$event.object}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{$event.object} + 30s)">
+        <do_if value="not global.$ESN_LastHostileAlertByTarget.{event.object}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{event.object} + 30s)">
           <write_incoming_message title="'[Satellite Network] Hostile attack detected'" text="'Hostile ' + event.param.knownname + ' attacked ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
-          <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.object}" exact="player.age" />
+          <set_value name="global.$ESN_LastHostileAlertByTarget.{event.object}" exact="player.age" />
         </do_if>
       </actions>
     </cue>
