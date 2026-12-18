@@ -256,6 +256,7 @@
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$satellitesLaunched" operation="add" exact="1" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
     <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
@@ -265,6 +266,7 @@
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
   </cues>
