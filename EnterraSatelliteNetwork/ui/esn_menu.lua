@@ -103,54 +103,63 @@ local function split(value, separator)
   return result
 end
 
-local function parseSnapshot(payload)
-  local fields = {}
-  local cursor = 1
-  for index = 1, 11 do
-    local delimiter = string.find(payload, "|", cursor, true)
-    if not delimiter then return nil end
-    fields[index] = string.sub(payload, cursor, delimiter - 1)
-    cursor = delimiter + 1
+local ffi = require("ffi")
+local C = ffi.C
+pcall(ffi.cdef, "typedef uint64_t UniverseID;")
+pcall(ffi.cdef, "UniverseID GetPlayerID(void);")
+local playerId = 0
+
+local function ensurePlayerId()
+  if playerId == 0 then
+    playerId = ConvertStringTo64Bit(tostring(C.GetPlayerID()))
   end
-  fields[12] = string.sub(payload, cursor)
+end
+
+local function asBoolean(value)
+  return value == true or value == 1
+end
+
+local function readNetworkSnapshot()
+  ensurePlayerId()
+  local data = GetNPCBlackboard(playerId, "$ESN_NetworkSnapshot")
+  if type(data) ~= "table" then return nil end
+
   local result = {
-    known = tonumber(fields[1]) or 0,
-    covered = tonumber(fields[2]) or 0,
-    uncovered = tonumber(fields[3]) or 0,
-    satellites = tonumber(fields[4]) or 0,
-    probeSectors = tonumber(fields[5]) or 0,
-    probes = tonumber(fields[6]) or 0,
-    knownStations = tonumber(fields[7]) or 0,
-    tradeStations = tonumber(fields[8]) or 0,
-    stationsWithRadarCoverage = tonumber(fields[9]) or 0,
-    satelliteLaunches = tonumber(fields[10]) or 0,
-    probeLaunches = tonumber(fields[11]) or 0,
+    known = tonumber(data.knownSectorCount) or 0,
+    covered = tonumber(data.coveredSectorCount) or 0,
+    uncovered = tonumber(data.uncoveredSectorCount) or 0,
+    satellites = tonumber(data.satelliteCount) or 0,
+    probeSectors = tonumber(data.sectorsWithResourceProbes) or 0,
+    probes = tonumber(data.resourceProbeCount) or 0,
+    knownStations = tonumber(data.knownStationCount) or 0,
+    tradeStations = tonumber(data.tradeStationCount) or 0,
+    stationsWithRadarCoverage = tonumber(data.stationsWithRadarCoverage) or 0,
+    satelliteLaunches = tonumber(data.satellitesLaunched) or 0,
+    probeLaunches = tonumber(data.resourceProbesLaunched) or 0,
     sectors = {},
   }
-  local sectorBlob = fields[12] or ""
-  for _, item in ipairs(split(sectorBlob, ";")) do
-    local parts = split(item, "|")
-    if #parts >= 16 then
-      result.sectors[#result.sectors + 1] = {
-        name = parts[1],
-        stations = tonumber(parts[2]) or 0,
-        tradeStations = tonumber(parts[3]) or 0,
-        coveredStations = tonumber(parts[4]) or 0,
-        satellites = tonumber(parts[5]) or 0,
-        probes = tonumber(parts[6]) or 0,
-        covered = parts[7] == "1",
-        surveyed = parts[8] == "1",
-        ore = tonumber(parts[9]) or 0,
-        silicon = tonumber(parts[10]) or 0,
-        ice = tonumber(parts[11]) or 0,
-        nividium = tonumber(parts[12]) or 0,
-        hydrogen = tonumber(parts[13]) or 0,
-        helium = tonumber(parts[14]) or 0,
-        methane = tonumber(parts[15]) or 0,
-        bestProbeRating = tonumber(parts[16]) or 0,
-      }
-    end
+
+  for _, sector in ipairs(data.sectors or {}) do
+    result.sectors[#result.sectors + 1] = {
+      name = tostring(sector.sectorName or ""),
+      stations = tonumber(sector.stationCount) or 0,
+      tradeStations = tonumber(sector.tradeStationCount) or 0,
+      coveredStations = tonumber(sector.coveredStationCount) or 0,
+      satellites = tonumber(sector.satelliteCount) or 0,
+      probes = tonumber(sector.resourceProbeCount) or 0,
+      covered = asBoolean(sector.hasSatelliteCoverage),
+      surveyed = asBoolean(sector.hasResourceProbe),
+      ore = tonumber(sector.sectorOreRating) or 0,
+      silicon = tonumber(sector.sectorSiliconRating) or 0,
+      ice = tonumber(sector.sectorIceRating) or 0,
+      nividium = tonumber(sector.sectorNividiumRating) or 0,
+      hydrogen = tonumber(sector.sectorHydrogenRating) or 0,
+      helium = tonumber(sector.sectorHeliumRating) or 0,
+      methane = tonumber(sector.sectorMethaneRating) or 0,
+      bestProbeRating = tonumber(sector.bestProbeRating) or 0,
+    }
   end
+
   table.sort(result.sectors, function(a, b)
     if a.covered ~= b.covered then return not a.covered end
     return string.lower(a.name) < string.lower(b.name)
@@ -244,6 +253,7 @@ end
 
 function menu.onShowMenu()
   syncTopLevelEntry()
+  menu.snapshot = readNetworkSnapshot()
   AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RequestSettings", "")
   Helper.setTabScrollCallback(menu, menu.onTabScroll)
   menu.createFrame()
@@ -272,14 +282,8 @@ local function onSettingsUpdated(_, payload)
   if menu.infoFrame then menu.createFrame() end
 end
 
-local function onNetworkSnapshot(_, payload)
-  if type(payload) ~= "string" then return end
-  local parsed = parseSnapshot(payload)
-  if not parsed then
-    DebugError("[Enterra Satellite Network] Ignored malformed network snapshot event.")
-    return
-  end
-  menu.snapshot = parsed
+local function onNetworkSnapshot()
+  menu.snapshot = readNetworkSnapshot()
   if menu.infoFrame then menu.createFrame() end
 end
 
