@@ -98,6 +98,9 @@ jobs:
           md_text = (root / "md" / "EnterraSatelliteNetwork.xml").read_text(encoding="utf-8")
           required_md_features = [
               'name="ESN_NetworkAudit"',
+              'event_satellite_launched space="player.galaxy"',
+              'event_resourceprobe_launched space="player.galaxy"',
+              '<event_player_owned_destroyed />',
               'player.entity.$ESN_NetworkSnapshot',
               'name="$sectorRecords"',
               '$sectors = $sectorRecords',
