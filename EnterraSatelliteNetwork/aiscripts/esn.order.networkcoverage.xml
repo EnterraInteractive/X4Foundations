@@ -273,6 +273,28 @@
       <do_if value="@this.assignedcontrolled.order.isinfinite">
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
+
+      <set_value name="$deploymentWaitUntil" exact="player.age + 120s"/>
+      <label name="WAIT_FOR_SATELLITE_OPERATIONAL"/>
+      <do_if value="$newSatellite and $newSatellite.exists and not $newSatellite.isoperational and player.age lt $deploymentWaitUntil">
+        <wait exact="5s"/>
+        <resume label="WAIT_FOR_SATELLITE_OPERATIONAL"/>
+      </do_if>
+      <do_if value="not $newSatellite or not $newSatellite.exists or not $newSatellite.isoperational">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
+        <remove_value name="$newSatellite"/>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$deploymentWaitUntil"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
       <do_if value="$newSatellite and $targetobject">
         <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + $targetobject.knownname + '.'" chance="$debugchance"/>
       </do_if>
@@ -286,6 +308,7 @@
         <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
       </do_else>
       <remove_value name="$newSatellite"/>
+      <remove_value name="$deploymentWaitUntil"/>
       <remove_value name="$targetsector"/>
       <remove_value name="$targetobject"/>
       <remove_value name="$targetposition"/>
@@ -299,6 +322,7 @@
 
   <on_abort>
     <remove_value name="$newSatellite"/>
+    <remove_value name="$deploymentWaitUntil"/>
     <remove_value name="$targetsector"/>
     <remove_value name="$targetobject"/>
     <remove_value name="$targetposition"/>
