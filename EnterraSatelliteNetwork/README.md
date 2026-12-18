@@ -20,6 +20,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, and deploys only where coverage is missing. Empty sectors receive a central sensor. Expiring shared target reservations prevent multiple assigned ships from racing to deploy at the same gap. The order requests normal X4 resupply when stock is empty.
+- Adds a separate resource-survey ship order: choose a minable ware, and the ship locates undetected X4 9.0 resource areas, avoids dangerous regions, travels to the area, and deploys a resource probe. Expiring resource-area reservations prevent duplicate probes from multiple survey ships.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
 - Rebalances vanilla equipment prices while preserving the vanilla production recipes:
@@ -29,14 +30,13 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Remaining work
 
-1. Optional resource-probe deployment automation based on X4 9.0 resource-area discovery; the current version reports existing probes and live sector/probe yield ratings without blindly spamming probes.
-2. More granular hostile-contact filtering and alert routing; the current alert is triggered by hostile attacks on player-owned assets.
-3. User-adjustable price profiles; the current economy rebalance uses fixed low prices while preserving vanilla production recipes.
-4. Full X4 9.00 schema validation and in-game integration/performance testing.
+1. More granular hostile-contact filtering and alert routing; the current alert is triggered by hostile attacks on player-owned assets.
+2. User-adjustable price profiles; the current economy rebalance uses fixed low prices while preserving vanilla production recipes.
+3. Full X4 9.00 schema validation and in-game integration/performance testing.
 
 ## Development status
 
-The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, hostile-attack alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
+The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, the selected-ware resource-survey order, hostile-attack alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
 
 ## Installation
 
