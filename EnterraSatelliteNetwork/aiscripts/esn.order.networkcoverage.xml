@@ -370,6 +370,8 @@
     <remove_value name="$targetsector"/>
     <remove_value name="$targetobject"/>
     <remove_value name="$targetposition"/>
+    <remove_value name="$safeDeployPosition"/>
+    <remove_value name="$moveDestination"/>
     <do_if value="$targetobject">
       <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
     </do_if>
