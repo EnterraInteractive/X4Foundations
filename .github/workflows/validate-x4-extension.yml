@@ -113,6 +113,8 @@ jobs:
               'event.param3 != killmethod.removed',
               'lostResourceArea',
               'resourceAreaAssignment.$probe == event.param',
+              'valuename="$resourceAreaAssignment"',
+              'exact="$resourceAreaKey"',
               'global.$ESN_ResourceAreaAssignments.{$lostResourceArea}',
               'satellitesLost',
               'nonOperationalSatelliteCount',
