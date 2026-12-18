@@ -418,25 +418,9 @@
         <resume label="NETWORK_CYCLE"/>
       </do_if>
 
-      <!-- X4's launch_satellite action accepts a macro, not a deployable category or result name. -->
-      <remove_value name="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
+      <!-- Use the selected macro and capture the launched object through X4's name output. -->
       <set_value name="$newSatellite" exact="null"/>
-      <launch_satellite object="this.assignedcontrolled" macro="$satelliteMacro"/>
-      <set_value name="$launchWaitUntil" exact="player.age + 30s"/>
-      <label name="WAIT_FOR_SATELLITE_LAUNCH"/>
-      <do_if value="not global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}? and player.age lt $launchWaitUntil">
-        <wait exact="1s"/>
-        <resume label="WAIT_FOR_SATELLITE_LAUNCH"/>
-      </do_if>
-      <set_value name="$newSatellite" exact="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
-      <remove_value name="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
-      <do_if value="not $newSatellite">
-        <find_object name="$newSatellite" owner="faction.player" space="$targetsector" class="class.satellite">
-          <match macro="$satelliteMacro"/>
-          <match_distance value="$safeDeployPosition" max="10km"/>
-        </find_object>
-      </do_if>
-      <remove_value name="$launchWaitUntil"/>
+      <launch_satellite object="this.assignedcontrolled" macro="$satelliteMacro" name="$newSatellite"/>
 
       <set_value name="$deploymentWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_SATELLITE_OPERATIONAL"/>
