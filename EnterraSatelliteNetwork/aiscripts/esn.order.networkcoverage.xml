@@ -459,8 +459,7 @@
         <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
       </do_else>
       <remove_value name="$newSatellite"/>
-      <remove_value name="$launchWaitUntil"/>
-      <remove_value name="$deploymentWaitUntil"/>
+        <remove_value name="$deploymentWaitUntil"/>
       <remove_value name="$targetsector"/>
       <remove_value name="$targetobject"/>
       <remove_value name="$targetposition"/>
@@ -476,7 +475,6 @@
   </attention>
 
   <on_abort>
-    <remove_value name="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
     <remove_value name="$newSatellite"/>
     <remove_value name="$launchWaitUntil"/>
     <remove_value name="$satelliteMacro"/>
