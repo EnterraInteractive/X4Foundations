@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.networkcoverage" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Automatically travel to known, safe sectors without player satellite coverage and deploy a satellite. Repeats as new sectors are discovered. Requires satellite ammunition." category="trade" infinite="true" allowinloop="false">
+  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Automatically cover known, non-hostile stations and gates that are outside the radar range of every functional player satellite. The ship travels normally, deploys only where coverage is missing, and requests normal X4 resupply." category="trade" infinite="true" allowinloop="false">
     <params>
       <param name="debugchance" type="bool" default="0" advanced="true" text="Debug output">
         <input_param name="truevalue" value="100"/>
@@ -35,36 +35,113 @@
         <resume label="FINISH"/>
       </do_if>
 
-      <!-- Request normal X4 resupply when the assigned ship has no satellite stock. -->
+      <!-- Ask X4's normal resupply system for satellite stock before searching for work. -->
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
-        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
 
-      <!-- Select the first known, non-hostile sector without a functional player satellite. -->
       <set_value name="$knownSectors" exact="null"/>
       <set_value name="$targetsector" exact="null"/>
-      <set_value name="$sectorSatellites" exact="null"/>
+      <set_value name="$targetobject" exact="null"/>
+      <set_value name="$targetposition" exact="null"/>
+      <set_value name="$sectorStations" exact="null"/>
+      <set_value name="$sectorGates" exact="null"/>
+      <set_value name="$nearbySatellites" exact="null"/>
+
       <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true"/>
       <do_for_each name="$sector" in="$knownSectors">
-        <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite"/>
-        <do_if value="not $sectorSatellites.count and (not $sector.owner or not $sector.owner.mayattack.faction.player)">
-          <set_value name="$targetsector" exact="$sector"/>
+        <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
+
+          <!-- Prioritise known, non-hostile stations: these are the trade-intelligence targets. -->
+          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true"/>
+          <do_for_each name="$station" in="$sectorStations">
+            <do_if value="not $station.owner or not $station.owner.mayattack.faction.player">
+              <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+                <match_distance value="$station" space="$sector" max="75km"/>
+              </find_object>
+              <set_value name="$isCovered" exact="false"/>
+              <do_for_each name="$satellite" in="$nearbySatellites">
+                <do_if value="$satellite.distanceto.{$station} le $satellite.maxradarrange">
+                  <set_value name="$isCovered" exact="true"/>
+                  <break/>
+                </do_if>
+              </do_for_each>
+              <clear_list list="$nearbySatellites"/>
+              <do_if value="not $isCovered">
+                <set_value name="$targetsector" exact="$sector"/>
+                <set_value name="$targetobject" exact="$station"/>
+                <break/>
+              </do_if>
+            </do_if>
+          </do_for_each>
+          <clear_list list="$sectorStations"/>
+
+          <!-- If stations are covered, check active gates so transit corridors are not left blind. -->
+          <do_if value="not $targetobject">
+            <find_gate name="$sectorGates" space="$sector" active="true" multiple="true"/>
+            <do_for_each name="$gate" in="$sectorGates">
+              <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+                <match_distance value="$gate" space="$sector" max="75km"/>
+              </find_object>
+              <set_value name="$isCovered" exact="false"/>
+              <do_for_each name="$satellite" in="$nearbySatellites">
+                <do_if value="$satellite.distanceto.{$gate} le $satellite.maxradarrange">
+                  <set_value name="$isCovered" exact="true"/>
+                  <break/>
+                </do_if>
+              </do_for_each>
+              <clear_list list="$nearbySatellites"/>
+              <do_if value="not $isCovered">
+                <set_value name="$targetsector" exact="$sector"/>
+                <set_value name="$targetobject" exact="$gate"/>
+                <break/>
+              </do_if>
+            </do_for_each>
+            <clear_list list="$sectorGates"/>
+          </do_if>
+
+          <!-- Empty sectors still get one central sensor if no existing satellite reaches the core. -->
+          <do_if value="not $targetobject">
+            <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+              <match_distance value="$sector.coreposition" space="$sector" max="75km"/>
+            </find_object>
+            <set_value name="$isCovered" exact="false"/>
+            <do_for_each name="$satellite" in="$nearbySatellites">
+              <do_if value="$satellite.distanceto.{$sector.coreposition} le $satellite.maxradarrange">
+                <set_value name="$isCovered" exact="true"/>
+                <break/>
+              </do_if>
+            </do_for_each>
+            <clear_list list="$nearbySatellites"/>
+            <do_if value="not $isCovered">
+              <set_value name="$targetsector" exact="$sector"/>
+              <set_value name="$targetposition" exact="$sector.coreposition"/>
+            </do_if>
+          </do_if>
+        </do_if>
+
+        <do_if value="$targetsector">
           <break/>
         </do_if>
-        <clear_list list="$sectorSatellites"/>
       </do_for_each>
       <clear_list list="$knownSectors"/>
-      <clear_list list="$sectorSatellites"/>
+      <clear_list list="$sectorStations"/>
+      <clear_list list="$sectorGates"/>
+      <clear_list list="$nearbySatellites"/>
 
-      <!-- No safe coverage gap currently exists. Recheck slowly to keep background cost low. -->
+      <!-- No known safe coverage gap: sleep instead of repeatedly scanning the galaxy. -->
       <do_if value="not $targetsector">
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
 
-      <!-- Travel through the normal navigation system; do not teleport the ship. -->
+      <!-- Place the deployable near the uncovered station or gate, not blindly at sector centre. -->
+      <do_if value="$targetobject">
+        <create_position name="$targetposition" space="$targetsector" object="$targetobject" z="2km + this.assignedcontrolled.size" max="[1500m - this.assignedcontrolled.size, 1m].max"/>
+      </do_if>
+
       <label name="MOVE_TO_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
         <set_command command="command.move" param="$targetsector"/>
@@ -79,30 +156,31 @@
         </do_if>
       </do_if>
 
-      <!-- Move near the sector core before deploying, matching the game's established satellite-placement flow. -->
       <label name="POSITION_FOR_DEPLOYMENT"/>
-      <move_to object="this.assignedcontrolled" destination="$targetsector.coreposition" finishonapproach="false" forceposition="true" travel="true">
-        <position value="$targetsector.coreposition"/>
+      <move_to object="this.assignedcontrolled" destination="$targetposition" finishonapproach="false" forceposition="true" travel="true">
+        <position value="$targetposition"/>
         <interrupt_after_time time="1s"/>
       </move_to>
-      <do_if value="this.assignedcontrolled.distanceto.{$targetsector.coreposition} ge 5km">
+      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} ge 1km">
         <resume label="POSITION_FOR_DEPLOYMENT"/>
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
-      <!-- Recheck stock after travel; resupply rather than issuing an invalid deploy. -->
+      <!-- Stock may have changed while travelling. Resupply rather than issuing an invalid deploy. -->
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
-        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
 
       <launch_satellite object="this.assignedcontrolled" category="$category" name="$newSatellite"/>
       <do_if value="$newSatellite">
-        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite in ' + $targetsector.knownname + '.'" chance="$debugchance"/>
+        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + (if $targetobject then $targetobject.knownname else $targetsector.knownname) + '.'" chance="$debugchance"/>
       </do_if>
       <remove_value name="$newSatellite"/>
       <remove_value name="$targetsector"/>
+      <remove_value name="$targetobject"/>
+      <remove_value name="$targetposition"/>
       <wait exact="5s"/>
       <resume label="NETWORK_CYCLE"/>
 
@@ -114,8 +192,12 @@
   <on_abort>
     <remove_value name="$newSatellite"/>
     <remove_value name="$targetsector"/>
+    <remove_value name="$targetobject"/>
+    <remove_value name="$targetposition"/>
     <remove_value name="$knownSectors"/>
-    <remove_value name="$sectorSatellites"/>
+    <remove_value name="$sectorStations"/>
+    <remove_value name="$sectorGates"/>
+    <remove_value name="$nearbySatellites"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
