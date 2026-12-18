@@ -13,7 +13,8 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Counts player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Publishes a per-known-sector record containing the sector component/name, functional satellite count, resource-probe count, and separate coverage flags.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
-- Publishes the launch counters alongside the latest coverage snapshot for the future management interface.
+- Publishes the launch counters and per-sector records to a native X4 management menu.
+- Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
 - Rebalances vanilla equipment prices while preserving the vanilla production recipes:
@@ -33,7 +34,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package contains the initial network telemetry core, event-based deployment counters, uncovered-sector counts, per-sector satellite/probe records, resource-probe distribution totals, and the initial equipment-price rebalance. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
+The current package now includes the native management-menu shell and a live snapshot bridge, in addition to the telemetry core, event-based deployment counters, uncovered-sector counts, per-sector satellite/probe records, resource-probe distribution totals, and the initial equipment-price rebalance. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
 
 ## Installation
 
