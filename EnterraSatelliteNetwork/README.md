@@ -11,7 +11,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Performs a low-frequency audit of known sectors and functional player-owned satellites.
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
 - Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
-- Reports the best live probe yield rating per resource ware (ore, silicon, ice, nividium, hydrogen, helium, methane) in each known sector.
+- Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe rating in each known sector.
 - Publishes a per-known-sector record containing the sector name, known station count, functional satellite count, resource-probe count, and separate coverage flags.
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile; alerts can be toggled in the management menu.
