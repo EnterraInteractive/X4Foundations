@@ -127,6 +127,7 @@ jobs:
               'deployablecategory.satellite',
               'find_sector',
               'launch_satellite',
+              'param2="[false, null, $category]"',
               'set_order_syncpoint_reached',
               'WAIT_FOR_SATELLITE_OPERATIONAL',
               'deploymentWaitUntil',
