@@ -245,7 +245,7 @@ function menu.createFrame()
     addTextRow(tableWidget, "Waiting for the first network audit...", false)
     addTextRow(tableWidget, "The network monitor runs automatically after the game loads.", false)
   else
-    addTextRow(tableWidget, string.format("Known sectors: %d    Sectors with satellite: %d    Without satellite: %d",
+    addTextRow(tableWidget, string.format("Known sectors: %d    With operational satellites: %d    Without satellites: %d",
       snapshot.known, snapshot.covered, snapshot.uncovered), false)
     addTextRow(tableWidget, string.format("Average 50 km core-area satellite coverage: %.1f%%", snapshot.averageRadarCoverage), false)
     addTextRow(tableWidget, string.format("Operational satellites: %d    Known stations: %d",
