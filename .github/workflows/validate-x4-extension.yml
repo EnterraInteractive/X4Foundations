@@ -80,6 +80,9 @@ jobs:
               'find_sector',
               'launch_satellite',
               'move.generic',
+              'maxradarrange',
+              'match_distance',
+              'class.station',
           ]
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
