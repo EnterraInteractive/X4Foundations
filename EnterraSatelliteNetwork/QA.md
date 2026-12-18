@@ -16,7 +16,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 ## Network coverage order
 
 - [ ] Assign **Maintain Satellite Network** to a player ship carrying basic satellites.
-- [ ] Confirm it targets an uncovered known non-hostile station or active jump/highway gate, obtains a safe position, and deploys a satellite.
+- [ ] Confirm it prioritises an uncovered known non-hostile trade station, then other stations and active jump/highway gates, obtains a safe position, and deploys a satellite.
 - [ ] Confirm a station inside the satellite's actual radar range is reported as covered.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
 - [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
