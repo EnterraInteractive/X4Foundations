@@ -44,7 +44,7 @@
       </do_if>
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
-        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -334,7 +334,7 @@
         <do_else>
           <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
         </do_else>
-        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
+        <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
