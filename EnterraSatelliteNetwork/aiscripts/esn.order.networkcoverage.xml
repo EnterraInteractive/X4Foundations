@@ -331,7 +331,7 @@
       <remove_value name="$targetsector"/>
       <remove_value name="$targetobject"/>
       <remove_value name="$targetposition"/>
-      <wait exact="5s"/>
+      <wait exact="15s"/>
       <resume label="NETWORK_CYCLE"/>
 
       <label name="FINISH"/>
