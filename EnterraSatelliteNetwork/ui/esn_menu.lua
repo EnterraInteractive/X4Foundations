@@ -160,7 +160,13 @@ local function readNetworkSnapshot()
       hydrogen = tonumber(sector.sectorHydrogenRating) or 0,
       helium = tonumber(sector.sectorHeliumRating) or 0,
       methane = tonumber(sector.sectorMethaneRating) or 0,
-      bestProbeRating = tonumber(sector.bestProbeRating) or 0,
+      probeOre = tonumber(sector.bestProbeOreRating) or 0,
+      probeSilicon = tonumber(sector.bestProbeSiliconRating) or 0,
+      probeIce = tonumber(sector.bestProbeIceRating) or 0,
+      probeNividium = tonumber(sector.bestProbeNividiumRating) or 0,
+      probeHydrogen = tonumber(sector.bestProbeHydrogenRating) or 0,
+      probeHelium = tonumber(sector.bestProbeHeliumRating) or 0,
+      probeMethane = tonumber(sector.bestProbeMethaneRating) or 0,
     }
   end
 
@@ -253,8 +259,10 @@ function menu.createFrame()
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "50 km core     Sector     Trade covered / trade / all known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
-      local ratings = string.format("Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f  Best probe %.1f",
-        sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane, sector.bestProbeRating)
+      local ratings = string.format("Ore %.1f/%.1f  Si %.1f/%.1f  Ice %.1f/%.1f  Niv %.1f/%.1f  H2 %.1f/%.1f  He %.1f/%.1f  CH4 %.1f/%.1f",
+        sector.ore, sector.probeOre, sector.silicon, sector.probeSilicon, sector.ice, sector.probeIce,
+        sector.nividium, sector.probeNividium, sector.hydrogen, sector.probeHydrogen, sector.helium, sector.probeHelium,
+        sector.methane, sector.probeMethane)
       addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
         sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
