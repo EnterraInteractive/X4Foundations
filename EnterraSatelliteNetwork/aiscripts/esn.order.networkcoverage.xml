@@ -461,6 +461,7 @@
   </attention>
 
   <on_abort>
+    <remove_value name="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
     <remove_value name="$newSatellite"/>
     <remove_value name="$launchWaitUntil"/>
     <remove_value name="$satelliteMacro"/>
