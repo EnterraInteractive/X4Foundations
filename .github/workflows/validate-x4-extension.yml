@@ -123,6 +123,7 @@ jobs:
               'deployablecategory.satellite',
               'find_sector',
               'launch_satellite',
+              'set_order_syncpoint_reached',
               'move.generic',
               'maxradarrange',
               'match_distance',
@@ -146,12 +147,16 @@ jobs:
               'onlyundetected="true"',
               'ignoredangerousregions="true"',
               'launch_resourceprobe',
+              'set_order_syncpoint_reached',
               'safepos',
               'ESN_ResourceReservations',
           ]
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
+          satellite_order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
+          if satellite_order_text.count("set_order_syncpoint_reached") != 1 or resource_order_text.count("set_order_syncpoint_reached") != 1:
+              raise SystemExit("Each infinite fleet order must signal its syncpoint exactly once at startup")
           if not (root / "libraries" / "wares.xml").is_file():
               raise SystemExit("Missing equipment price diff")
           ui = ET.parse(root / "ui.xml").getroot()
