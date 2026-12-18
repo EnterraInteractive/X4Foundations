@@ -129,7 +129,10 @@
         <clear_list list="$sectorStations" />
         <clear_list list="$nearbySatellites" />
         </do_all>
-        <set_value name="$averageRadarCoverage" exact="if $knownSectors.count gt 0 then $totalRadarCoverage / $knownSectors.count else 0" />
+        <set_value name="$averageRadarCoverage" exact="0" />
+        <do_if value="$knownSectors.count gt 0">
+          <set_value name="$averageRadarCoverage" exact="$totalRadarCoverage / $knownSectors.count" />
+        </do_if>
         <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
