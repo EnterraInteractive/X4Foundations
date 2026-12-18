@@ -234,7 +234,7 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
-      <do_if value="this.assignedcontrolled.distanceto.{$safeDeployPosition} gt 1km">
+      <do_if value="this.assignedcontrolled.distanceto.{$safeDeployPosition} gt 2km">
         <do_if value="$targetobject">
           <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
         </do_if>
