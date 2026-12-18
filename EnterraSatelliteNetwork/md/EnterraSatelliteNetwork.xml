@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="EnterraSatelliteNetwork" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <cue name="ESN_Initialize" instantiate="false" namespace="this">
+      <conditions>
+        <check_any>
+          <event_game_started />
+          <event_game_loaded />
+        </check_any>
+      </conditions>
+      <actions>
+        <do_if value="not global.$ESN_Settings?">
+          <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 120s, $enabled = true]" />
+        </do_if>
+        <do_if value="not global.$ESN_LastSatelliteCount?">
+          <set_value name="global.$ESN_LastSatelliteCount" exact="-1" />
+        </do_if>
+        <do_if value="not global.$ESN_LastCoveredSectorCount?">
+          <set_value name="global.$ESN_LastCoveredSectorCount" exact="-1" />
+        </do_if>
+        <debug_text text="'[Enterra Satellite Network] Network monitor initialized.'" filter="general" />
+      </actions>
+    </cue>
+    <cue name="ESN_NetworkAudit" instantiate="true" checkinterval="120s" namespace="this">
+      <conditions>
+        <check_value value="global.$ESN_Settings.$enabled" />
+      </conditions>
+      <actions>
+        <set_value name="$knownSectors" exact="null" />
+        <set_value name="$sectorSatellites" exact="null" />
+        <set_value name="$satelliteCount" exact="0" />
+        <set_value name="$coveredSectorCount" exact="0" />
+        <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true" />
+        <do_all exact="$knownSectors.count" counter="$sectorIndex">
+          <set_value name="$sector" exact="$knownSectors.{$sectorIndex}" />
+          <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite" />
+          <do_if value="$sectorSatellites.count gt 0">
+            <set_value name="$coveredSectorCount" operation="add" exact="1" />
+            <set_value name="$satelliteCount" operation="add" exact="$sectorSatellites.count" />
+          </do_if>
+          <clear_list list="$sectorSatellites" />
+        </do_all>
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $satelliteCount = $satelliteCount, $lastAudit = player.age]" />
+        <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
+          <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
+          <set_value name="global.$ESN_LastSatelliteCount" exact="$satelliteCount" />
+          <set_value name="global.$ESN_LastCoveredSectorCount" exact="$coveredSectorCount" />
+        </do_if>
+        <remove_value name="$knownSectors" />
+        <remove_value name="$sectorSatellites" />
+        <remove_value name="$sector" />
+      </actions>
+    </cue>
+  </cues>
+</mdscript>
