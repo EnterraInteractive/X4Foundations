@@ -12,6 +12,12 @@
         <do_if value="not global.$ESN_Settings?">
           <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 300s, $enabled = true, $alertsEnabled = true, $automationEnabled = true]" />
         </do_if>
+        <do_if value="not global.$ESN_Settings.$alertsEnabled?">
+          <set_value name="global.$ESN_Settings.$alertsEnabled" exact="true" />
+        </do_if>
+        <do_if value="not global.$ESN_Settings.$automationEnabled?">
+          <set_value name="global.$ESN_Settings.$automationEnabled" exact="true" />
+        </do_if>
         <do_if value="not global.$ESN_LastSatelliteCount?">
           <set_value name="global.$ESN_LastSatelliteCount" exact="-1" />
         </do_if>
