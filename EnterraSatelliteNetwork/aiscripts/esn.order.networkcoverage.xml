@@ -431,6 +431,12 @@
       </do_if>
       <set_value name="$newSatellite" exact="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
       <remove_value name="global.$ESN_LastSatelliteLaunchedByShip.{this.assignedcontrolled}"/>
+      <do_if value="not $newSatellite">
+        <find_object name="$newSatellite" owner="faction.player" space="$targetsector" class="class.satellite">
+          <match macro="$satelliteMacro"/>
+          <match_distance value="$safeDeployPosition" max="10km"/>
+        </find_object>
+      </do_if>
       <remove_value name="$launchWaitUntil"/>
 
       <set_value name="$deploymentWaitUntil" exact="player.age + 120s"/>
