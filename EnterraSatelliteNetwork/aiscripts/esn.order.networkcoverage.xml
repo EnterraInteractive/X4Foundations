@@ -81,7 +81,9 @@
       <set_value name="$sectorGates" exact="null"/>
       <set_value name="$nearbySatellites" exact="null"/>
 
-      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" knownto="faction.player"/>
+      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" knownto="faction.player">
+        <match_gate_distance object="this.assignedcontrolled" min="0"/>
+      </find_sector>
 
       <!-- Global pass 1: cover every known non-hostile trade station before any other target. -->
       <set_value name="$prioritizeTrade" exact="true"/>
