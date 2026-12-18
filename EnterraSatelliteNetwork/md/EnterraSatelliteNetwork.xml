@@ -94,7 +94,7 @@
               <do_if value="$station.istradestation">
                 <set_value name="$sectorTradeStationCount" operation="add" exact="1" />
                 <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                  <match_distance value="$station" space="$sector" max="75km" />
+                  <match_distance value="$station" space="$sector" max="200km" />
                 </find_object>
                 <set_value name="$stationCovered" exact="false" />
                 <do_for_each name="$nearbySatellite" in="$nearbySatellites">
