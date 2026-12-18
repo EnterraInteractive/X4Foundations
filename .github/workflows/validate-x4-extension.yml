@@ -136,6 +136,44 @@ jobs:
           missing_ui = [feature for feature in required_ui_features if feature not in ui_text]
           if missing_ui:
               raise SystemExit(f"Missing management UI bridge elements: {missing_ui}")
+          snapshot_contract = [
+              ("$averageRadarCoverage", "averageRadarCoverage"),
+              ("$knownSectorCount", "knownSectorCount"),
+              ("$coveredSectorCount", "coveredSectorCount"),
+              ("$uncoveredSectorCount", "uncoveredSectorCount"),
+              ("$satelliteCount", "satelliteCount"),
+              ("$sectorsWithResourceProbes", "sectorsWithResourceProbes"),
+              ("$resourceProbeCount", "resourceProbeCount"),
+              ("$knownStationCount", "knownStationCount"),
+              ("$tradeStationCount", "tradeStationCount"),
+              ("$stationsWithRadarCoverage", "stationsWithRadarCoverage"),
+              ("$satellitesLaunched", "satellitesLaunched"),
+              ("$resourceProbesLaunched", "resourceProbesLaunched"),
+              ("$sectorName", "sectorName"),
+              ("$stationCount", "stationCount"),
+              ("$tradeStationCount", "tradeStationCount"),
+              ("$coveredStationCount", "coveredStationCount"),
+              ("$sectorRadarCoverage", "sectorRadarCoverage"),
+              ("$satelliteCount", "satelliteCount"),
+              ("$resourceProbeCount", "resourceProbeCount"),
+              ("$hasSatelliteCoverage", "hasSatelliteCoverage"),
+              ("$hasResourceProbe", "hasResourceProbe"),
+              ("$sectorOreRating", "sectorOreRating"),
+              ("$sectorSiliconRating", "sectorSiliconRating"),
+              ("$sectorIceRating", "sectorIceRating"),
+              ("$sectorNividiumRating", "sectorNividiumRating"),
+              ("$sectorHydrogenRating", "sectorHydrogenRating"),
+              ("$sectorHeliumRating", "sectorHeliumRating"),
+              ("$sectorMethaneRating", "sectorMethaneRating"),
+              ("$bestProbeRating", "bestProbeRating"),
+          ]
+          missing_contract = [
+              f"{md_key} -> {lua_key}"
+              for md_key, lua_key in snapshot_contract
+              if md_key not in md_text or lua_key not in ui_text
+          ]
+          if missing_contract:
+              raise SystemExit(f"Network snapshot/management UI contract mismatch: {missing_contract}")
           lua_files = sorted(root.rglob("*.lua"))
           for path in lua_files:
               import subprocess
