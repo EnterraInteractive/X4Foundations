@@ -21,6 +21,13 @@
         <do_if value="not global.$ESN_EventStats?">
           <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0]" />
         </do_if>
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <do_if value="not global.$ESN_LastHostileAlertTime?">
+          <set_value name="global.$ESN_LastHostileAlertTime" exact="0s" />
+        </do_if>
+        <do_if value="not global.$ESN_LastHostileAlertTarget?">
+          <set_value name="global.$ESN_LastHostileAlertTarget" exact="null" />
+        </do_if>
         <debug_text text="'[Enterra Satellite Network] Network monitor initialized.'" filter="general" />
       </actions>
     </cue>
@@ -29,6 +36,7 @@
         <check_value value="global.$ESN_Settings.$enabled" />
       </conditions>
       <actions>
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <set_value name="$knownSectors" exact="null" />
         <set_value name="$sectorSatellites" exact="null" />
         <set_value name="$sectorResourceProbes" exact="null" />
@@ -126,6 +134,27 @@
         <remove_value name="$bestHeliumRating" />
         <remove_value name="$bestMethaneRating" />
         <remove_value name="$sector" />
+      </actions>
+    </cue>
+    <cue name="ESN_AssetGroupRefresh" instantiate="true" checkinterval="60s" namespace="this">
+      <conditions>
+        <check_value value="global.$ESN_Settings.$enabled" />
+      </conditions>
+      <actions>
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+      </actions>
+    </cue>
+    <cue name="ESN_HostileAttackAlert" instantiate="true" namespace="this">
+      <conditions>
+        <event_object_attacked group="global.$ESN_PlayerAssetGroup" />
+        <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
+      </conditions>
+      <actions>
+        <do_if value="player.age ge (global.$ESN_LastHostileAlertTime + 30s) or event.object != global.$ESN_LastHostileAlertTarget">
+          <write_incoming_message title="'[Satellite Network] Hostile attack detected'" text="'Hostile ' + event.param.knownname + ' attacked ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
+          <set_value name="global.$ESN_LastHostileAlertTime" exact="player.age" />
+          <set_value name="global.$ESN_LastHostileAlertTarget" exact="event.object" />
+        </do_if>
       </actions>
     </cue>
     <cue name="ESN_SatelliteLaunchTelemetry" instantiate="true" namespace="this">
