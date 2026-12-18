@@ -127,6 +127,8 @@ jobs:
               'find_sector',
               'launch_satellite',
               'macro.eq_arg_satellite_02_macro',
+              'preferAdvanced',
+              '$preferAdvanced',
               'macro.eq_arg_satellite_01_macro',
               'macro="$satelliteMacro"',
               'ESN_LastSatelliteLaunchedByShip',
