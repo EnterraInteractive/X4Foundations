@@ -142,7 +142,7 @@ jobs:
               'class.station',
               'ESN_CoverageReservations',
               'expires',
-              '600s',
+              '1200s',
           ]
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
