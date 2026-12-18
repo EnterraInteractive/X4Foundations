@@ -287,9 +287,9 @@
           <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
           <!-- Remove the destroyed probe's field assignment so an undetected resource area can be surveyed again. -->
           <set_value name="$lostResourceArea" exact="null" />
-          <do_for_each name="$resourceAreaAssignment" in="global.$ESN_ResourceAreaAssignments">
+          <do_for_each name="$resourceAreaKey" valuename="$resourceAreaAssignment" in="global.$ESN_ResourceAreaAssignments">
             <do_if value="$resourceAreaAssignment.$probe == event.param">
-              <set_value name="$lostResourceArea" exact="$resourceAreaAssignment.$area" />
+              <set_value name="$lostResourceArea" exact="$resourceAreaKey" />
               <break />
             </do_if>
           </do_for_each>
