@@ -48,9 +48,15 @@ jobs:
               "satellite_mk1",
               "satellite_mk2",
               "resourceprobe_01",
+              "<replace sel=\"/wares/ware[@id='satellite_mk1']/price/@min\">800</replace>",
               "<replace sel=\"/wares/ware[@id='satellite_mk1']/price/@average\">1000</replace>",
+              "<replace sel=\"/wares/ware[@id='satellite_mk1']/price/@max\">1200</replace>",
+              "<replace sel=\"/wares/ware[@id='satellite_mk2']/price/@min\">9000</replace>",
               "<replace sel=\"/wares/ware[@id='satellite_mk2']/price/@average\">11000</replace>",
+              "<replace sel=\"/wares/ware[@id='satellite_mk2']/price/@max\">13000</replace>",
+              "<replace sel=\"/wares/ware[@id='resourceprobe_01']/price/@min\">900</replace>",
               "<replace sel=\"/wares/ware[@id='resourceprobe_01']/price/@average\">1150</replace>",
+              "<replace sel=\"/wares/ware[@id='resourceprobe_01']/price/@max\">1400</replace>",
           ]
           missing_prices = [feature for feature in required_prices if feature not in wares_text]
           if missing_prices:
