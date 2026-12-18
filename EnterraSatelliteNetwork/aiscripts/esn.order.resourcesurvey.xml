@@ -110,6 +110,12 @@
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
+      <do_if value="$targetsector.owner and $targetsector.owner.mayattack.faction.player">
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <wait exact="300s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
       <!-- Another probe may have revealed the area while this ship was travelling. -->
       <set_value name="$currentResourceArea" exact="null"/>
       <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
