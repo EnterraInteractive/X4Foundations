@@ -100,6 +100,7 @@ jobs:
               'satellitesLost',
               'resourceProbesLost',
               'event_object_enemy_found',
+              'event_player_owned_attacked',
               'LastHostileAlertByTarget',
               'RefreshNetwork',
               'event_object_attacked',
