@@ -57,7 +57,7 @@
       <set_value name="$targetsector" exact="null"/>
       <set_value name="$bestSectorRating" exact="-1"/>
       <set_value name="$bestSectorDistance" exact="9999"/>
-      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true"/>
+      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" knownto="faction.player"/>
       <create_list name="$existingProbes"/>
       <do_for_each name="$candidateSector" in="$knownSectors">
         <do_if value="not ($candidateSector.owner and $candidateSector.owner.mayattack.faction.player) and (not $candidateSector.hashazardousregion or $candidateSector.containsthewave or not this.assignedcontrolled.takesregiondamage) and not $candidateSector.iscontested">
