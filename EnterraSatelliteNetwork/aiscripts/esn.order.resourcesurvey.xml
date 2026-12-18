@@ -89,7 +89,7 @@
         </do_if>
       </do_if>
 
-      <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="500m" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+      <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="1km" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       <do_if value="not $safeResourcePosition">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="60s"/>
@@ -101,7 +101,7 @@
         <position value="$safeResourcePosition"/>
         <interrupt_after_time time="1s"/>
       </move_to>
-      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} ge 1km">
+      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} ge 500m">
         <resume label="POSITION_AT_RESOURCE_AREA"/>
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
