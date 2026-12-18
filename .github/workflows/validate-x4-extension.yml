@@ -131,6 +131,7 @@ jobs:
           order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
           required_order_features = [
               'id="ESNNetworkCoverage"',
+              'category="navigation"',
               'deployablecategory.satellite',
               'find_sector',
               'knownto="faction.player"',
