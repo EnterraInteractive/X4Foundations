@@ -39,7 +39,10 @@
     </cue>
     <cue name="ESN_NetworkAudit" instantiate="true" checkinterval="300s" namespace="this">
       <conditions>
-        <check_value value="global.$ESN_Settings.$enabled" />
+        <check_any>
+          <check_value value="global.$ESN_Settings.$enabled" />
+          <event_ui_triggered screen="'EnterraSatelliteNetworkMenu'" control="'RefreshNetwork'" />
+        </check_any>
       </conditions>
       <actions>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
