@@ -150,7 +150,6 @@ jobs:
               'le 20km',
               'match_distance',
               'get_safe_pos',
-              'this.assignedcontrolled.safesize * 3',
               'this.assignedcontrolled.safesize * 2',
               'this.assignedcontrolled.safesize * 3',
               'position value="$safeDeployPosition"',
@@ -209,6 +208,8 @@ jobs:
               'isoperational',
               'set_order_syncpoint_reached',
               'get_safe_pos',
+              'this.assignedcontrolled.safesize',
+              'this.assignedcontrolled.safesize * 3',
               'ESN_ResourceReservations',
               'wait exact="60s"',
           ]
