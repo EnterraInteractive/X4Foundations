@@ -59,5 +59,23 @@
         <remove_value name="$sector" />
       </actions>
     </cue>
+    <cue name="ESN_SatelliteLaunchTelemetry" instantiate="true" namespace="this">
+      <conditions>
+        <event_satellite_launched />
+        <check_value value="event.param.owner == faction.player" />
+      </conditions>
+      <actions>
+        <set_value name="global.$ESN_EventStats.$satellitesLaunched" operation="add" exact="1" />
+      </actions>
+    </cue>
+    <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
+      <conditions>
+        <event_resourceprobe_launched />
+        <check_value value="event.param.owner == faction.player" />
+      </conditions>
+      <actions>
+        <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
+      </actions>
+    </cue>
   </cues>
 </mdscript>
