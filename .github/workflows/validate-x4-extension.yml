@@ -60,6 +60,8 @@ jobs:
               'event_satellite_launched',
               'event_resourceprobe_launched',
               'event.param2.isplayerowned',
+              'bestyieldrating.{ware.ore}',
+              'bestyieldrating.{ware.methane}',
           ]
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
