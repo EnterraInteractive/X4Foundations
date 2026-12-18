@@ -206,6 +206,45 @@
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
+      <!-- A different ship may have covered this target while we were travelling. Recheck before spending stock. -->
+      <set_value name="$targetCovered" exact="false"/>
+      <do_if value="$targetobject">
+        <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$targetsector" class="class.satellite">
+          <match_distance value="$targetobject" space="$targetsector" max="75km"/>
+        </find_object>
+        <do_for_each name="$satellite" in="$nearbySatellites">
+          <do_if value="$satellite.distanceto.{$targetobject} le $satellite.maxradarrange">
+            <set_value name="$targetCovered" exact="true"/>
+            <break/>
+          </do_if>
+        </do_for_each>
+      </do_if>
+      <do_else>
+        <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$targetsector" class="class.satellite">
+          <match_distance value="$targetposition" space="$targetsector" max="75km"/>
+        </find_object>
+        <do_for_each name="$satellite" in="$nearbySatellites">
+          <do_if value="$satellite.distanceto.{$targetposition} le $satellite.maxradarrange">
+            <set_value name="$targetCovered" exact="true"/>
+            <break/>
+          </do_if>
+        </do_for_each>
+      </do_else>
+      <clear_list list="$nearbySatellites"/>
+      <do_if value="$targetCovered">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <wait exact="5s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
       <!-- Stock may have changed while travelling. Release the target reservation before resupplying. -->
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
         <do_if value="$targetobject">
@@ -260,6 +299,7 @@
     <remove_value name="$sectorGates"/>
     <remove_value name="$nearbySatellites"/>
     <remove_value name="$isReserved"/>
+    <remove_value name="$targetCovered"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
