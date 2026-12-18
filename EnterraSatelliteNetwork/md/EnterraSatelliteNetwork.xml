@@ -214,7 +214,7 @@
       </conditions>
       <actions>
         <do_if value="not global.$ESN_LastHostileAlertByTarget.{$event.param}? or player.age ge (global.$ESN_LastHostileAlertByTarget.{$event.param} + 30s)">
-          <write_incoming_message title="'[Satellite Network] Hostile contact detected'" text="'Hostile ' + event.param.knownname + ' detected by ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
+          <write_incoming_message title="'[Satellite Network] Hostile contact detected'" text="'Hostile ' + event.param.knownname + ' detected by ' + event.object.knownname + ' in ' + event.param.sector.knownname + '.'" source="event.param" highpriority="true" />
           <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.param}" exact="player.age" />
         </do_if>
       </actions>
@@ -234,14 +234,14 @@
     </cue>
     <cue name="ESN_DeployableLossTelemetry" instantiate="true" namespace="this">
       <conditions>
-        <event_object_destroyed group="global.$ESN_PlayerAssetGroup" />
-        <check_value value="event.object.isplayerowned and (event.object.deployablecategory == deployablecategory.satellite or event.object.deployablecategory == deployablecategory.resourceprobe)" />
+        <event_player_owned_destroyed />
+        <check_value value="(event.param.deployablecategory == deployablecategory.satellite or event.param.deployablecategory == deployablecategory.resourceprobe)" />
       </conditions>
       <actions>
-        <do_if value="event.object.deployablecategory == deployablecategory.satellite">
+        <do_if value="event.param.deployablecategory == deployablecategory.satellite">
           <set_value name="global.$ESN_EventStats.$satellitesLost" operation="add" exact="1" />
         </do_if>
-        <do_elseif value="event.object.deployablecategory == deployablecategory.resourceprobe">
+        <do_elseif value="event.param.deployablecategory == deployablecategory.resourceprobe">
           <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
         </do_elseif>
       </actions>
@@ -254,7 +254,7 @@
       </conditions>
       <actions>
         <do_if value="event.object.deployablecategory == deployablecategory.satellite">
-          <write_incoming_message title="'[Satellite Network] Satellite lost'" text="'A player-owned satellite was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
+          <write_incoming_message title="'[Satellite Network] Satellite lost'" text="'A player-owned satellite was destroyed in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
         </do_if>
         <do_elseif value="event.object.deployablecategory == deployablecategory.resourceprobe">
           <write_incoming_message title="'[Satellite Network] Resource probe lost'" text="'A player-owned resource probe was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
