@@ -81,18 +81,14 @@
       <set_value name="$sectorGates" exact="null"/>
       <set_value name="$nearbySatellites" exact="null"/>
 
-      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" knownto="faction.player">
-        <match_gate_distance object="this.assignedcontrolled" min="0"/>
-      </find_sector>
+      <find_sector_in_range name="$knownSectors" multiple="true" object="this.assignedcontrolled" maxdistance="1000" knownto="faction.player"/>
 
       <!-- Global pass 1: cover every known non-hostile trade station before any other target. -->
       <set_value name="$prioritizeTrade" exact="true"/>
       <label name="SCAN_STATIONS"/>
       <do_for_each name="$sector" in="$knownSectors">
         <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
-          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station">
-            <match knownto="faction.player"/>
-          </find_object>
+          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" knownto="faction.player"/>
           <do_for_each name="$station" in="$sectorStations">
             <do_if value="(($prioritizeTrade and $station.istradestation) or (not $prioritizeTrade and not $station.istradestation)) and (not $station.owner or not $station.owner.mayattack.faction.player)">
               <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
@@ -137,9 +133,7 @@
       <do_if value="not $targetobject">
         <do_for_each name="$sector" in="$knownSectors">
           <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
-            <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true">
-              <match knownto="faction.player"/>
-            </find_object>
+            <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true" knownto="faction.player"/>
             <do_for_each name="$gate" in="$sectorGates">
               <do_if value="not $gate.owner or not $gate.owner.mayattack.faction.player">
                 <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
