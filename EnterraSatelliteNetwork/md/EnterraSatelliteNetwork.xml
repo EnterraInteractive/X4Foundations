@@ -232,6 +232,20 @@
         </do_if>
       </actions>
     </cue>
+    <cue name="ESN_DeployableLossTelemetry" instantiate="true" namespace="this">
+      <conditions>
+        <event_object_destroyed group="global.$ESN_PlayerAssetGroup" />
+        <check_value value="event.object.isplayerowned and (event.object.deployablecategory == deployablecategory.satellite or event.object.deployablecategory == deployablecategory.resourceprobe)" />
+      </conditions>
+      <actions>
+        <do_if value="event.object.deployablecategory == deployablecategory.satellite">
+          <set_value name="global.$ESN_EventStats.$satellitesLost" operation="add" exact="1" />
+        </do_if>
+        <do_elseif value="event.object.deployablecategory == deployablecategory.resourceprobe">
+          <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
+        </do_elseif>
+      </actions>
+    </cue>
     <cue name="ESN_DeployableLostAlert" instantiate="true" namespace="this">
       <conditions>
         <event_object_destroyed group="global.$ESN_PlayerAssetGroup" />
@@ -240,11 +254,9 @@
       </conditions>
       <actions>
         <do_if value="event.object.deployablecategory == deployablecategory.satellite">
-          <set_value name="global.$ESN_EventStats.$satellitesLost" operation="add" exact="1" />
           <write_incoming_message title="'[Satellite Network] Satellite lost'" text="'A player-owned satellite was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
         </do_if>
         <do_elseif value="event.object.deployablecategory == deployablecategory.resourceprobe">
-          <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
           <write_incoming_message title="'[Satellite Network] Resource probe lost'" text="'A player-owned resource probe was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
         </do_elseif>
       </actions>
