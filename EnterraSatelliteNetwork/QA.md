@@ -1,0 +1,53 @@
+# Enterra Satellite Network — X4 9.00 QA checklist
+
+This checklist is for the final in-game validation pass. XML well-formedness, Lua 5.1 syntax, static field-contract checks, and GitHub Actions do not replace these tests.
+
+## Install and load
+
+- [ ] Install only the `EnterraSatelliteNetwork` folder under `extensions`; leave the original `sectorsatellites` package untouched.
+- [ ] Confirm the extension is enabled and X4 reports no Mission Director, AI-script, or UI Lua errors.
+- [ ] Open the top-level **Enterra Satellite Network** menu.
+- [ ] Confirm the initial snapshot appears after the first audit.
+- [ ] Use **Refresh network now** and confirm the report updates.
+- [ ] Save, reload, and confirm alert/automation settings and launch/loss counters persist.
+
+## Network coverage order
+
+- [ ] Assign **Maintain Satellite Network** to a player ship carrying basic satellites.
+- [ ] Confirm it targets an uncovered known non-hostile station or active gate, obtains a safe position, and deploys a satellite.
+- [ ] Confirm a station inside the satellite's actual radar range is reported as covered.
+- [ ] Repeat with advanced satellites and verify their larger radar range is respected.
+- [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
+- [ ] Confirm a ship with no satellite stock requests normal X4 resupply and resumes after stock is restored.
+- [ ] Confirm a ship pauses after its current operation when fleet automation is disabled.
+- [ ] Confirm fully covered sectors cause the order to idle rather than repeatedly scanning at high frequency.
+
+## Resource survey order
+
+- [ ] Assign **Survey Resource Fields** to a player ship carrying resource probes.
+- [ ] Select ore, then repeat with silicon and at least one gas ware.
+- [ ] Confirm the ship targets an undetected resource area in a known non-hostile sector and deploys a probe from a safe position.
+- [ ] Confirm the probe reveals the area and the order moves to the next undetected area.
+- [ ] Assign two survey ships to the same ware and confirm sector/ware reservations prevent duplicate work.
+- [ ] Confirm no undetected area causes the order to idle and retry later.
+- [ ] Confirm no-probe stock requests normal X4 resupply.
+
+## Alerts and telemetry
+
+- [ ] Confirm a player-owned ship or satellite detecting a hostile produces one throttled high-priority contact alert.
+- [ ] Confirm a hostile attack on a player-owned asset produces an attack alert.
+- [ ] Confirm a destroyed player satellite or resource probe increments the loss counter.
+- [ ] Disable network alerts and confirm notifications stop while launch/loss counters continue updating.
+- [ ] Confirm player satellite and resource-probe launches increment the correct counters.
+
+## Performance and save compatibility
+
+- [ ] Leave the network active at SETA and normal speed; inspect Mission Director logs for repeated errors or runaway cue activity.
+- [ ] Test with a large known galaxy and a large player asset group; confirm the 300-second audit and 60-second asset refresh remain responsive.
+- [ ] Confirm manual refresh works without changing saved automation settings.
+- [ ] Load a save created before the extension was installed and confirm settings/counter migrations initialise without errors.
+- [ ] Remove the extension from a disposable test save and confirm the original Sector Satellites package remains unchanged.
+
+## Release decision
+
+Release only after all checks pass on X4 9.00 with the supported DLC set and no blocking errors remain in the Mission Director, AI-script, or Lua logs.
