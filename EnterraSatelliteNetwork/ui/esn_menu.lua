@@ -247,7 +247,7 @@ function menu.createFrame()
       snapshot.satellites, snapshot.knownStations), false)
     addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
-    addTextRow(tableWidget, string.format("Operational resource probes: %d in %d sectors    Not yet operational: %d",
+    addTextRow(tableWidget, string.format("Operational resource probes: %d in %d sectors    Non-operational: %d",
       snapshot.probes, snapshot.probeSectors, snapshot.inactiveProbes), false)
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
