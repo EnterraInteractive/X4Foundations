@@ -66,6 +66,9 @@
         <check_any>
           <check_value value="global.$ESN_Settings.$enabled" />
           <event_ui_triggered screen="'EnterraSatelliteNetworkMenu'" control="'RefreshNetwork'" />
+          <event_satellite_launched space="player.galaxy" />
+          <event_resourceprobe_launched space="player.galaxy" />
+          <event_player_owned_destroyed />
         </check_any>
       </conditions>
       <actions>
