@@ -153,7 +153,6 @@
     <remove_value name="$reservationKey"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
-    <remove_value name="$safeResourcePosition"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
