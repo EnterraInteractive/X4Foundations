@@ -192,6 +192,12 @@
       </do_if>
       <set_value name="$newProbe" exact="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
       <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
+      <do_if value="not $newProbe">
+        <find_object name="$newProbe" owner="faction.player" space="$targetsector" class="class.resourceprobe">
+          <match macro="$probeMacro"/>
+          <match_distance value="$safeResourcePosition" max="10km"/>
+        </find_object>
+      </do_if>
       <remove_value name="$launchWaitUntil"/>
       <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
