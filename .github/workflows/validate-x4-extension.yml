@@ -1,0 +1,42 @@
+name: Validate X4 extension XML
+
+on:
+  push:
+    paths:
+      - "EnterraSatelliteNetwork/**/*.xml"
+      - "EnterraSatelliteNetwork/content.xml"
+      - ".github/workflows/validate-x4-extension.yml"
+  pull_request:
+    paths:
+      - "EnterraSatelliteNetwork/**/*.xml"
+      - "EnterraSatelliteNetwork/content.xml"
+      - ".github/workflows/validate-x4-extension.yml"
+
+jobs:
+  xml-well-formed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse extension XML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root = Path("EnterraSatelliteNetwork")
+          files = sorted(root.rglob("*.xml"))
+          if not files:
+              raise SystemExit("No extension XML files found")
+          for path in files:
+              ET.parse(path)
+              print(f"OK: {path}")
+          content = ET.parse(root / "content.xml").getroot()
+          if content.tag != "content" or content.attrib.get("id") != "EnterraSatelliteNetwork":
+              raise SystemExit("Unexpected extension content.xml identity")
+          md_files = list((root / "md").glob("*.xml"))
+          for path in md_files:
+              md = ET.parse(path).getroot()
+              if md.tag != "mdscript":
+                  raise SystemExit(f"Expected mdscript root: {path}")
+          print(f"Validated {len(files)} XML files")
+          PY
