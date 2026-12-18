@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.resourcesurvey" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Finds the nearest undetected resource area for the selected minable ware, travels there, and deploys a resource probe. Repeats until no undetected areas remain. Requires resource-probe ammunition." category="trade" infinite="true" allowinloop="false">
+  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Surveys undetected resource areas for the selected minable ware above the minimum yield rating. Avoids dangerous regions, deploys probes from safe positions, waits for each probe to become operational and reveal its field, and requests normal X4 resupply. Repeats until no undetected areas remain." category="trade" infinite="true" allowinloop="false">
     <params>
       <param name="ware" type="ware" default="ware.ore" text="Resource to survey" comment="Choose the minable resource ware whose undetected resource areas should be surveyed.">
         <input_param name="isminable" value="true"/>
