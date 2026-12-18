@@ -134,6 +134,17 @@
       </do_if>
       <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
 
+      <!-- Confirm this ship won the shared resource-area reservation before travelling. -->
+      <wait exact="1s"/>
+      <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship != this.assignedcontrolled">
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
+        <remove_value name="$reservationKey"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
       <label name="MOVE_TO_RESOURCE_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
         <set_command command="command.move" param="$targetsector"/>
