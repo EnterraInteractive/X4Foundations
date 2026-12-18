@@ -231,6 +231,7 @@
         <do_if value="this.assignedcontrolled.sector != $targetsector">
           <resume label="MOVE_TO_SECTOR"/>
         </do_if>
+        <remove_value name="$movesuccess"/>
       </do_if>
 
       <do_if value="$targetobject">
@@ -460,6 +461,7 @@
     <remove_value name="$nearbySatellites"/>
     <remove_value name="$isReserved"/>
     <remove_value name="$targetCovered"/>
+    <remove_value name="$movesuccess"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
