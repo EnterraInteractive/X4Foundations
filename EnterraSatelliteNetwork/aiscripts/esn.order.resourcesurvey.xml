@@ -243,6 +243,7 @@
     <do_if value="$reservationKey">
       <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
     </do_if>
+    <remove_value name="global.$ESN_LastResourceProbeLaunchedByShip.{this.assignedcontrolled}"/>
     <remove_value name="$newProbe"/>
     <remove_value name="$launchWaitUntil"/>
     <remove_value name="$probeMacro"/>
