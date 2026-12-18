@@ -103,7 +103,6 @@ jobs:
               'event_player_owned_attacked',
               'LastHostileAlertByTarget',
               'RefreshNetwork',
-              'event_object_attacked',
               'write_incoming_message',
               'ESN_ToggleAlerts',
               'ESN_ToggleAutomation',
