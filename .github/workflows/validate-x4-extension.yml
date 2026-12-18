@@ -68,7 +68,6 @@ jobs:
               'sectorCoveredStationCount',
               'maxradarrange',
               'ESN_CoverageReservations',
-              'stationsInCoveredSectors',
               'player.entity.$ESN_NetworkSnapshot',
               'ESN.NetworkSnapshot',
               'class.station',
