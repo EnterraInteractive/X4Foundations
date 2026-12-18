@@ -111,49 +111,7 @@
         <resume label="SCAN_STATIONS"/>
       </do_if>
 
-      <!-- Global pass 2: cover other known non-hostile stations only after all trade stations. -->
-      <do_if value="not $targetobject">
-        <do_for_each name="$sector" in="$knownSectors">
-          <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
-            <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true"/>
-            <do_for_each name="$station" in="$sectorStations">
-              <do_if value="not $station.istradestation and (not $station.owner or not $station.owner.mayattack.faction.player)">
-                <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                  <match_distance value="$station" space="$sector" max="200km"/>
-                </find_object>
-                <set_value name="$isCovered" exact="false"/>
-                <do_for_each name="$satellite" in="$nearbySatellites">
-                  <do_if value="$satellite.isoperational and $satellite.distanceto.{$station} le $satellite.maxradarrange">
-                    <set_value name="$isCovered" exact="true"/>
-                    <break/>
-                  </do_if>
-                </do_for_each>
-                <clear_list list="$nearbySatellites"/>
-                <set_value name="$isReserved" exact="false"/>
-                <do_if value="global.$ESN_CoverageReservations.{$station}?">
-                  <do_if value="global.$ESN_CoverageReservations.{$station}.$expires gt player.age and global.$ESN_CoverageReservations.{$station}.$ship.exists">
-                    <set_value name="$isReserved" exact="true"/>
-                  </do_if>
-                  <do_else>
-                    <remove_value name="global.$ESN_CoverageReservations.{$station}"/>
-                  </do_else>
-                </do_if>
-                <do_if value="not $isCovered and not $isReserved">
-                  <set_value name="$targetsector" exact="$sector"/>
-                  <set_value name="$targetobject" exact="$station"/>
-                  <break/>
-                </do_if>
-              </do_if>
-            </do_for_each>
-            <clear_list list="$sectorStations"/>
-          </do_if>
-          <do_if value="$targetobject">
-            <break/>
-          </do_if>
-        </do_for_each>
-      </do_if>
-
-      <!-- Global pass 3: active jump and highway gates after all station targets. -->
+      <!-- Global pass 2: active jump and highway gates after all station targets. -->
       <do_if value="not $targetobject">
         <do_for_each name="$sector" in="$knownSectors">
           <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
@@ -195,7 +153,7 @@
         </do_for_each>
       </do_if>
 
-      <!-- Global pass 4: place one central sensor in every remaining sector without a core-area sensor. -->
+      <!-- Global pass 3: place one central sensor in every remaining sector without a core-area sensor. -->
       <do_if value="not $targetobject and not $targetsector">
         <do_for_each name="$sector" in="$knownSectors">
           <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
