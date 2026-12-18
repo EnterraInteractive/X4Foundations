@@ -25,14 +25,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.1 python3-lxml
+      - name: Fetch pinned X4 9.00 scripting schemas
+        uses: actions/checkout@v4
+        with:
+          repository: jbenj00/LMP_Beta
+          ref: 00963ab494286a35b9672b1e8e6d27bea4ab99b0
+          path: .x4-9.00-reference
+          sparse-checkout: refs/x4_scripting_ref/schemas
+          sparse-checkout-cone-mode: true
       - name: Validate Mission Director and AI scripts against X4 9.00 schemas
         run: |
-          schema_dir="$RUNNER_TEMP/x4-9.00-schemas"
-          mkdir -p "$schema_dir"
-          schema_base="https://raw.githubusercontent.com/jbenj00/LMP_Beta/00963ab494286a35b9672b1e8e6d27bea4ab99b0/refs/x4_scripting_ref/schemas"
-          curl -fsSL "$schema_base/common.xsd" -o "$schema_dir/common.xsd"
-          curl -fsSL "$schema_base/md.xsd" -o "$schema_dir/md.xsd"
-          curl -fsSL "$schema_base/aiscripts.xsd" -o "$schema_dir/aiscripts.xsd"
+          schema_dir=".x4-9.00-reference/refs/x4_scripting_ref/schemas"
           /usr/bin/python3 - <<'PY'
           from pathlib import Path
           from lxml import etree
