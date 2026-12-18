@@ -15,7 +15,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, functional satellite counts, resource-probe counts, and sector yield ratings.
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe is attacked by a hostile; alerts can be toggled in the management menu.
-- Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships.
+- Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships, plus a manual refresh action.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
 - Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
