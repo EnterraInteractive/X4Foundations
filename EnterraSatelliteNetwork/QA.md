@@ -19,6 +19,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Confirm it globally prioritises uncovered non-hostile trade stations across the galaxy before other stations, then active jump/highway gates, and finally central sector sensors; it obtains a safe position and deploys a satellite.
 - [ ] Confirm a station inside the satellite's actual radar range is reported as covered. Confirm sectors without an operational central sensor receive one within 20 km of the core.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
+- [ ] Repeat with L and XL deployment ships; confirm safe-position spacing scales with ship size and does not cause collision or deployment failures.
 - [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
 - [ ] Confirm a ship with no satellite stock requests X4 resupply specifically for satellite stock and resumes after stock is restored.
 - [ ] Confirm an unreachable sector or failed navigation path releases its reservation and retries later instead of looping forever.
