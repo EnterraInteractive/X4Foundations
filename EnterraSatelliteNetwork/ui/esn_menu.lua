@@ -137,6 +137,8 @@ local function readNetworkSnapshot()
     stationsWithRadarCoverage = tonumber(data.stationsWithRadarCoverage) or 0,
     satelliteLaunches = tonumber(data.satellitesLaunched) or 0,
     probeLaunches = tonumber(data.resourceProbesLaunched) or 0,
+    satellitesLost = tonumber(data.satellitesLost) or 0,
+    probesLost = tonumber(data.resourceProbesLost) or 0,
     sectors = {},
   }
 
@@ -213,7 +215,7 @@ function menu.createFrame()
   addTextRow(tableWidget, "NETWORK CONTROLS", false, 14)
   local alertRow = tableWidget:addRow(true, {})
   local alertButton = alertRow[1]:createButton({ height = 28 })
-  alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Hostile alerts: ON  — click to disable" or "Hostile alerts: OFF  — click to enable") or "Hostile alerts: loading...")
+  alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Network alerts: ON  — click to disable" or "Network alerts: OFF  — click to enable") or "Hostile alerts: loading...")
   alertRow[1].handlers.onClick = function()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
   end
@@ -246,8 +248,8 @@ function menu.createFrame()
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
     addTextRow(tableWidget, string.format("Functional resource probes: %d in %d sectors",
       snapshot.probes, snapshot.probeSectors), false)
-    addTextRow(tableWidget, string.format("Recorded launches in this save: %d satellites    %d resource probes",
-      snapshot.satelliteLaunches, snapshot.probeLaunches), false)
+    addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
+      snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "50 km core     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
