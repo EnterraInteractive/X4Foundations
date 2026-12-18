@@ -65,6 +65,10 @@ jobs:
               'knownStationCount',
               'stationsInCoveredSectors',
               'class.station',
+              'ESN_HostileAttackAlert',
+              'event_object_enemy_found',
+              'event_object_attacked',
+              'write_incoming_message',
           ]
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
