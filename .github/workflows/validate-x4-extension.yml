@@ -185,10 +185,13 @@ jobs:
               'set_order_syncpoint_reached',
               'get_safe_pos',
               'ESN_ResourceReservations',
+              'wait exact="60s"',
           ]
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
+          if 'wait exact="15s"' in resource_order_text:
+              raise SystemExit("Resource survey must not rescan the galaxy every 15 seconds")
           unsupported_resource_args = ["onlyundetected=", "ignoredangerousregions=", "resourcearea="]
           present_unsupported = [feature for feature in unsupported_resource_args if feature in resource_order_text]
           if present_unsupported:
