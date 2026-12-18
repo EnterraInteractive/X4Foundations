@@ -58,48 +58,48 @@
       <set_value name="$bestSectorRating" exact="-1"/>
       <set_value name="$bestSectorDistance" exact="9999"/>
       <find_sector_in_range name="$knownSectors" multiple="true" object="this.assignedcontrolled" maxdistance="1000" knownto="faction.player"/>
-      <create_list name="$existingProbes"/>
+      <set_value name="$targetposition" exact="null"/>
+      <set_value name="$targetResourceArea" exact="null"/>
+      <set_value name="$bestResourceSector" exact="null"/>
       <do_for_each name="$candidateSector" in="$knownSectors">
         <do_if value="not ($candidateSector.owner and $candidateSector.owner.mayattack.faction.player) and (not $candidateSector.hashazardousregion or $candidateSector.containsthewave or not this.assignedcontrolled.takesregiondamage) and not $candidateSector.iscontested">
           <set_value name="$candidateRating" exact="$candidateSector.yieldrating.{$ware}"/>
           <do_if value="$candidateRating gt 0 and $candidateRating ge $minrating">
-            <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$candidateSector" class="class.resourceprobe"/>
-            <do_if value="not $existingProbes.count">
+            <!-- Query each eligible sector for its nearest still-undetected resource area. Existing probes do not block other fields in the same sector. -->
+            <set_value name="$candidateResourceSector" exact="null"/>
+            <set_value name="$candidateResourcePosition" exact="null"/>
+            <set_value name="$candidateResourceArea" exact="null"/>
+            <find_closest_resource sector="$candidateResourceSector" position="$candidateResourcePosition" resourcearea="$candidateResourceArea" ware="$ware" refobject="$candidateSector" minrating="$minrating" onlyundetected="true" ignoredangerousregions="true">
+              <refposition value="$candidateSector.coreposition" object="$candidateSector" max="$candidateSector.coresize / 4m"/>
+            </find_closest_resource>
+            <do_if value="$candidateResourceSector == $candidateSector and $candidateResourcePosition and $candidateResourceArea">
               <set_value name="$candidateDistance" exact="this.assignedcontrolled.sector.gatedistance.{$candidateSector}"/>
-              <do_if value="not $targetsector or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
+              <do_if value="not $targetResourceArea or $candidateRating gt $bestSectorRating or ($candidateRating == $bestSectorRating and $candidateDistance lt $bestSectorDistance)">
                 <set_value name="$targetsector" exact="$candidateSector"/>
+                <set_value name="$targetposition" exact="$candidateResourcePosition"/>
+                <set_value name="$targetResourceArea" exact="$candidateResourceArea"/>
+                <set_value name="$bestResourceSector" exact="$candidateResourceSector"/>
                 <set_value name="$bestSectorRating" exact="$candidateRating"/>
                 <set_value name="$bestSectorDistance" exact="$candidateDistance"/>
               </do_if>
             </do_if>
-            <clear_list list="$existingProbes"/>
           </do_if>
         </do_if>
       </do_for_each>
       <remove_value name="$knownSectors"/>
       <remove_value name="$candidateSector"/>
-      <remove_value name="$existingProbes"/>
       <remove_value name="$candidateRating"/>
       <remove_value name="$candidateDistance"/>
-      <do_if value="not $targetsector">
+      <remove_value name="$candidateResourceSector"/>
+      <remove_value name="$candidateResourcePosition"/>
+      <remove_value name="$candidateResourceArea"/>
+      <do_if value="not $targetsector or not $targetposition or not $targetResourceArea or $bestResourceSector != $targetsector">
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- X4's native locator returns a sector and position; refposition anchors the search in the chosen sector. -->
-      <set_value name="$resourceSector" exact="null"/>
-      <set_value name="$targetposition" exact="null"/>
-      <set_value name="$targetResourceArea" exact="null"/>
-      <find_closest_resource sector="$resourceSector" position="$targetposition" resourcearea="$targetResourceArea" ware="$ware" refobject="$targetsector" minrating="$minrating" onlyundetected="true" ignoredangerousregions="true">
-        <refposition value="$targetsector.coreposition" object="$targetsector" max="$targetsector.coresize / 4m"/>
-      </find_closest_resource>
-      <do_if value="not $resourceSector or $resourceSector != $targetsector or not $targetposition or not $targetResourceArea">
-        <wait exact="300s"/>
-        <resume label="SURVEY_CYCLE"/>
-      </do_if>
-
-      <!-- Shared sector reservation prevents multiple assigned ships choosing the same uncovered sector. -->
-      <set_value name="$reservationKey" exact="$targetsector"/>
+      <!-- Reserve the specific undetected resource area, not the entire sector, so multiple fields in one sector can be surveyed. -->
+      <set_value name="$reservationKey" exact="$targetResourceArea"/>
       <do_if value="global.$ESN_ResourceReservations.{$reservationKey}?">
         <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$expires gt player.age and global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists">
           <wait exact="60s"/>
