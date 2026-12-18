@@ -124,13 +124,14 @@ local function parseSnapshot(payload)
   local sectorBlob = fields[9] or ""
   for _, item in ipairs(split(sectorBlob, ";")) do
     local parts = split(item, "|")
-    if #parts >= 5 then
+    if #parts >= 6 then
       result.sectors[#result.sectors + 1] = {
         name = parts[1],
         satellites = tonumber(parts[2]) or 0,
         probes = tonumber(parts[3]) or 0,
         covered = parts[4] == "1",
         surveyed = parts[5] == "1",
+        bestYieldRating = tonumber(parts[6]) or 0,
       }
     end
   end
@@ -191,12 +192,12 @@ function menu.createFrame()
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, " ", false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Status     Sector     Satellites     Resource probes", false)
+    addTextRow(tableWidget, "Status     Sector     Satellites     Probes     Best probe rating", false)
     for _, sector in ipairs(snapshot.sectors) do
       local status = sector.covered and "COVERED" or "GAP"
-      local probeStatus = sector.surveyed and "PROBES" or "—"
-      addTextRow(tableWidget, string.format("%-8s  %-32s  %3d             %3d %s",
-        status, sector.name, sector.satellites, sector.probes, probeStatus), false)
+      local probeStatus = sector.surveyed and "ACTIVE" or "—"
+      addTextRow(tableWidget, string.format("%-8s  %-32s  %3d         %3d       %2d/15 %s",
+        status, sector.name, sector.satellites, sector.probes, sector.bestYieldRating, probeStatus), false)
     end
   end
 
