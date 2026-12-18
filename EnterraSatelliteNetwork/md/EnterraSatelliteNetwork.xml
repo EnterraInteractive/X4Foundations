@@ -240,9 +240,19 @@
       <actions>
         <do_if value="event.param.deployablecategory == deployablecategory.satellite">
           <set_value name="global.$ESN_EventStats.$satellitesLost" operation="add" exact="1" />
+          <do_if value="global.$ESN_NetworkSnapshot?">
+            <set_value name="global.$ESN_NetworkSnapshot.$satellitesLost" exact="global.$ESN_EventStats.$satellitesLost" />
+            <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
+            <raise_lua_event name="'ESN.NetworkSnapshot'" />
+          </do_if>
         </do_if>
         <do_elseif value="event.param.deployablecategory == deployablecategory.resourceprobe">
           <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
+          <do_if value="global.$ESN_NetworkSnapshot?">
+            <set_value name="global.$ESN_NetworkSnapshot.$resourceProbesLost" exact="global.$ESN_EventStats.$resourceProbesLost" />
+            <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
+            <raise_lua_event name="'ESN.NetworkSnapshot'" />
+          </do_if>
         </do_elseif>
       </actions>
     </cue>
@@ -268,6 +278,11 @@
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$satellitesLaunched" operation="add" exact="1" />
+        <do_if value="global.$ESN_NetworkSnapshot?">
+          <set_value name="global.$ESN_NetworkSnapshot.$satellitesLaunched" exact="global.$ESN_EventStats.$satellitesLaunched" />
+          <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
+          <raise_lua_event name="'ESN.NetworkSnapshot'" />
+        </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
@@ -278,6 +293,11 @@
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
+        <do_if value="global.$ESN_NetworkSnapshot?">
+          <set_value name="global.$ESN_NetworkSnapshot.$resourceProbesLaunched" exact="global.$ESN_EventStats.$resourceProbesLaunched" />
+          <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
+          <raise_lua_event name="'ESN.NetworkSnapshot'" />
+        </do_if>
         <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
