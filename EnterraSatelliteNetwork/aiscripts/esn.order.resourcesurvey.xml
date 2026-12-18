@@ -62,17 +62,18 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- Avoid two assigned survey ships racing to the same resource area. -->
-      <do_if value="global.$ESN_ResourceReservations.{$targetResourceArea}?">
-        <do_if value="global.$ESN_ResourceReservations.{$targetResourceArea}.$expires gt player.age and global.$ESN_ResourceReservations.{$targetResourceArea}.$ship.exists">
+      <!-- Reserve the sector/ware pair so multiple ships do not race the same resource field. -->
+      <set_value name="$reservationKey" exact="$targetsector.knownname + '_' + $ware"/>
+      <do_if value="global.$ESN_ResourceReservations.{$reservationKey}?">
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$expires gt player.age and global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists">
           <wait exact="60s"/>
           <resume label="SURVEY_CYCLE"/>
         </do_if>
         <do_else>
-          <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         </do_else>
       </do_if>
-      <set_value name="global.$ESN_ResourceReservations.{$targetResourceArea}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+      <set_value name="global.$ESN_ResourceReservations.{$reservationKey}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
 
       <label name="MOVE_TO_RESOURCE_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
@@ -90,7 +91,7 @@
 
       <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="500m" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       <do_if value="not $safeResourcePosition">
-        <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -109,7 +110,7 @@
       <set_value name="$currentResourceArea" exact="null"/>
       <find_closest_resource ware="$ware" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
       <do_if value="$currentResourceArea != $targetResourceArea">
-        <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="5s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -139,14 +140,15 @@
   </attention>
 
   <on_abort>
-    <do_if value="$targetResourceArea">
-      <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+    <do_if value="$reservationKey">
+      <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
     </do_if>
     <remove_value name="$newProbe"/>
     <remove_value name="$targetsector"/>
     <remove_value name="$targetposition"/>
     <remove_value name="$targetResourceArea"/>
     <remove_value name="$resourceDistance"/>
+    <remove_value name="$reservationKey"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
     <remove_value name="$safeResourcePosition"/>
