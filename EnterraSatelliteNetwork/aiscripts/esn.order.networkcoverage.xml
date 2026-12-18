@@ -200,7 +200,6 @@
         <set_value name="$targetposition" exact="$targetsector.coreposition"/>
       </do_else>
 
-      <label name="POSITION_FOR_DEPLOYMENT"/>
       <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="false" travel="true">
         <safepos value="$targetposition" radius="5km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       </move_to>
