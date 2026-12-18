@@ -64,13 +64,13 @@
       <set_value name="$nearbySatellites" exact="null"/>
 
       <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true"/>
+
+      <!-- Global pass 1: cover every known non-hostile trade station before any other target. -->
+      <set_value name="$prioritizeTrade" exact="true"/>
+      <label name="SCAN_STATIONS"/>
       <do_for_each name="$sector" in="$knownSectors">
         <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
-
-          <!-- Prioritise trade stations first, then cover the remaining non-hostile stations. -->
           <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true"/>
-          <set_value name="$prioritizeTrade" exact="true"/>
-          <label name="SCAN_STATIONS"/>
           <do_for_each name="$station" in="$sectorStations">
             <do_if value="(($prioritizeTrade and $station.istradestation) or (not $prioritizeTrade and not $station.istradestation)) and (not $station.owner or not $station.owner.mayattack.faction.player)">
               <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
@@ -100,14 +100,63 @@
               </do_if>
             </do_if>
           </do_for_each>
-          <do_if value="not $targetobject and $prioritizeTrade">
-            <set_value name="$prioritizeTrade" exact="false"/>
-            <resume label="SCAN_STATIONS"/>
-          </do_if>
           <clear_list list="$sectorStations"/>
+        </do_if>
+        <do_if value="$targetobject">
+          <break/>
+        </do_if>
+      </do_for_each>
+      <do_if value="not $targetobject and $prioritizeTrade">
+        <set_value name="$prioritizeTrade" exact="false"/>
+        <resume label="SCAN_STATIONS"/>
+      </do_if>
 
-          <!-- If stations are covered, check active gates so transit corridors are not left blind. -->
-          <do_if value="not $targetobject">
+      <!-- Global pass 2: cover other known non-hostile stations only after all trade stations. -->
+      <do_if value="not $targetobject">
+        <do_for_each name="$sector" in="$knownSectors">
+          <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
+            <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true"/>
+            <do_for_each name="$station" in="$sectorStations">
+              <do_if value="not $station.istradestation and (not $station.owner or not $station.owner.mayattack.faction.player)">
+                <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+                  <match_distance value="$station" space="$sector" max="200km"/>
+                </find_object>
+                <set_value name="$isCovered" exact="false"/>
+                <do_for_each name="$satellite" in="$nearbySatellites">
+                  <do_if value="$satellite.isoperational and $satellite.distanceto.{$station} le $satellite.maxradarrange">
+                    <set_value name="$isCovered" exact="true"/>
+                    <break/>
+                  </do_if>
+                </do_for_each>
+                <clear_list list="$nearbySatellites"/>
+                <set_value name="$isReserved" exact="false"/>
+                <do_if value="global.$ESN_CoverageReservations.{$station}?">
+                  <do_if value="global.$ESN_CoverageReservations.{$station}.$expires gt player.age and global.$ESN_CoverageReservations.{$station}.$ship.exists">
+                    <set_value name="$isReserved" exact="true"/>
+                  </do_if>
+                  <do_else>
+                    <remove_value name="global.$ESN_CoverageReservations.{$station}"/>
+                  </do_else>
+                </do_if>
+                <do_if value="not $isCovered and not $isReserved">
+                  <set_value name="$targetsector" exact="$sector"/>
+                  <set_value name="$targetobject" exact="$station"/>
+                  <break/>
+                </do_if>
+              </do_if>
+            </do_for_each>
+            <clear_list list="$sectorStations"/>
+          </do_if>
+          <do_if value="$targetobject">
+            <break/>
+          </do_if>
+        </do_for_each>
+      </do_if>
+
+      <!-- Global pass 3: active jump and highway gates after all station targets. -->
+      <do_if value="not $targetobject">
+        <do_for_each name="$sector" in="$knownSectors">
+          <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
             <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true" known="true"/>
             <do_for_each name="$gate" in="$sectorGates">
               <do_if value="not $gate.owner or not $gate.owner.mayattack.faction.player">
@@ -140,9 +189,16 @@
             </do_for_each>
             <clear_list list="$sectorGates"/>
           </do_if>
+          <do_if value="$targetobject">
+            <break/>
+          </do_if>
+        </do_for_each>
+      </do_if>
 
-          <!-- Empty sectors still get one central sensor if no existing satellite reaches the core. -->
-          <do_if value="not $targetobject">
+      <!-- Global pass 4: place one central sensor in every remaining sector without a core-area sensor. -->
+      <do_if value="not $targetobject and not $targetsector">
+        <do_for_each name="$sector" in="$knownSectors">
+          <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
             <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
               <match_distance value="$sector.coreposition" space="$sector" max="200km"/>
             </find_object>
@@ -166,14 +222,12 @@
             <do_if value="not $isCovered and not $isReserved">
               <set_value name="$targetsector" exact="$sector"/>
               <set_value name="$targetposition" exact="$sector.coreposition"/>
+              <break/>
             </do_if>
           </do_if>
-        </do_if>
+        </do_for_each>
+      </do_if>
 
-        <do_if value="$targetsector">
-          <break/>
-        </do_if>
-      </do_for_each>
       <clear_list list="$knownSectors"/>
       <clear_list list="$sectorStations"/>
       <clear_list list="$sectorGates"/>
@@ -405,7 +459,7 @@
       <remove_value name="$safeDeployPosition"/>
       <remove_value name="$moveDestination"/>
       <remove_value name="$targetzone"/>
-      <wait exact="15s"/>
+      <wait exact="60s"/>
       <resume label="NETWORK_CYCLE"/>
 
       <label name="FINISH"/>
