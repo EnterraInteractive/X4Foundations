@@ -288,6 +288,12 @@
         <do_else>
           <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
         </do_else>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -342,6 +348,12 @@
         <do_else>
           <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
         </do_else>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
