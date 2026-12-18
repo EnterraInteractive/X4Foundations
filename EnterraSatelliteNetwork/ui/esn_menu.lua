@@ -276,6 +276,7 @@ function menu.onShowMenu()
   syncTopLevelEntry()
   menu.snapshot = readNetworkSnapshot()
   AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RequestSettings", "")
+  AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RefreshNetwork", "")
   Helper.setTabScrollCallback(menu, menu.onTabScroll)
   menu.createFrame()
 end
