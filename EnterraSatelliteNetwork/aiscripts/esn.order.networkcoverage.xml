@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="esn.order.networkcoverage" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
+  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Automatically travel to known, safe sectors without player satellite coverage and deploy a satellite. Repeats as new sectors are discovered. Requires satellite ammunition." category="trade" infinite="true" allowinloop="false">
+    <params>
+      <param name="debugchance" type="bool" default="0" advanced="true" text="Debug output">
+        <input_param name="truevalue" value="100"/>
+      </param>
+    </params>
+    <requires>
+      <match shiptype="shiptype.lasertower" negate="true"/>
+      <match class="class.spacesuit" negate="true"/>
+    </requires>
+    <location condition="this.ship.isplayerowned"/>
+  </order>
+
+  <interrupts>
+    <handler ref="SectorChangeHandler"/>
+    <handler ref="TargetInvalidHandler"/>
+    <handler ref="AttackHandler"/>
+    <handler ref="MissileLockHandler"/>
+    <handler ref="ScannedHandler"/>
+    <handler ref="InspectedHandler"/>
+    <handler ref="FoundAbandonedHandler"/>
+    <handler ref="FoundLockboxHandler"/>
+    <handler ref="ResupplyHandler"/>
+    <handler ref="TideHandler"/>
+  </interrupts>
+
+  <attention min="unknown">
+    <actions>
+      <set_value name="$category" exact="deployablecategory.satellite"/>
+      <label name="NETWORK_CYCLE"/>
+
+      <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
+        <resume label="FINISH"/>
+      </do_if>
+
+      <!-- Request normal X4 resupply when the assigned ship has no satellite stock. -->
+      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
+      <!-- Select the first known, non-hostile sector without a functional player satellite. -->
+      <set_value name="$knownSectors" exact="null"/>
+      <set_value name="$targetsector" exact="null"/>
+      <set_value name="$sectorSatellites" exact="null"/>
+      <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true"/>
+      <do_for_each name="$sector" in="$knownSectors">
+        <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite"/>
+        <do_if value="not $sectorSatellites.count and (not $sector.owner or not $sector.owner.mayattack.faction.player)">
+          <set_value name="$targetsector" exact="$sector"/>
+          <break/>
+        </do_if>
+        <clear_list list="$sectorSatellites"/>
+      </do_for_each>
+      <clear_list list="$knownSectors"/>
+      <clear_list list="$sectorSatellites"/>
+
+      <!-- No safe coverage gap currently exists. Recheck slowly to keep background cost low. -->
+      <do_if value="not $targetsector">
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
+      <!-- Travel through the normal navigation system; do not teleport the ship. -->
+      <label name="MOVE_TO_SECTOR"/>
+      <do_if value="this.assignedcontrolled.sector != $targetsector">
+        <set_command command="command.move" param="$targetsector"/>
+        <run_script name="'move.generic'">
+          <param name="destination" value="$targetsector"/>
+          <param name="endintargetzone" value="true"/>
+          <param name="recallsubordinates" value="true"/>
+        </run_script>
+        <wait exact="1s"/>
+        <do_if value="this.assignedcontrolled.sector != $targetsector">
+          <resume label="MOVE_TO_SECTOR"/>
+        </do_if>
+      </do_if>
+
+      <!-- Move near the sector core before deploying, matching the game's established satellite-placement flow. -->
+      <label name="POSITION_FOR_DEPLOYMENT"/>
+      <move_to object="this.assignedcontrolled" destination="$targetsector.coreposition" finishonapproach="false" forceposition="true" travel="true">
+        <position value="$targetsector.coreposition"/>
+        <interrupt_after_time time="1s"/>
+      </move_to>
+      <do_if value="this.assignedcontrolled.distanceto.{$targetsector.coreposition} ge 5km">
+        <resume label="POSITION_FOR_DEPLOYMENT"/>
+      </do_if>
+      <stop_moving object="this.assignedcontrolled" immediate="true"/>
+
+      <!-- Recheck stock after travel; resupply rather than issuing an invalid deploy. -->
+      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
+      <launch_satellite object="this.assignedcontrolled" category="$category" name="$newSatellite"/>
+      <do_if value="$newSatellite">
+        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite in ' + $targetsector.knownname + '.'" chance="$debugchance"/>
+      </do_if>
+      <remove_value name="$newSatellite"/>
+      <remove_value name="$targetsector"/>
+      <wait exact="5s"/>
+      <resume label="NETWORK_CYCLE"/>
+
+      <label name="FINISH"/>
+      <remove_value name="$category"/>
+    </actions>
+  </attention>
+
+  <on_abort>
+    <remove_value name="$newSatellite"/>
+    <remove_value name="$targetsector"/>
+    <remove_value name="$knownSectors"/>
+    <remove_value name="$sectorSatellites"/>
+    <remove_value name="$category"/>
+  </on_abort>
+</aiscript>
