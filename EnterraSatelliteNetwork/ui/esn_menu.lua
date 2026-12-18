@@ -239,7 +239,7 @@ function menu.createFrame()
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
     addTextRow(tableWidget, string.format("Functional resource probes: %d in %d sectors",
       snapshot.probes, snapshot.probeSectors), false)
-    addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
+    addTextRow(tableWidget, string.format("Recorded launches in this save: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "Radar     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
