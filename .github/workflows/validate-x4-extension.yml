@@ -117,6 +117,7 @@ jobs:
               'stationsWithRadarCoverage',
               'get_satellite_coverage',
               'knownto="faction.player"',
+              'groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy"',
               'istradestation',
               'bestyieldrating',
               'nonOperationalResourceProbeCount',
