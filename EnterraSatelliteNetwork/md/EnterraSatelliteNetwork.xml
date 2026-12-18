@@ -18,6 +18,9 @@
         <do_if value="not global.$ESN_LastCoveredSectorCount?">
           <set_value name="global.$ESN_LastCoveredSectorCount" exact="-1" />
         </do_if>
+        <do_if value="not global.$ESN_EventStats?">
+          <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0]" />
+        </do_if>
         <debug_text text="'[Enterra Satellite Network] Network monitor initialized.'" filter="general" />
       </actions>
     </cue>
@@ -30,6 +33,7 @@
         <set_value name="$sectorSatellites" exact="null" />
         <set_value name="$satelliteCount" exact="0" />
         <set_value name="$coveredSectorCount" exact="0" />
+        <set_value name="$uncoveredSectorCount" exact="0" />
         <find_sector name="$knownSectors" multiple="true" space="player.galaxy" known="true" />
         <do_all exact="$knownSectors.count" counter="$sectorIndex">
           <set_value name="$sector" exact="$knownSectors.{$sectorIndex}" />
@@ -38,14 +42,18 @@
             <set_value name="$coveredSectorCount" operation="add" exact="1" />
             <set_value name="$satelliteCount" operation="add" exact="$sectorSatellites.count" />
           </do_if>
+          <do_else>
+            <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
+          </do_else>
           <clear_list list="$sectorSatellites" />
         </do_all>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $satelliteCount = $satelliteCount]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
         <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
           <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
           <set_value name="global.$ESN_LastSatelliteCount" exact="$satelliteCount" />
           <set_value name="global.$ESN_LastCoveredSectorCount" exact="$coveredSectorCount" />
         </do_if>
+        <remove_value name="$uncoveredSectorCount" />
         <remove_value name="$knownSectors" />
         <remove_value name="$sectorSatellites" />
         <remove_value name="$sector" />
