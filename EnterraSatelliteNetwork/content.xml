@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="EnterraSatelliteNetwork" name="Enterra Satellite Network" description="A standalone satellite-network management overhaul for X4: Foundations." author="Enterra Interactive" version="100" date="2026-12-17" save="1">
+  <text language="44" name="Enterra Satellite Network" description="Automated satellite coverage intelligence and network management." />
+</content>
