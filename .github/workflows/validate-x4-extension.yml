@@ -41,7 +41,7 @@ jobs:
           from lxml import etree
 
           root = Path("EnterraSatelliteNetwork")
-          schema_dir = Path(__import__("os").environ["RUNNER_TEMP"]) / "x4-9.00-schemas"
+          schema_dir = Path(".x4-9.00-reference/refs/x4_scripting_ref/schemas")
           checks = [
               (schema_dir / "md.xsd", sorted((root / "md").glob("*.xml")), "Mission Director"),
               (schema_dir / "aiscripts.xsd", sorted((root / "aiscripts").glob("*.xml")), "AI script"),
