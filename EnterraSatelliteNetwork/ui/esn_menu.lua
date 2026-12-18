@@ -247,23 +247,25 @@ function menu.createFrame()
       snapshot.satellites, snapshot.knownStations), false)
     addTextRow(tableWidget, string.format("Non-hostile trade stations: %d    Radar-covered: %d    Uncovered: %d",
       snapshot.tradeStations, snapshot.stationsWithRadarCoverage, math.max(0, snapshot.tradeStations - snapshot.stationsWithRadarCoverage)), false)
-    addTextRow(tableWidget, string.format("Operational resource probes: %d in %d sectors",
-      snapshot.probes, snapshot.probeSectors), false)
+    addTextRow(tableWidget, string.format("Operational resource probes: %d in %d sectors    Not yet operational: %d",
+      snapshot.probes, snapshot.probeSectors, snapshot.inactiveProbes), false)
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites     Probes     Sector / best yield reported by operational probes", false)
+    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites     Probes active/inactive     Best yield reported by operational probes", false)
     for _, sector in ipairs(snapshot.sectors) do
       local ratings
       if sector.surveyed then
         ratings = string.format("Best probe yield — Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f",
           sector.probeOre, sector.probeSilicon, sector.probeIce, sector.probeNividium,
           sector.probeHydrogen, sector.probeHelium, sector.probeMethane)
+      elseif sector.hasInactiveProbe then
+        ratings = "Resource probe present but not operational — readings unavailable"
       else
-        ratings = "Resource data undiscovered — no operational probe"
+        ratings = "Resource data undiscovered — no probe"
       end
-      addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
-        sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
+      addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d/%d   %s",
+        sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, sector.inactiveProbes, ratings), false)
     end
   end
 
