@@ -275,8 +275,11 @@
       <do_if value="@this.assignedcontrolled.order.isinfinite">
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
-      <do_if value="$newSatellite">
-        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + (if $targetobject then $targetobject.knownname else $targetsector.knownname) + '.'" chance="$debugchance"/>
+      <do_if value="$newSatellite and $targetobject">
+        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + $targetobject.knownname + '.'" chance="$debugchance"/>
+      </do_if>
+      <do_if value="$newSatellite and not $targetobject">
+        <debug_text text="'[Enterra Satellite Network] Deployed central coverage satellite in ' + $targetsector.knownname + '.'" chance="$debugchance"/>
       </do_if>
       <do_if value="$targetobject">
         <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
