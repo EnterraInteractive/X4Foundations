@@ -12,12 +12,12 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
 - Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe rating in each known sector.
-- Publishes a per-known-sector record containing the sector name, known station count, functional satellite count, resource-probe count, and separate coverage flags.
+- Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, functional satellite counts, resource-probe counts, and sector yield ratings.
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe is attacked by a hostile; alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
-- Publishes the launch counters and per-sector records to a native X4 management menu.
+- Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, and deploys only where coverage is missing. Empty sectors receive a central sensor. Expiring shared target reservations prevent multiple assigned ships from racing to deploy at the same gap. The order requests normal X4 resupply when stock is empty.
 - Writes a log entry only when network coverage totals change.
@@ -27,19 +27,16 @@ This extension is being developed independently. It does not bundle, modify, or 
   - Advanced satellite: 11,000 Cr average.
   - Resource probe: 1,150 Cr average.
 
-## Planned systems
+## Remaining work
 
-1. Configurable satellite/probe acquisition and deployment costs (initial economy rebalance is in place).
-2. Fleet-operated deployment, gap filling, and maintenance (station/gate radar-gap targeting is implemented; replenishment behavior and navigation need in-game verification).
-3. Shared station discovery and trade-intelligence refresh.
-4. Hostile-contact detection, filtering, and alert routing.
-5. Resource survey orchestration and coverage reports.
-6. Galaxy-wide network management UI with per-sector status.
-7. Save-safe settings migrations and performance controls.
+1. Optional resource-probe deployment automation based on X4 9.0 resource-area discovery; the current version reports existing probes and live sector/probe yield ratings without blindly spamming probes.
+2. More granular hostile-contact filtering and alert routing; the current alert is triggered by hostile attacks on player-owned assets.
+3. User-adjustable price profiles; the current economy rebalance uses fixed low prices while preserving vanilla production recipes.
+4. Full X4 9.00 schema validation and in-game integration/performance testing.
 
 ## Development status
 
-The current package now includes the native management-menu shell and live snapshot bridge, an initial autonomous gap-filling ship order, and the telemetry/equipment-price systems. The order and menu have not yet been exercised in a running X4 9.00 game. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
+The current package includes the native management menu and save-safe snapshot bridge, the autonomous radar-gap coverage order, hostile-attack alerts, save-safe alert/automation toggles, station-level coverage reporting, resource-yield telemetry, and the equipment-price rebalance. It is **not yet a complete feature release**: the UI, AI order, Mission Director events, resupply behavior, and runtime performance have not been exercised in a running X4 9.00 game. GitHub Actions currently checks XML well-formedness, Lua 5.1 syntax, and required feature wiring; those checks do not replace Egosoft XSD validation or an in-game test save.
 
 ## Installation
 
