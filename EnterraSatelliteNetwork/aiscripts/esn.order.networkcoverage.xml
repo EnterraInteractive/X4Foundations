@@ -74,7 +74,16 @@
                 </do_if>
               </do_for_each>
               <clear_list list="$nearbySatellites"/>
-              <do_if value="not $isCovered">
+              <set_value name="$isReserved" exact="false"/>
+              <do_if value="global.$ESN_CoverageReservations.{$station}?">
+                <do_if value="global.$ESN_CoverageReservations.{$station}.$expires gt player.age and global.$ESN_CoverageReservations.{$station}.$ship.exists">
+                  <set_value name="$isReserved" exact="true"/>
+                </do_if>
+                <do_else>
+                  <remove_value name="global.$ESN_CoverageReservations.{$station}"/>
+                </do_else>
+              </do_if>
+              <do_if value="not $isCovered and not $isReserved">
                 <set_value name="$targetsector" exact="$sector"/>
                 <set_value name="$targetobject" exact="$station"/>
                 <break/>
@@ -98,7 +107,16 @@
                 </do_if>
               </do_for_each>
               <clear_list list="$nearbySatellites"/>
-              <do_if value="not $isCovered">
+              <set_value name="$isReserved" exact="false"/>
+              <do_if value="global.$ESN_CoverageReservations.{$gate}?">
+                <do_if value="global.$ESN_CoverageReservations.{$gate}.$expires gt player.age and global.$ESN_CoverageReservations.{$gate}.$ship.exists">
+                  <set_value name="$isReserved" exact="true"/>
+                </do_if>
+                <do_else>
+                  <remove_value name="global.$ESN_CoverageReservations.{$gate}"/>
+                </do_else>
+              </do_if>
+              <do_if value="not $isCovered and not $isReserved">
                 <set_value name="$targetsector" exact="$sector"/>
                 <set_value name="$targetobject" exact="$gate"/>
                 <break/>
@@ -120,7 +138,16 @@
               </do_if>
             </do_for_each>
             <clear_list list="$nearbySatellites"/>
-            <do_if value="not $isCovered">
+            <set_value name="$isReserved" exact="false"/>
+            <do_if value="global.$ESN_CoverageReservations.{$sector}?">
+              <do_if value="global.$ESN_CoverageReservations.{$sector}.$expires gt player.age and global.$ESN_CoverageReservations.{$sector}.$ship.exists">
+                <set_value name="$isReserved" exact="true"/>
+              </do_if>
+              <do_else>
+                <remove_value name="global.$ESN_CoverageReservations.{$sector}"/>
+              </do_else>
+            </do_if>
+            <do_if value="not $isCovered and not $isReserved">
               <set_value name="$targetsector" exact="$sector"/>
               <set_value name="$targetposition" exact="$sector.coreposition"/>
             </do_if>
@@ -141,6 +168,14 @@
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
+
+      <!-- Reserve the target so several assigned ships do not all deploy at the same gap. -->
+      <do_if value="$targetobject">
+        <set_value name="global.$ESN_CoverageReservations.{$targetobject}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+      </do_if>
+      <do_else>
+        <set_value name="global.$ESN_CoverageReservations.{$targetsector}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+      </do_else>
 
       <!-- Place the deployable near the uncovered station or gate, not blindly at sector centre. -->
       <do_if value="$targetobject">
@@ -182,6 +217,12 @@
       <do_if value="$newSatellite">
         <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + (if $targetobject then $targetobject.knownname else $targetsector.knownname) + '.'" chance="$debugchance"/>
       </do_if>
+      <do_if value="$targetobject">
+        <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+      </do_if>
+      <do_else>
+        <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+      </do_else>
       <remove_value name="$newSatellite"/>
       <remove_value name="$targetsector"/>
       <remove_value name="$targetobject"/>
@@ -199,10 +240,17 @@
     <remove_value name="$targetsector"/>
     <remove_value name="$targetobject"/>
     <remove_value name="$targetposition"/>
+    <do_if value="$targetobject">
+      <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+    </do_if>
+    <do_elseif value="$targetsector">
+      <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+    </do_elseif>
     <remove_value name="$knownSectors"/>
     <remove_value name="$sectorStations"/>
     <remove_value name="$sectorGates"/>
     <remove_value name="$nearbySatellites"/>
+    <remove_value name="$isReserved"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
