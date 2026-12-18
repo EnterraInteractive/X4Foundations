@@ -62,6 +62,9 @@ jobs:
               'event.param2.isplayerowned',
               'bestyieldrating.{ware.ore}',
               'bestyieldrating.{ware.methane}',
+              'knownStationCount',
+              'stationsInCoveredSectors',
+              'class.station',
           ]
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
