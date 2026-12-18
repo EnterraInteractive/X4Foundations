@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.resourcesurvey" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="Selects known, safe sectors with the strongest yield for the chosen minable ware and no player resource probe. Travels to a resource position, deploys one probe per sector, waits for the probe reading, and requests normal X4 resupply." category="trade" infinite="true" allowinloop="false">
+  <order id="ESNResourceSurvey" name="Survey Resource Fields" description="'Selects known, safe sectors with the strongest yield for the chosen minable ware. Travels to an undetected resource area, deploys a probe, waits for the probe reading, and requests normal X4 resupply.'" category="trade" infinite="true" allowinloop="false">
     <params>
       <param name="ware" type="ware" default="ware.ore" text="Resource to survey" comment="Choose the minable resource ware used to rank candidate sectors.">
         <input_param name="isminable" value="true"/>
@@ -13,7 +13,7 @@
     <requires>
       <match class="class.ship"/>
     </requires>
-    <location condition="this.ship.isplayerowned"/>
+    <location object="this.ship" condition="this.ship.isplayerowned"/>
   </order>
 
   <interrupts>
