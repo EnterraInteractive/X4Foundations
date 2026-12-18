@@ -131,6 +131,7 @@
         <do_if value="this.assignedcontrolled.sector != $targetsector">
           <resume label="MOVE_TO_RESOURCE_SECTOR"/>
         </do_if>
+        <remove_value name="$movesuccess"/>
       </do_if>
 
       <get_zone_at_position name="$targetzone" sector="$targetsector" value="$targetposition"/>
@@ -237,6 +238,7 @@
     <remove_value name="$safeResourcePosition"/>
     <remove_value name="$targetzone"/>
     <remove_value name="$reservationKey"/>
+    <remove_value name="$movesuccess"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
