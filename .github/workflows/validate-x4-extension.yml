@@ -237,6 +237,8 @@ jobs:
           ui_text = (root / "ui" / "esn_menu.lua").read_text(encoding="utf-8")
           required_ui_features = [
               'GetNPCBlackboard',
+              'local ok, rawPlayerId = pcall(function() return C.GetPlayerID() end)',
+              'if not ensurePlayerId() then return nil end',
               'averageRadarCoverage',
               '$ESN_NetworkSnapshot',
               'AddUITriggeredEvent',
