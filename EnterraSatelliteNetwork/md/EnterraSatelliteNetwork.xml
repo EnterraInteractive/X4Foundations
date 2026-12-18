@@ -25,7 +25,13 @@
           <set_value name="global.$ESN_LastCoveredSectorCount" exact="-1" />
         </do_if>
         <do_if value="not global.$ESN_EventStats?">
-          <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0]" />
+          <set_value name="global.$ESN_EventStats" exact="table[$satellitesLaunched = 0, $resourceProbesLaunched = 0, $satellitesLost = 0, $resourceProbesLost = 0]" />
+        </do_if>
+        <do_if value="not global.$ESN_EventStats.$satellitesLost?">
+          <set_value name="global.$ESN_EventStats.$satellitesLost" exact="0" />
+        </do_if>
+        <do_if value="not global.$ESN_EventStats.$resourceProbesLost?">
+          <set_value name="global.$ESN_EventStats.$resourceProbesLost" exact="0" />
         </do_if>
         <do_if value="not global.$ESN_CoverageReservations?">
           <set_value name="global.$ESN_CoverageReservations" exact="table[]" />
@@ -133,7 +139,7 @@
         <do_if value="$knownSectors.count gt 0">
           <set_value name="$averageRadarCoverage" exact="$totalRadarCoverage / $knownSectors.count" />
         </do_if>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched, $satellitesLost = global.$ESN_EventStats.$satellitesLost, $resourceProbesLost = global.$ESN_EventStats.$resourceProbesLost]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
         <remove_value name="$knownSectors" />
@@ -224,6 +230,23 @@
           <write_incoming_message title="'[Satellite Network] Hostile attack detected'" text="'Hostile ' + event.param.knownname + ' attacked ' + event.object.knownname + ' in ' + event.object.sector.knownname + '.'" source="event.param" highpriority="true" />
           <set_value name="global.$ESN_LastHostileAlertByTarget.{$event.object}" exact="player.age" />
         </do_if>
+      </actions>
+    </cue>
+    <cue name="ESN_DeployableLostAlert" instantiate="true" namespace="this">
+      <conditions>
+        <event_object_destroyed group="global.$ESN_PlayerAssetGroup" />
+        <check_value value="global.$ESN_Settings.$alertsEnabled" />
+        <check_value value="event.object.isplayerowned and (event.object.deployablecategory == deployablecategory.satellite or event.object.deployablecategory == deployablecategory.resourceprobe)" />
+      </conditions>
+      <actions>
+        <do_if value="event.object.deployablecategory == deployablecategory.satellite">
+          <set_value name="global.$ESN_EventStats.$satellitesLost" operation="add" exact="1" />
+          <write_incoming_message title="'[Satellite Network] Satellite lost'" text="'A player-owned satellite was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
+        </do_if>
+        <do_elseif value="event.object.deployablecategory == deployablecategory.resourceprobe">
+          <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
+          <write_incoming_message title="'[Satellite Network] Resource probe lost'" text="'A player-owned resource probe was destroyed in ' + event.object.sector.knownname + '.'" source="event.object" highpriority="true" />
+        </do_elseif>
       </actions>
     </cue>
     <cue name="ESN_SatelliteLaunchTelemetry" instantiate="true" namespace="this">
