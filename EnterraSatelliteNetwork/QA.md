@@ -42,7 +42,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 
 - [ ] Confirm player-owned ships, stations, satellites, and resource probes detecting a hostile produce one throttled high-priority contact alert.
 - [ ] Confirm a hostile attack on a player-owned asset produces an attack alert.
-- [ ] Confirm a destroyed player satellite or resource probe increments the loss counter, while a collected or deliberately removed deployable does not count as a loss. Destroying a probe must release its saved resource-area assignment so the fleet can survey that field again if it becomes undetected.
+- [ ] Confirm a destroyed player satellite or resource probe increments the loss counter, while a collected or deliberately removed deployable does not count as a loss; collecting/removing a resource probe also releases its saved field assignment. Destroying a probe must release its saved resource-area assignment so the fleet can survey that field again if it becomes undetected.
 - [ ] Disable network alerts and confirm notifications stop while launch/loss counters continue updating.
 - [ ] Confirm player satellite and resource-probe launches increment the correct counters.
 
