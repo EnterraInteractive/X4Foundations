@@ -279,6 +279,8 @@ jobs:
               ("$coveredSectorCount", "coveredSectorCount"),
               ("$uncoveredSectorCount", "uncoveredSectorCount"),
               ("$satelliteCount", "satelliteCount"),
+              ("$nonOperationalSatelliteCount", "nonOperationalSatelliteCount"),
+          ("$nonOperationalSatelliteCount", "nonOperationalSatelliteCount"),
               ("$sectorsWithResourceProbes", "sectorsWithResourceProbes"),
               ("$resourceProbeCount", "resourceProbeCount"),
           ("$nonOperationalResourceProbeCount", "nonOperationalResourceProbeCount"),
