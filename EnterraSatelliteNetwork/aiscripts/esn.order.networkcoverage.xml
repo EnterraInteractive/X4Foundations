@@ -43,7 +43,7 @@
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
         <signal_objects object="this.assignedcontrolled" param="'resupply'" param2="[true, null, $category]" />
-        <wait exact="60s"/>
+        <wait exact="300s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
 
