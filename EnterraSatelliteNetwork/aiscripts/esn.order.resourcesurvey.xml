@@ -41,6 +41,11 @@
       </do_if>
 
       <label name="SURVEY_CYCLE"/>
+      <!-- Release a previous-cycle reservation if an interrupt returned this order to its cycle label. -->
+      <do_if value="$reservationKey and global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+      </do_if>
+      <remove_value name="$reservationKey"/>
       <do_if value="not global.$ESN_Settings.$automationEnabled">
         <wait exact="30s"/>
         <resume label="SURVEY_CYCLE"/>
