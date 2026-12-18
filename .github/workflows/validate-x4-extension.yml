@@ -89,6 +89,8 @@ jobs:
               'class.station',
               'automationEnabled',
               'ESN_HostileAttackAlert',
+              'ESN_HostileDetectionAlert',
+              'event_object_enemy_found',
               'LastHostileAlertByTarget',
               'RefreshNetwork',
               'event_object_attacked',
