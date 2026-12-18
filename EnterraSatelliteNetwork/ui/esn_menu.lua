@@ -251,7 +251,7 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "50 km core     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
+    addTextRow(tableWidget, "50 km core     Sector     Trade covered / trade / all known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
       local ratings = string.format("Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f  Best probe %.1f",
         sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane, sector.bestProbeRating)
