@@ -11,7 +11,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Performs a low-frequency audit of known sectors and functional player-owned satellites.
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
 - Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
-- Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe rating in each known sector.
+- Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe yield rating per resource ware in each known sector.
 - Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, functional satellite counts, resource-probe counts, and sector yield ratings.
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile, plus loss alerts when a satellite or resource probe is destroyed; network alerts can be toggled in the management menu.
@@ -30,7 +30,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Using the ship orders
 
-- Assign **Maintain Satellite Network** to a player ship carrying satellites. It prioritises known non-hostile stations, then active gates, and fills uncovered radar gaps.
+- Assign **Maintain Satellite Network** to a player ship carrying satellites. It prioritises known non-hostile trade stations, then other stations and active jump/highway gates, and fills uncovered radar gaps.
 - Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware and optional minimum yield rating in the order parameters. Each survey ship works on the selected ware and skips areas already detected by the player.
 - Both orders use normal navigation and X4 resupply requests. The management menu's fleet-automation switch pauses both orders after their current operation.
 
