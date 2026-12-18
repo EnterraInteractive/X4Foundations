@@ -212,6 +212,12 @@ function menu.createFrame()
   alertRow[1].handlers.onClick = function()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
   end
+  local refreshRow = tableWidget:addRow(true, {})
+  local refreshButton = refreshRow[1]:createButton({ height = 28 })
+  refreshButton:setText("Refresh network now")
+  refreshRow[1].handlers.onClick = function()
+    AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "RefreshNetwork", "")
+  end
   local automationRow = tableWidget:addRow(true, {})
   local automationButton = automationRow[1]:createButton({ height = 28 })
   automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet coverage automation: ON  — click to pause" or "Fleet coverage automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
