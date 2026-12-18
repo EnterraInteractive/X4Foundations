@@ -94,7 +94,7 @@
       </do_if>
 
       <label name="POSITION_AT_RESOURCE_AREA"/>
-      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="true" travel="true">
+      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="false" travel="true">
         <safepos value="$targetposition" radius="1km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
