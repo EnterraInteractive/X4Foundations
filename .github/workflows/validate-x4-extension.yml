@@ -109,6 +109,8 @@ jobs:
               'ESN_DeployableLostAlert',
               'ESN_DeployableLossTelemetry',
               'event_player_owned_destroyed',
+              'event.param3 != killmethod.collected',
+              'event.param3 != killmethod.removed',
               'satellitesLost',
               'nonOperationalSatelliteCount',
               'sectorNonOperationalSatelliteCount',
