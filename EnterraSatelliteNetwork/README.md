@@ -16,7 +16,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe is attacked by a hostile; alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships, plus a manual refresh action.
-- Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
+- Records player satellite and resource-probe launches through Mission Director events (save totals begin when the extension is installed; they are not retroactive).
 - Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, and deploys only where coverage is missing. Empty sectors receive a central sensor. Expiring shared target reservations prevent multiple assigned ships from racing to deploy at the same gap. The order requests normal X4 resupply when stock is empty.
