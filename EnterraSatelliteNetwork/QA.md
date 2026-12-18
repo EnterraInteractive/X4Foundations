@@ -21,7 +21,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Confirm a station inside the satellite's actual radar range is reported as covered. Confirm sectors without an operational central sensor receive one within 20 km of the core.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
 - [ ] Repeat with L and XL deployment ships; confirm safe-position spacing scales with ship size and does not cause collision or deployment failures.
-- [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
+- [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target. Cancel the ship waiting on the other ship's reservation and confirm it does not clear the active reservation.
 - [ ] Confirm a ship with no satellite stock requests X4 resupply specifically for satellite stock and resumes after stock is restored.
 - [ ] Confirm an unreachable sector or failed navigation path releases its reservation and retries later instead of looping forever.
 - [ ] Confirm a ship pauses after its current operation when fleet automation is disabled.
@@ -34,7 +34,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Confirm the ship selects a known, reachable, non-hostile, non-contested, non-hazardous sector with non-zero yield and an undetected resource area, then deploys at a safe resource position.
 - [ ] Confirm the probe becomes operational and publishes its 9.0 best-yield reading; confirm the order then selects the next undetected resource area after a 60-second deployment cooldown, including a second distinct field in the same sector when available.
 - [ ] Confirm the management menu shows probe readings only, reports non-operational probes separately, and labels sectors without any probe as undiscovered.
-- [ ] Assign two survey ships to the same ware and confirm resource-area reservations and persistent probe assignments prevent duplicate deployments, including while a probe is waiting for its first reading. In a sector with multiple resource areas, confirm the order continues to the next undetected area after the first probe becomes operational.
+- [ ] Assign two survey ships to the same ware and confirm resource-area reservations and persistent probe assignments prevent duplicate deployments, including while a probe is waiting for its first reading. Cancel the ship waiting on the other ship's reservation and confirm it does not clear the active reservation. In a sector with multiple resource areas, confirm the order continues to the next undetected area after the first probe becomes operational.
 - [ ] Confirm failed navigation releases the resource-area reservation and retries later; no eligible undetected resource area causes the order to idle and retry later.
 - [ ] Confirm no-probe stock requests X4 resupply specifically for resource probes.
 
