@@ -177,6 +177,20 @@
         <set_value name="global.$ESN_CoverageReservations.{$targetsector}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
       </do_else>
 
+      <label name="MOVE_TO_SECTOR"/>
+      <do_if value="this.assignedcontrolled.sector != $targetsector">
+        <set_command command="command.move" param="$targetsector"/>
+        <run_script name="'move.generic'">
+          <param name="destination" value="$targetsector"/>
+          <param name="endintargetzone" value="true"/>
+          <param name="recallsubordinates" value="true"/>
+        </run_script>
+        <wait exact="1s"/>
+        <do_if value="this.assignedcontrolled.sector != $targetsector">
+          <resume label="MOVE_TO_SECTOR"/>
+        </do_if>
+      </do_if>
+
       <!-- Place the deployable near the uncovered station or gate, not blindly at sector centre. -->
       <do_if value="$targetobject">
         <get_safe_pos result="$targetposition" zone="$targetsector" radius="5km" value="$targetobject.position" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
@@ -193,20 +207,6 @@
         </do_else>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
-      </do_if>
-
-      <label name="MOVE_TO_SECTOR"/>
-      <do_if value="this.assignedcontrolled.sector != $targetsector">
-        <set_command command="command.move" param="$targetsector"/>
-        <run_script name="'move.generic'">
-          <param name="destination" value="$targetsector"/>
-          <param name="endintargetzone" value="true"/>
-          <param name="recallsubordinates" value="true"/>
-        </run_script>
-        <wait exact="1s"/>
-        <do_if value="this.assignedcontrolled.sector != $targetsector">
-          <resume label="MOVE_TO_SECTOR"/>
-        </do_if>
       </do_if>
 
       <label name="POSITION_FOR_DEPLOYMENT"/>
