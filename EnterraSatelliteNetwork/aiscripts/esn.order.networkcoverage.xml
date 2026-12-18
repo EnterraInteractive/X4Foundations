@@ -2,6 +2,7 @@
 <aiscript name="esn.order.networkcoverage" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
   <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Prioritises known non-hostile trade stations, then other stations and active jump/highway gates. Deploys only where operational player satellites do not provide coverage, adds a central sensor within 20 km of each known sector core, and uses normal navigation and X4 resupply." category="trade" infinite="true" allowinloop="false">
     <params>
+      <param name="preferAdvanced" type="bool" default="false" text="Prefer advanced satellites" comment="Disabled by default to keep network deployment inexpensive. Enable to use 75 km advanced satellites first; the order falls back to basic satellites if needed."/>
       <param name="debugchance" type="bool" default="0" advanced="true" text="Debug output">
         <input_param name="truevalue" value="100"/>
       </param>
@@ -29,7 +30,18 @@
   <attention min="unknown">
     <actions>
       <set_value name="$category" exact="deployablecategory.satellite"/>
-      <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_02_macro"/>
+      <do_if value="$preferAdvanced">
+        <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_02_macro"/>
+        <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        </do_if>
+      </do_if>
+      <do_else>
+        <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_02_macro"/>
+        </do_if>
+      </do_else>
       <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
         <resume label="FINISH"/>
       </do_if>
@@ -45,7 +57,12 @@
       </do_if>
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
-        <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        <do_if value="$preferAdvanced">
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        </do_if>
+        <do_else>
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_02_macro"/>
+        </do_else>
       </do_if>
       <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
         <remove_value name="$safeDeployPosition"/>
@@ -373,7 +390,12 @@
 
       <!-- Stock may have changed while travelling. Release the target reservation before resupplying. -->
       <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
-        <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        <do_if value="$preferAdvanced">
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_01_macro"/>
+        </do_if>
+        <do_else>
+          <set_value name="$satelliteMacro" exact="macro.eq_arg_satellite_02_macro"/>
+        </do_else>
       </do_if>
       <do_if value="not this.assignedcontrolled.ammostorage.{$satelliteMacro}.count">
         <do_if value="$targetobject">
