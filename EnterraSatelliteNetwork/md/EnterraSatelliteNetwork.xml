@@ -315,7 +315,7 @@
     <cue name="ESN_SatelliteLaunchTelemetry" instantiate="true" namespace="this">
       <conditions>
         <event_satellite_launched space="player.galaxy" />
-        <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.satellite" />
+        <check_value value="event.object and event.object.exists and event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.satellite" />
       </conditions>
       <actions>
         <set_value name="global.$ESN_LastSatelliteLaunchedByShip.{$event.object}" exact="event.param2" />
@@ -331,7 +331,7 @@
     <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
       <conditions>
         <event_resourceprobe_launched space="player.galaxy" />
-        <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
+        <check_value value="event.object and event.object.exists and event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
       </conditions>
       <actions>
         <set_value name="global.$ESN_LastResourceProbeLaunchedByShip.{$event.object}" exact="event.param2" />
