@@ -469,6 +469,13 @@
   </attention>
 
   <on_abort>
+    <!-- Release the shared reservation before clearing the target handles. -->
+    <do_if value="$targetobject">
+      <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+    </do_if>
+    <do_elseif value="$targetsector">
+      <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+    </do_elseif>
     <remove_value name="$newSatellite"/>
     <remove_value name="$launchWaitUntil"/>
     <remove_value name="$satelliteMacro"/>
@@ -479,12 +486,6 @@
     <remove_value name="$safeDeployPosition"/>
     <remove_value name="$moveDestination"/>
     <remove_value name="$targetzone"/>
-    <do_if value="$targetobject">
-      <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
-    </do_if>
-    <do_elseif value="$targetsector">
-      <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
-    </do_elseif>
     <remove_value name="$knownSectors"/>
     <remove_value name="$sectorStations"/>
     <remove_value name="$sectorGates"/>
