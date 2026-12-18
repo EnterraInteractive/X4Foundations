@@ -69,6 +69,8 @@ jobs:
               'maxradarrange',
               'ESN_CoverageReservations',
               'stationsInCoveredSectors',
+              'player.entity.$ESN_NetworkSnapshot',
+              'ESN.NetworkSnapshot',
               'class.station',
               'automationEnabled',
               'ESN_HostileAttackAlert',
@@ -91,6 +93,7 @@ jobs:
               'maxradarrange',
               'match_distance',
               'class.station',
+              'set_order_syncpoint_reached',
               'ESN_CoverageReservations',
               'expires',
               '600s',
@@ -103,6 +106,16 @@ jobs:
           ui = ET.parse(root / "ui.xml").getroot()
           if ui.tag != "addon" or ui.attrib.get("name") != "EnterraSatelliteNetwork":
               raise SystemExit("Unexpected ui.xml identity")
+          ui_text = (root / "ui" / "esn_menu.lua").read_text(encoding="utf-8")
+          required_ui_features = [
+              'GetNPCBlackboard',
+              '$ESN_NetworkSnapshot',
+              'AddUITriggeredEvent',
+              'ESN.SettingsUpdated',
+          ]
+          missing_ui = [feature for feature in required_ui_features if feature not in ui_text]
+          if missing_ui:
+              raise SystemExit(f"Missing management UI bridge elements: {missing_ui}")
           lua_files = sorted(root.rglob("*.lua"))
           for path in lua_files:
               import subprocess
