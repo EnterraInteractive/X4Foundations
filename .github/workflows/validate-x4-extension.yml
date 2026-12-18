@@ -91,6 +91,7 @@ jobs:
               'ESN_HostileAttackAlert',
               'ESN_HostileDetectionAlert',
               'ESN_DeployableLostAlert',
+              'ESN_DeployableLossTelemetry',
               'satellitesLost',
               'resourceProbesLost',
               'event_object_enemy_found',
