@@ -1,0 +1,36 @@
+# Enterra Satellite Network
+
+A clean-room, standalone satellite-network overhaul for **X4: Foundations 9.00+**.
+
+This extension is being developed independently. It does not bundle, modify, or redistribute the original Sector Satellites scripts or assets.
+
+## Current implementation
+
+- Initializes on new games and save loads.
+- Maintains a shared network snapshot in the global MD namespace.
+- Performs a low-frequency audit of known sectors and functional player-owned satellites.
+- Counts known sectors, covered sectors, and deployed player satellites.
+- Writes a log entry only when network coverage totals change.
+- Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
+
+## Planned systems
+
+1. Configurable satellite/probe acquisition and deployment costs.
+2. Fleet-operated deployment, gap filling, and maintenance.
+3. Shared station discovery and trade-intelligence refresh.
+4. Hostile-contact detection, filtering, and alert routing.
+5. Resource survey orchestration and coverage reports.
+6. Galaxy-wide network management UI with per-sector status.
+7. Save-safe settings migrations and performance controls.
+
+## Development status
+
+The current package is the first executable core: initialization and shared coverage telemetry. It is **not yet a complete feature release**. The next implementation stage is the configurable deployment/coverage controller, followed by station intelligence and the management UI.
+
+## Installation
+
+Copy the EnterraSatelliteNetwork folder into the game's extensions directory. Do not install it over the original Sector Satellites folder. Keep only one copy of this extension ID installed.
+
+## Validation
+
+XML well-formedness is checked in the repository workflow. Final compatibility validation requires loading the extension in X4 9.00 and checking the Mission Director log in a test save.
