@@ -251,6 +251,10 @@ jobs:
           missing_ui = [feature for feature in required_ui_features if feature not in ui_text]
           if missing_ui:
               raise SystemExit(f"Missing management UI bridge elements: {missing_ui}")
+          hidden_yield_fields = ['sectorOreRating', 'sectorSiliconRating', 'sectorIceRating', 'sectorNividiumRating', 'sectorHydrogenRating', 'sectorHeliumRating', 'sectorMethaneRating']
+          exposed_hidden_yields = [field for field in hidden_yield_fields if field in ui_text]
+          if exposed_hidden_yields:
+              raise SystemExit(f"UI must not expose undiscovered sector resource yields: {exposed_hidden_yields}")
           snapshot_contract = [
               ("$averageRadarCoverage", "averageRadarCoverage"),
               ("$knownSectorCount", "knownSectorCount"),
@@ -275,13 +279,6 @@ jobs:
               ("$resourceProbeCount", "resourceProbeCount"),
               ("$hasSatelliteCoverage", "hasSatelliteCoverage"),
               ("$hasResourceProbe", "hasResourceProbe"),
-              ("$sectorOreRating", "sectorOreRating"),
-              ("$sectorSiliconRating", "sectorSiliconRating"),
-              ("$sectorIceRating", "sectorIceRating"),
-              ("$sectorNividiumRating", "sectorNividiumRating"),
-              ("$sectorHydrogenRating", "sectorHydrogenRating"),
-              ("$sectorHeliumRating", "sectorHeliumRating"),
-              ("$sectorMethaneRating", "sectorMethaneRating"),
               ("$bestProbeOreRating", "bestProbeOreRating"),
               ("$bestProbeSiliconRating", "bestProbeSiliconRating"),
               ("$bestProbeIceRating", "bestProbeIceRating"),
