@@ -131,6 +131,10 @@
       <remove_value name="$targetsector"/>
       <remove_value name="$targetposition"/>
       <remove_value name="$targetResourceArea"/>
+      <remove_value name="$reservationKey"/>
+      <remove_value name="$currentResourceArea"/>
+      <remove_value name="$currentResourcePosition"/>
+      <remove_value name="$safeResourcePosition"/>
       <wait exact="5s"/>
       <resume label="SURVEY_CYCLE"/>
 
