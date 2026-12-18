@@ -61,8 +61,8 @@
     </cue>
     <cue name="ESN_SatelliteLaunchTelemetry" instantiate="true" namespace="this">
       <conditions>
-        <event_satellite_launched />
-        <check_value value="event.param.owner == faction.player" />
+        <event_satellite_launched space="player.galaxy" />
+        <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.satellite" />
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$satellitesLaunched" operation="add" exact="1" />
@@ -70,8 +70,8 @@
     </cue>
     <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
       <conditions>
-        <event_resourceprobe_launched />
-        <check_value value="event.param.owner == faction.player" />
+        <event_resourceprobe_launched space="player.galaxy" />
+        <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
