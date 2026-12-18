@@ -51,7 +51,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Leave the network active at SETA and normal speed; inspect Mission Director logs for repeated errors or runaway cue activity.
 - [ ] Test with a large known galaxy and a large player asset group; confirm the 300-second audit and 60-second asset refresh remain responsive.
 - [ ] Confirm manual refresh works without changing saved automation settings.
-- [ ] Load a save created before the extension was installed and confirm settings/counter migrations initialise without errors.
+- [ ] Load a save created before the extension was installed and confirm settings, audit interval, all four launch/loss counters, reservation tables, and resource-area assignments initialise or migrate without errors.
 - [ ] Remove the extension from a disposable test save and confirm the original Sector Satellites package remains unchanged.
 
 ## Release decision
