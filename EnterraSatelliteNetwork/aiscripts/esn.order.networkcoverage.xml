@@ -109,7 +109,7 @@
               <clear_list list="$nearbySatellites"/>
               <set_value name="$isReserved" exact="false"/>
               <do_if value="global.$ESN_CoverageReservations.{$station}?">
-                <do_if value="global.$ESN_CoverageReservations.{$station}.$expires gt player.age and global.$ESN_CoverageReservations.{$station}.$ship.exists">
+                <do_if value="global.$ESN_CoverageReservations.{$station}.$expires gt player.age and global.$ESN_CoverageReservations.{$station}.$ship.exists and global.$ESN_CoverageReservations.{$station}.$ship != this.assignedcontrolled">
                   <set_value name="$isReserved" exact="true"/>
                 </do_if>
                 <do_else>
@@ -154,7 +154,7 @@
                 <clear_list list="$nearbySatellites"/>
                 <set_value name="$isReserved" exact="false"/>
                 <do_if value="global.$ESN_CoverageReservations.{$gate}?">
-                  <do_if value="global.$ESN_CoverageReservations.{$gate}.$expires gt player.age and global.$ESN_CoverageReservations.{$gate}.$ship.exists">
+                  <do_if value="global.$ESN_CoverageReservations.{$gate}.$expires gt player.age and global.$ESN_CoverageReservations.{$gate}.$ship.exists and global.$ESN_CoverageReservations.{$gate}.$ship != this.assignedcontrolled">
                     <set_value name="$isReserved" exact="true"/>
                   </do_if>
                   <do_else>
@@ -193,7 +193,7 @@
             <clear_list list="$nearbySatellites"/>
             <set_value name="$isReserved" exact="false"/>
             <do_if value="global.$ESN_CoverageReservations.{$sector}?">
-              <do_if value="global.$ESN_CoverageReservations.{$sector}.$expires gt player.age and global.$ESN_CoverageReservations.{$sector}.$ship.exists">
+              <do_if value="global.$ESN_CoverageReservations.{$sector}.$expires gt player.age and global.$ESN_CoverageReservations.{$sector}.$ship.exists and global.$ESN_CoverageReservations.{$sector}.$ship != this.assignedcontrolled">
                 <set_value name="$isReserved" exact="true"/>
               </do_if>
               <do_else>
@@ -475,10 +475,10 @@
 
   <on_abort>
     <!-- Release the shared reservation before clearing the target handles. -->
-    <do_if value="$targetobject">
+    <do_if value="$targetobject and global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
       <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
     </do_if>
-    <do_elseif value="$targetsector">
+    <do_elseif value="$targetsector and global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
       <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
     </do_elseif>
     <remove_value name="$newSatellite"/>
