@@ -54,7 +54,7 @@
         <do_if value="not global.$ESN_ResourceAreaAssignments?">
           <set_value name="global.$ESN_ResourceAreaAssignments" exact="table[]" />
         </do_if>
-        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <do_if value="not global.$ESN_LastHostileAlertByTarget?">
           <set_value name="global.$ESN_LastHostileAlertByTarget" exact="table[]" />
         </do_if>
@@ -69,7 +69,7 @@
         </check_any>
       </conditions>
       <actions>
-        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
         <set_value name="$knownSectors" exact="null" />
         <set_value name="$sectorSatellites" exact="null" />
         <set_value name="$sectorResourceProbes" exact="null" />
@@ -251,7 +251,7 @@
         <check_value value="global.$ESN_Settings.$enabled" />
       </conditions>
       <actions>
-        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
     <cue name="ESN_HostileDetectionAlert" instantiate="true" namespace="this">
@@ -381,7 +381,7 @@
           <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
           <raise_lua_event name="'ESN.NetworkSnapshot'" />
         </do_if>
-        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
     <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
@@ -396,7 +396,7 @@
           <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
           <raise_lua_event name="'ESN.NetworkSnapshot'" />
         </do_if>
-        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
+        <find_object groupname="global.$ESN_PlayerAssetGroup" multiple="true" space="player.galaxy" owner="faction.player" class="[class.ship, class.station, class.satellite, class.resourceprobe]" />
       </actions>
     </cue>
   </cues>
