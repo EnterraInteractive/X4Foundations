@@ -161,7 +161,9 @@
       </do_if>
       <get_safe_pos result="$safeResourcePosition" zone="$targetzone" radius="this.assignedcontrolled.safesize" max="this.assignedcontrolled.safesize * 3" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg" allowyaxis="true"/>
       <do_if value="not $safeResourcePosition">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        </do_if>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -171,20 +173,26 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
       <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} gt 1km">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        </do_if>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
       <!-- The reservation is scoped to the selected resource area; probes elsewhere in this sector do not block it. -->
       <do_if value="$targetsector.owner and $targetsector.owner.mayattack.faction.player">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        </do_if>
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$probeMacro}.count">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        </do_if>
         <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="0"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -204,7 +212,9 @@
         <resume label="WAIT_FOR_PROBE_OPERATIONAL"/>
       </do_if>
       <do_if value="not $newProbe or not $newProbe.exists or not $newProbe.isoperational">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+          <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        </do_if>
         <remove_value name="$newProbe"/>
         <remove_value name="$probeWaitUntil"/>
         <remove_value name="$targetsector"/>
@@ -226,7 +236,11 @@
         <resume label="WAIT_FOR_RESOURCE_DETECTION"/>
       </do_if>
 
-      <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+      <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
+
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+
+      </do_if>
       <remove_value name="$newProbe"/>
         <remove_value name="$probeWaitUntil"/>
       <remove_value name="$probeReadingWaitUntil"/>
