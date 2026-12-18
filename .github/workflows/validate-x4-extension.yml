@@ -143,6 +143,11 @@ jobs:
               'normalzone="true"',
               'targetzone',
               'class.station',
+              'SCAN_STATIONS',
+              '$prioritizeTrade',
+              'station.istradestation',
+              'class.highwayentrygate',
+              'wait exact="60s"',
               'ESN_CoverageReservations',
               'expires',
               '1200s',
@@ -150,6 +155,10 @@ jobs:
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
               raise SystemExit(f"Missing fleet coverage order elements: {missing_order}")
+          if order_text.count('find_object groupname="$sectorStations"') != 1:
+              raise SystemExit("Global station-priority pass must scan each sector's stations only once per pass")
+          if 'wait exact="15s"' in order_text:
+              raise SystemExit("Coverage order must not resume full galaxy scans every 15 seconds")
           resource_order_text = (root / "aiscripts" / "esn.order.resourcesurvey.xml").read_text(encoding="utf-8")
           required_resource_order_features = [
               'id="ESNResourceSurvey"',
