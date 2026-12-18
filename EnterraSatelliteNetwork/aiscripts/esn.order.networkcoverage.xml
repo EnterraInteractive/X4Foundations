@@ -138,7 +138,9 @@
       <do_if value="not $targetobject">
         <do_for_each name="$sector" in="$knownSectors">
           <do_if value="not $sector.owner or not $sector.owner.mayattack.faction.player">
-            <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true" known="true"/>
+            <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true">
+              <match knownto="faction.player"/>
+            </find_object>
             <do_for_each name="$gate" in="$sectorGates">
               <do_if value="not $gate.owner or not $gate.owner.mayattack.faction.player">
                 <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
