@@ -172,7 +172,7 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+      <do_if value="not this.assignedcontrolled.ammostorage.{$probeMacro}.count">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <signal_objects object="this.ship" param="'resupply'" param2="[false, null, $category]" param3="0"/>
         <wait exact="60s"/>
