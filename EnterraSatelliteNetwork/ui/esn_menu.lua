@@ -259,12 +259,16 @@ function menu.createFrame()
     addTextRow(tableWidget, string.format("Recorded in this save — launched: %d satellites / %d probes    lost: %d satellites / %d probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches, snapshot.satellitesLost, snapshot.probesLost), false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites     Probes     Sector / best probe yield by ware (yield/probe)", false)
+    addTextRow(tableWidget, "50 km core     Sector     Trade covered / total trade / all known     Satellites     Probes     Sector / best yield reported by operational probes", false)
     for _, sector in ipairs(snapshot.sectors) do
-      local ratings = string.format("Ore %.1f/%.1f  Si %.1f/%.1f  Ice %.1f/%.1f  Niv %.1f/%.1f  H2 %.1f/%.1f  He %.1f/%.1f  CH4 %.1f/%.1f",
-        sector.ore, sector.probeOre, sector.silicon, sector.probeSilicon, sector.ice, sector.probeIce,
-        sector.nividium, sector.probeNividium, sector.hydrogen, sector.probeHydrogen, sector.helium, sector.probeHelium,
-        sector.methane, sector.probeMethane)
+      local ratings
+      if sector.surveyed then
+        ratings = string.format("Best probe yield — Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f",
+          sector.probeOre, sector.probeSilicon, sector.probeIce, sector.probeNividium,
+          sector.probeHydrogen, sector.probeHelium, sector.probeMethane)
+      else
+        ratings = "Resource data undiscovered — no operational probe"
+      end
       addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
         sector.radarCoverage, sector.name, sector.coveredStations, sector.tradeStations, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
