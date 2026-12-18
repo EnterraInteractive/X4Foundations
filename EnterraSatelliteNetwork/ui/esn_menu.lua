@@ -58,7 +58,6 @@ local function checkTopLevelRow()
   if not hasTopLevelEntry() then return end
   local room, shown, max = topLevelRoom()
   if room < 0 then enableTopLevelScrolling(shown, max) else releaseTopLevelScrolling() end
-  scheduleTopLevelCheck()
 end
 
 scheduleTopLevelCheck = function()
