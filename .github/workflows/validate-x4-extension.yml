@@ -169,6 +169,8 @@ jobs:
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
               raise SystemExit(f"Missing required network telemetry elements: {missing}")
+          if md_text.index('name="player.entity.$ESN_NetworkSnapshot"') > md_text.index('raise_lua_event name="\'ESN.NetworkSnapshot\'"'):
+              raise SystemExit("Publish the player blackboard snapshot before notifying the Lua menu")
           if 'known="true"' in md_text:
               raise SystemExit("Sector and station knowledge filters must use the supported knownto selector")
           order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
