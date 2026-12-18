@@ -11,8 +11,7 @@
       </param>
     </params>
     <requires>
-      <match shiptype="shiptype.lasertower" negate="true"/>
-      <match class="class.spacesuit" negate="true"/>
+      <match class="class.ship"/>
     </requires>
     <location condition="this.ship.isplayerowned"/>
   </order>
