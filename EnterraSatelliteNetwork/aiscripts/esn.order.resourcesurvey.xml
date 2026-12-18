@@ -67,7 +67,7 @@
       </do_if>
 
       <!-- Reserve the sector/ware pair so multiple ships do not race the same resource field. -->
-      <set_value name="$reservationKey" exact="$targetsector.knownname"/>
+      <set_value name="$reservationKey" exact="$targetsector"/>
       <do_if value="global.$ESN_ResourceReservations.{$reservationKey}?">
         <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$expires gt player.age and global.$ESN_ResourceReservations.{$reservationKey}.$ship.exists">
           <wait exact="60s"/>
