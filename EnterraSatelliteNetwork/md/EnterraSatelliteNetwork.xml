@@ -304,6 +304,26 @@
         </do_elseif>
       </actions>
     </cue>
+    <cue name="ESN_ResourceProbeAssignmentCleanup" instantiate="true" namespace="this">
+      <conditions>
+        <event_player_owned_destroyed />
+        <check_value value="event.param.deployablecategory == deployablecategory.resourceprobe" />
+        <check_value value="event.param3 == killmethod.collected or event.param3 == killmethod.removed" />
+      </conditions>
+      <actions>
+        <!-- Collection/removal is not a loss, but the old probe no longer owns its field assignment. -->
+        <set_value name="$releasedResourceArea" exact="null" />
+        <do_for_each name="$resourceAreaKey" valuename="$resourceAreaAssignment" in="global.$ESN_ResourceAreaAssignments">
+          <do_if value="$resourceAreaAssignment.$probe == event.param">
+            <set_value name="$releasedResourceArea" exact="$resourceAreaKey" />
+            <break />
+          </do_if>
+        </do_for_each>
+        <do_if value="$releasedResourceArea">
+          <remove_value name="global.$ESN_ResourceAreaAssignments.{$releasedResourceArea}" />
+        </do_if>
+      </actions>
+    </cue>
     <cue name="ESN_DeployableLostAlert" instantiate="true" namespace="this">
       <conditions>
         <event_player_owned_destroyed />
