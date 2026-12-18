@@ -53,6 +53,8 @@
       <set_value name="$targetsector" exact="null"/>
       <set_value name="$targetobject" exact="null"/>
       <set_value name="$targetposition" exact="null"/>
+      <set_value name="$safeDeployPosition" exact="null"/>
+      <set_value name="$moveDestination" exact="null"/>
       <set_value name="$sectorStations" exact="null"/>
       <set_value name="$sectorGates" exact="null"/>
       <set_value name="$nearbySatellites" exact="null"/>
@@ -203,17 +205,15 @@
 
       <do_if value="$targetobject">
         <set_value name="$targetposition" exact="$targetobject.position"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetobject.zone" object="$targetobject" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <set_value name="$moveDestination" exact="$targetobject.zone"/>
       </do_if>
       <do_else>
         <set_value name="$targetposition" exact="$targetsector.coreposition"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetsector" value="$targetsector.coreposition" directionobject="this.assignedcontrolled" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <set_value name="$moveDestination" exact="$targetsector"/>
       </do_else>
-
-      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="false" travel="true">
-        <safepos value="$targetposition" radius="5km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
-      </move_to>
-      <stop_moving object="this.assignedcontrolled" immediate="true"/>
-
-      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} gt 10km">
+      <do_if value="not $safeDeployPosition">
         <do_if value="$targetobject">
           <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
         </do_if>
@@ -223,6 +223,29 @@
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
         <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <wait exact="60s"/>
+        <resume label="NETWORK_CYCLE"/>
+      </do_if>
+
+      <move_to object="this.assignedcontrolled" destination="$moveDestination" finishonapproach="true" forceposition="false" travel="true">
+        <position value="$safeDeployPosition"/>
+      </move_to>
+      <stop_moving object="this.assignedcontrolled" immediate="true"/>
+
+      <do_if value="this.assignedcontrolled.distanceto.{$safeDeployPosition} gt 1km">
+        <do_if value="$targetobject">
+          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+        </do_if>
+        <do_else>
+          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+        </do_else>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetobject"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -331,6 +354,8 @@
       <remove_value name="$targetsector"/>
       <remove_value name="$targetobject"/>
       <remove_value name="$targetposition"/>
+      <remove_value name="$safeDeployPosition"/>
+      <remove_value name="$moveDestination"/>
       <wait exact="15s"/>
       <resume label="NETWORK_CYCLE"/>
 
