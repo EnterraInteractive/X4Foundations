@@ -89,10 +89,11 @@
       <!-- X4's native locator returns a sector and position; refposition anchors the search in the chosen sector. -->
       <set_value name="$resourceSector" exact="null"/>
       <set_value name="$targetposition" exact="null"/>
-      <find_closest_resource sector="$resourceSector" position="$targetposition" ware="$ware" refobject="$targetsector" minrating="$minrating" useundiscovered="true">
+      <set_value name="$targetResourceArea" exact="null"/>
+      <find_closest_resource sector="$resourceSector" position="$targetposition" resourcearea="$targetResourceArea" ware="$ware" refobject="$targetsector" minrating="$minrating" useundiscovered="true">
         <refposition value="$targetsector.coreposition" object="$targetsector" max="$targetsector.coresize / 4m"/>
       </find_closest_resource>
-      <do_if value="not $resourceSector or $resourceSector != $targetsector or not $targetposition">
+      <do_if value="not $resourceSector or $resourceSector != $targetsector or not $targetposition or not $targetResourceArea">
         <wait exact="300s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -205,6 +206,7 @@
         <remove_value name="$targetsector"/>
         <remove_value name="$resourceSector"/>
         <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
         <remove_value name="$safeResourcePosition"/>
         <remove_value name="$targetzone"/>
         <remove_value name="$reservationKey"/>
@@ -228,6 +230,7 @@
       <remove_value name="$targetsector"/>
       <remove_value name="$resourceSector"/>
       <remove_value name="$targetposition"/>
+      <remove_value name="$targetResourceArea"/>
       <remove_value name="$safeResourcePosition"/>
       <remove_value name="$targetzone"/>
       <remove_value name="$reservationKey"/>
@@ -252,6 +255,7 @@
     <remove_value name="$targetsector"/>
     <remove_value name="$resourceSector"/>
     <remove_value name="$targetposition"/>
+    <remove_value name="$targetResourceArea"/>
     <remove_value name="$safeResourcePosition"/>
     <remove_value name="$targetzone"/>
     <remove_value name="$reservationKey"/>
