@@ -44,6 +44,9 @@
       </do_if>
 
       <do_if value="not this.assignedcontrolled.ammostorage.{$category}.count">
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <signal_objects object="this.ship" param="'resupply'" param2="[false]" param3="0" />
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
@@ -237,8 +240,6 @@
         <remove_value name="$targetposition"/>
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
-    <remove_value name="$targetzone"/>
-      <remove_value name="$targetzone"/>
         <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
@@ -261,6 +262,7 @@
         <remove_value name="$targetposition"/>
         <remove_value name="$safeDeployPosition"/>
         <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -325,6 +327,9 @@
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
         <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <wait exact="5s"/>
         <resume label="NETWORK_CYCLE"/>
       </do_if>
@@ -361,6 +366,9 @@
         <remove_value name="$targetsector"/>
         <remove_value name="$targetobject"/>
         <remove_value name="$targetposition"/>
+        <remove_value name="$safeDeployPosition"/>
+        <remove_value name="$moveDestination"/>
+        <remove_value name="$targetzone"/>
         <remove_value name="$deploymentWaitUntil"/>
         <wait exact="60s"/>
         <resume label="NETWORK_CYCLE"/>
@@ -384,6 +392,7 @@
       <remove_value name="$targetposition"/>
       <remove_value name="$safeDeployPosition"/>
       <remove_value name="$moveDestination"/>
+      <remove_value name="$targetzone"/>
       <wait exact="15s"/>
       <resume label="NETWORK_CYCLE"/>
 
