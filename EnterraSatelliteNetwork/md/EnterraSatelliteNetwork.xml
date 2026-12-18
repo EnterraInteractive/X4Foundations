@@ -285,6 +285,17 @@
         </do_if>
         <do_elseif value="event.param.deployablecategory == deployablecategory.resourceprobe">
           <set_value name="global.$ESN_EventStats.$resourceProbesLost" operation="add" exact="1" />
+          <!-- Remove the destroyed probe's field assignment so an undetected resource area can be surveyed again. -->
+          <set_value name="$lostResourceArea" exact="null" />
+          <do_for_each name="$resourceAreaAssignment" in="global.$ESN_ResourceAreaAssignments">
+            <do_if value="$resourceAreaAssignment.$probe == event.param">
+              <set_value name="$lostResourceArea" exact="$resourceAreaAssignment.$area" />
+              <break />
+            </do_if>
+          </do_for_each>
+          <do_if value="$lostResourceArea">
+            <remove_value name="global.$ESN_ResourceAreaAssignments.{$lostResourceArea}" />
+          </do_if>
           <do_if value="global.$ESN_NetworkSnapshot?">
             <set_value name="global.$ESN_NetworkSnapshot.$resourceProbesLost" exact="global.$ESN_EventStats.$resourceProbesLost" />
             <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
