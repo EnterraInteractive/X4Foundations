@@ -157,16 +157,7 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <!-- Recheck the sector after travel: another ship may have deployed a probe meanwhile. -->
-      <create_list name="$existingProbes"/>
-      <find_object groupname="$existingProbes" multiple="true" owner="faction.player" space="$targetsector" class="class.resourceprobe"/>
-      <do_if value="$existingProbes.count">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
-        <clear_list list="$existingProbes"/>
-        <wait exact="5s"/>
-        <resume label="SURVEY_CYCLE"/>
-      </do_if>
-      <clear_list list="$existingProbes"/>
+      <!-- The reservation is scoped to the selected resource area; probes elsewhere in this sector do not block it. -->
       <do_if value="$targetsector.owner and $targetsector.owner.mayattack.faction.player">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="300s"/>
