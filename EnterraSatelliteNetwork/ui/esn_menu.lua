@@ -225,7 +225,7 @@ function menu.createFrame()
   end
   local automationRow = tableWidget:addRow(true, {})
   local automationButton = automationRow[1]:createButton({ height = 28 })
-  automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet coverage automation: ON  — click to pause" or "Fleet coverage automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
+  automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet automation: ON  — click to pause" or "Fleet automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
   automationRow[1].handlers.onClick = function()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
   end
