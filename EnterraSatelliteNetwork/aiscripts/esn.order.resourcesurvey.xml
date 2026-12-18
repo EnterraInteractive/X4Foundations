@@ -88,12 +88,19 @@
         </do_if>
       </do_if>
 
+      <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="500m" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+      <do_if value="not $safeResourcePosition">
+        <remove_value name="global.$ESN_ResourceReservations.{$targetResourceArea}"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
       <label name="POSITION_AT_RESOURCE_AREA"/>
-      <move_to object="this.assignedcontrolled" destination="$targetposition" finishonapproach="false" forceposition="true" travel="true">
-        <position value="$targetposition"/>
+      <move_to object="this.assignedcontrolled" destination="$safeResourcePosition" finishonapproach="false" forceposition="true" travel="true">
+        <position value="$safeResourcePosition"/>
         <interrupt_after_time time="1s"/>
       </move_to>
-      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} ge 1km">
+      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} ge 1km">
         <resume label="POSITION_AT_RESOURCE_AREA"/>
       </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
@@ -142,6 +149,7 @@
     <remove_value name="$resourceDistance"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
+    <remove_value name="$safeResourcePosition"/>
     <remove_value name="$category"/>
   </on_abort>
 </aiscript>
