@@ -18,7 +18,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
 - Publishes the launch counters and per-sector records to a native X4 management menu.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
-- Adds a repeatable player-ship order that finds known, non-hostile sectors without a functional player satellite, travels there using normal navigation, and deploys a satellite; it requests normal X4 resupply when stock is empty.
+- Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, and deploys only where coverage is missing. Empty sectors receive a central sensor. The order requests normal X4 resupply when stock is empty.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
 - Rebalances vanilla equipment prices while preserving the vanilla production recipes:
@@ -29,7 +29,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 ## Planned systems
 
 1. Configurable satellite/probe acquisition and deployment costs (initial economy rebalance is in place).
-2. Fleet-operated deployment, gap filling, and maintenance (initial autonomous gap-filling order is implemented; replenishment behavior and navigation need in-game verification).
+2. Fleet-operated deployment, gap filling, and maintenance (station/gate radar-gap targeting is implemented; replenishment behavior and navigation need in-game verification).
 3. Shared station discovery and trade-intelligence refresh.
 4. Hostile-contact detection, filtering, and alert routing.
 5. Resource survey orchestration and coverage reports.
