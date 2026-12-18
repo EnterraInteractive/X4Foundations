@@ -191,32 +191,17 @@
         </do_if>
       </do_if>
 
-      <!-- Place the deployable near the uncovered station or gate, not blindly at sector centre. -->
       <do_if value="$targetobject">
-        <get_safe_pos result="$targetposition" zone="$targetsector" radius="5km" value="$targetobject.position" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+        <set_value name="$targetposition" exact="$targetobject.position"/>
       </do_if>
       <do_else>
-        <get_safe_pos result="$targetposition" zone="$targetsector" radius="5km" value="$targetsector.coreposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
+        <set_value name="$targetposition" exact="$targetsector.coreposition"/>
       </do_else>
-      <do_if value="not $targetposition">
-        <do_if value="$targetobject">
-          <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
-        </do_if>
-        <do_else>
-          <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
-        </do_else>
-        <wait exact="60s"/>
-        <resume label="NETWORK_CYCLE"/>
-      </do_if>
 
       <label name="POSITION_FOR_DEPLOYMENT"/>
-      <move_to object="this.assignedcontrolled" destination="$targetposition" finishonapproach="false" forceposition="true" travel="true">
-        <position value="$targetposition"/>
-        <interrupt_after_time time="1s"/>
+      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="true" travel="true">
+        <safepos value="$targetposition" radius="5km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       </move_to>
-      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} ge 1km">
-        <resume label="POSITION_FOR_DEPLOYMENT"/>
-      </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
       <!-- Recheck ownership after the trip; do not deploy into a sector or target that became hostile. -->
