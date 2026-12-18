@@ -210,7 +210,7 @@ jobs:
               'find_sector',
               'yieldrating.{$ware}',
               'bestSectorRating',
-              'class.resourceprobe',
+              'macro.eq_arg_resourceprobe_01_macro',
               'knownto="faction.player"',
               'bestyieldrating.{$ware}',
               'get_zone_at_position',
