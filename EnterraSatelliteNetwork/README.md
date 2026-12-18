@@ -20,7 +20,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Publishes the structured snapshot through the save-safe player blackboard to a native X4 management menu; Lua receives only a lightweight update event.
 - Adds a standalone galaxy coverage overview to the top-level menu, with automatic overflow protection so it does not break X4's menu row.
 - Adds a repeatable player-ship order that checks each known non-hostile station and active gate against the actual radar range of nearby functional player satellites, travels to uncovered targets using normal navigation, obtains collision-safe deployment positions, and deploys only where coverage is missing. Empty sectors receive a central sensor. Expiring shared target reservations prevent multiple assigned ships from racing to deploy at the same gap. The order requests normal X4 resupply when stock is empty.
-- Adds a separate resource-survey ship order: choose a minable ware, and the ship locates undetected X4 9.0 resource areas, avoids dangerous regions, travels to the area, and deploys a resource probe. Expiring sector/ware reservations prevent multiple survey ships from racing the same resource area.
+- Adds a separate resource-survey ship order: choose a minable ware, and the ship locates undetected X4 9.0 resource areas, avoids dangerous regions, travels to the area, and deploys a resource probe. Expiring sector reservations prevent multiple survey ships from racing the same resource area.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
 - Rebalances vanilla equipment prices while preserving the vanilla production recipes:
