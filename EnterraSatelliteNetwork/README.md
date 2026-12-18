@@ -11,8 +11,8 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Performs a low-frequency audit of known sectors and operational player-owned satellites.
 - Counts known sectors with and without operational satellites, plus the operational player satellite total.
 - Counts operational player-owned resource probes and sectors containing them, independently of satellite radar coverage.
-- Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe yield rating per resource ware in each known sector.
-- Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, operational satellite counts, resource-probe counts, and sector yield ratings.
+- Reports the best yield readings from operational resource probes for ore, silicon, ice, nividium, hydrogen, helium, and methane. Sectors without an operational probe are marked undiscovered; the menu does not expose hidden sector-wide yield data.
+- Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, operational satellite counts, resource-probe counts, and probe-reported resource yields while preserving resource discovery fog.
 - Reports trade-station radar coverage by comparing each known non-hostile trade station's distance with the actual maximum radar range of nearby operational satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile, plus loss alerts when a satellite or resource probe is destroyed; network alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships, plus automatic refresh when the menu opens and a manual refresh action.
@@ -31,7 +31,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 ## Using the ship orders
 
 - Assign **Maintain Satellite Network** to a player ship carrying satellites. It prioritises known non-hostile trade stations, then other stations and active jump/highway gates; it also ensures each known sector has an operational central sensor within 20 km of its core.
-- Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware and minimum yield rating (0–15). Each ship ranks known sectors by the selected ware, skips sectors that already contain a player probe, and deploys one probe per sector; each probe reports its best yield across resource wares.
+- Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware and minimum yield rating (0–15). Each ship ranks known sectors by the selected ware, skips sectors that already contain a player probe, and deploys one probe per sector; each probe reports its best yield across resource wares. The menu shows probe readings only, not hidden sector-wide yields.
 - Both orders use normal navigation and request X4 resupply for the exact satellite or resource-probe deployable category they need. The management menu's fleet-automation switch pauses both orders after their current operation.
 
 ## Release gate
