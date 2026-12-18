@@ -69,6 +69,7 @@
         <set_value name="$sectorRecords" exact="[]" />
         <set_value name="$satelliteCount" exact="0" />
         <set_value name="$resourceProbeCount" exact="0" />
+        <set_value name="$nonOperationalResourceProbeCount" exact="0" />
         <set_value name="$knownStationCount" exact="0" />
         <set_value name="$tradeStationCount" exact="0" />
         <set_value name="$stationsWithRadarCoverage" exact="0" />
@@ -120,6 +121,7 @@
           <set_value name="$stationsWithRadarCoverage" operation="add" exact="$sectorCoveredStationCount" />
           <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
           <set_value name="$sectorOperationalResourceProbeCount" exact="0" />
+          <set_value name="$sectorNonOperationalResourceProbeCount" exact="0" />
           <set_value name="$bestProbeOreRating" exact="0" />
           <set_value name="$bestProbeSiliconRating" exact="0" />
           <set_value name="$bestProbeIceRating" exact="0" />
@@ -152,7 +154,11 @@
               <set_value name="$bestProbeMethaneRating" exact="$probe.bestyieldrating.{ware.methane}" />
               </do_if>
             </do_if>
+            <do_else>
+              <set_value name="$sectorNonOperationalResourceProbeCount" operation="add" exact="1" />
+            </do_else>
           </do_for_each>
+          <set_value name="$nonOperationalResourceProbeCount" operation="add" exact="$sectorNonOperationalResourceProbeCount" />
           <do_if value="$sectorOperationalResourceProbeCount gt 0">
             <set_value name="$sectorsWithResourceProbes" operation="add" exact="1" />
             <set_value name="$resourceProbeCount" operation="add" exact="$sectorOperationalResourceProbeCount" />
@@ -164,7 +170,7 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $nonOperationalResourceProbeCount = $sectorNonOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $hasNonOperationalResourceProbe = $sectorNonOperationalResourceProbeCount gt 0, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         <clear_list list="$sectorStations" />
@@ -174,7 +180,7 @@
         <do_if value="$knownSectors.count gt 0">
           <set_value name="$averageRadarCoverage" exact="$totalRadarCoverage / $knownSectors.count" />
         </do_if>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched, $satellitesLost = global.$ESN_EventStats.$satellitesLost, $resourceProbesLost = global.$ESN_EventStats.$resourceProbesLost]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $nonOperationalResourceProbeCount = $nonOperationalResourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched, $satellitesLost = global.$ESN_EventStats.$satellitesLost, $resourceProbesLost = global.$ESN_EventStats.$resourceProbesLost]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
         <remove_value name="$knownSectors" />
