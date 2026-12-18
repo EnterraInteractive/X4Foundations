@@ -139,6 +139,7 @@ jobs:
               'get_safe_pos',
               'position value="$safeDeployPosition"',
               'find_zone',
+              'get_zone_at_position',
               'normalzone="true"',
               'targetzone',
               'class.station',
