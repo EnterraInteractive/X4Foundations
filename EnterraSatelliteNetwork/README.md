@@ -13,7 +13,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Reports the best live probe yield rating per resource ware (ore, silicon, ice, nividium, hydrogen, helium, methane) in each known sector.
 - Publishes a per-known-sector record containing the sector name, known station count, functional satellite count, resource-probe count, and separate coverage flags.
-- Reports known stations in the network and in satellite-covered sectors as a trade-intelligence coverage indicator.
+- Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile; alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships.
 - Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
