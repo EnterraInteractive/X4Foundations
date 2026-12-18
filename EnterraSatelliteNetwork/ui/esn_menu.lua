@@ -103,7 +103,7 @@ end
 local function parseSnapshot(payload)
   local fields = {}
   local cursor = 1
-  for index = 1, 8 do
+  for index = 1, 10 do
     local delimiter = string.find(payload, "|", cursor, true)
     if not delimiter then return nil end
     fields[index] = string.sub(payload, cursor, delimiter - 1)
@@ -117,27 +117,30 @@ local function parseSnapshot(payload)
     satellites = tonumber(fields[4]) or 0,
     probeSectors = tonumber(fields[5]) or 0,
     probes = tonumber(fields[6]) or 0,
-    satelliteLaunches = tonumber(fields[7]) or 0,
-    probeLaunches = tonumber(fields[8]) or 0,
+    knownStations = tonumber(fields[7]) or 0,
+    stationsInCoveredSectors = tonumber(fields[8]) or 0,
+    satelliteLaunches = tonumber(fields[9]) or 0,
+    probeLaunches = tonumber(fields[10]) or 0,
     sectors = {},
   }
-  local sectorBlob = fields[9] or ""
+  local sectorBlob = fields[11] or ""
   for _, item in ipairs(split(sectorBlob, ";")) do
     local parts = split(item, "|")
-    if #parts >= 12 then
+    if #parts >= 13 then
       result.sectors[#result.sectors + 1] = {
         name = parts[1],
-        satellites = tonumber(parts[2]) or 0,
-        probes = tonumber(parts[3]) or 0,
-        covered = parts[4] == "1",
-        surveyed = parts[5] == "1",
-        ore = tonumber(parts[6]) or 0,
-        silicon = tonumber(parts[7]) or 0,
-        ice = tonumber(parts[8]) or 0,
-        nividium = tonumber(parts[9]) or 0,
-        hydrogen = tonumber(parts[10]) or 0,
-        helium = tonumber(parts[11]) or 0,
-        methane = tonumber(parts[12]) or 0,
+        stations = tonumber(parts[2]) or 0,
+        satellites = tonumber(parts[3]) or 0,
+        probes = tonumber(parts[4]) or 0,
+        covered = parts[5] == "1",
+        surveyed = parts[6] == "1",
+        ore = tonumber(parts[7]) or 0,
+        silicon = tonumber(parts[8]) or 0,
+        ice = tonumber(parts[9]) or 0,
+        nividium = tonumber(parts[10]) or 0,
+        hydrogen = tonumber(parts[11]) or 0,
+        helium = tonumber(parts[12]) or 0,
+        methane = tonumber(parts[13]) or 0,
       }
     end
   end
@@ -192,20 +195,22 @@ function menu.createFrame()
   else
     addTextRow(tableWidget, string.format("Known sectors: %d    Covered: %d    Uncovered: %d",
       snapshot.known, snapshot.covered, snapshot.uncovered), false)
-    addTextRow(tableWidget, string.format("Functional satellites: %d    Resource probes: %d in %d sectors",
-      snapshot.satellites, snapshot.probes, snapshot.probeSectors), false)
+    addTextRow(tableWidget, string.format("Functional satellites: %d    Known stations: %d (%d in covered sectors)",
+      snapshot.satellites, snapshot.knownStations, snapshot.stationsInCoveredSectors), false)
+    addTextRow(tableWidget, string.format("Functional resource probes: %d in %d sectors",
+      snapshot.probes, snapshot.probeSectors), false)
     addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
     addTextRow(tableWidget, " ", false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
-    addTextRow(tableWidget, "Status     Sector     Satellites     Probes     Best yield rating by ware (0-15)", false)
+    addTextRow(tableWidget, "Status     Sector     Stations     Satellites     Probes     Best yield rating by ware (0-15)", false)
     for _, sector in ipairs(snapshot.sectors) do
       local status = sector.covered and "COVERED" or "GAP"
       local probeStatus = sector.surveyed and "ACTIVE" or "—"
       local ratings = string.format("Ore %2d  Si %2d  Ice %2d  Niv %2d  H2 %2d  He %2d  CH4 %2d",
         sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane)
-      addTextRow(tableWidget, string.format("%-8s  %-26s  %3d         %3d       %s",
-        status, sector.name, sector.satellites, sector.probes, ratings), false)
+      addTextRow(tableWidget, string.format("%-8s  %-24s  %3d       %3d         %3d       %s",
+        status, sector.name, sector.stations, sector.satellites, sector.probes, ratings), false)
     end
   end
 
