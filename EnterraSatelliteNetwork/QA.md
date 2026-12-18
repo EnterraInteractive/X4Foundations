@@ -16,13 +16,13 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 ## Network coverage order
 
 - [ ] Assign **Maintain Satellite Network** to a player ship carrying basic satellites.
-- [ ] Confirm it prioritises an uncovered known non-hostile trade station, then other stations and active jump/highway gates, obtains a safe position, and deploys a satellite.
+- [ ] Confirm it globally prioritises uncovered non-hostile trade stations across the galaxy before other stations, then active jump/highway gates, and finally central sector sensors; it obtains a safe position and deploys a satellite.
 - [ ] Confirm a station inside the satellite's actual radar range is reported as covered. Confirm sectors without an operational central sensor receive one within 20 km of the core.
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
 - [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
 - [ ] Confirm a ship with no satellite stock requests normal X4 resupply and resumes after stock is restored.
 - [ ] Confirm a ship pauses after its current operation when fleet automation is disabled.
-- [ ] Confirm fully covered sectors cause the order to idle rather than repeatedly scanning at high frequency.
+- [ ] Confirm fully covered sectors cause the order to idle for five minutes and that successful deployments are followed by a 60-second cooldown before the next galaxy scan.
 
 ## Resource survey order
 
