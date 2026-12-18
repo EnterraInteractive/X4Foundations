@@ -33,11 +33,13 @@
   <attention min="unknown">
     <actions>
       <set_value name="$category" exact="deployablecategory.resourceprobe"/>
-      <label name="SURVEY_CYCLE"/>
-
       <do_if value="not this.assignedcontrolled or not this.assignedcontrolled.exists">
         <resume label="FINISH"/>
       </do_if>
+      <do_if value="@this.assignedcontrolled.order.isinfinite">
+        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
+      </do_if>
+      <label name="SURVEY_CYCLE"/>
       <do_if value="not global.$ESN_Settings.$automationEnabled">
         <wait exact="30s"/>
         <resume label="SURVEY_CYCLE"/>
@@ -121,9 +123,6 @@
       </do_if>
 
       <launch_resourceprobe object="this.assignedcontrolled" name="$newProbe"/>
-      <do_if value="@this.assignedcontrolled.order.isinfinite">
-        <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
-      </do_if>
 
       <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
       <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
