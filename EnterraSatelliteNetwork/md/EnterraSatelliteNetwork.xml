@@ -10,7 +10,7 @@
       </conditions>
       <actions>
         <do_if value="not global.$ESN_Settings?">
-          <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 300s, $enabled = true]" />
+          <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 300s, $enabled = true, $alertsEnabled = true, $automationEnabled = true]" />
         </do_if>
         <do_if value="not global.$ESN_LastSatelliteCount?">
           <set_value name="global.$ESN_LastSatelliteCount" exact="-1" />
@@ -136,6 +136,35 @@
         <remove_value name="$sector" />
       </actions>
     </cue>
+    <cue name="ESN_SettingsRequest" instantiate="true" namespace="this">
+      <conditions>
+        <event_ui_triggered screen="'EnterraSatelliteNetworkMenu'" control="'RequestSettings'" />
+      </conditions>
+      <actions>
+        <set_value name="$settingsPayload" exact="(if global.$ESN_Settings.$alertsEnabled then '1' else '0') + '|' + (if global.$ESN_Settings.$automationEnabled then '1' else '0')" />
+        <raise_lua_event name="'ESN.SettingsUpdated'" param="$settingsPayload" />
+      </actions>
+    </cue>
+    <cue name="ESN_ToggleAlerts" instantiate="true" namespace="this">
+      <conditions>
+        <event_ui_triggered screen="'EnterraSatelliteNetworkMenu'" control="'ToggleAlerts'" />
+      </conditions>
+      <actions>
+        <set_value name="global.$ESN_Settings.$alertsEnabled" exact="not global.$ESN_Settings.$alertsEnabled" />
+        <set_value name="$settingsPayload" exact="(if global.$ESN_Settings.$alertsEnabled then '1' else '0') + '|' + (if global.$ESN_Settings.$automationEnabled then '1' else '0')" />
+        <raise_lua_event name="'ESN.SettingsUpdated'" param="$settingsPayload" />
+      </actions>
+    </cue>
+    <cue name="ESN_ToggleAutomation" instantiate="true" namespace="this">
+      <conditions>
+        <event_ui_triggered screen="'EnterraSatelliteNetworkMenu'" control="'ToggleAutomation'" />
+      </conditions>
+      <actions>
+        <set_value name="global.$ESN_Settings.$automationEnabled" exact="not global.$ESN_Settings.$automationEnabled" />
+        <set_value name="$settingsPayload" exact="(if global.$ESN_Settings.$alertsEnabled then '1' else '0') + '|' + (if global.$ESN_Settings.$automationEnabled then '1' else '0')" />
+        <raise_lua_event name="'ESN.SettingsUpdated'" param="$settingsPayload" />
+      </actions>
+    </cue>
     <cue name="ESN_AssetGroupRefresh" instantiate="true" checkinterval="60s" namespace="this">
       <conditions>
         <check_value value="global.$ESN_Settings.$enabled" />
@@ -150,6 +179,7 @@
           <event_object_enemy_found group="global.$ESN_PlayerAssetGroup" />
           <event_object_attacked group="global.$ESN_PlayerAssetGroup" />
         </check_any>
+        <check_value value="global.$ESN_Settings.$alertsEnabled" />
         <check_value value="event.param and event.param.owner and event.param.owner.mayattack.faction.player" />
       </conditions>
       <actions>
