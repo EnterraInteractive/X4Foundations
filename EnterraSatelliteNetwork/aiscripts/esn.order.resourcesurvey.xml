@@ -93,21 +93,10 @@
         </do_if>
       </do_if>
 
-      <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="1km" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
-      <do_if value="not $safeResourcePosition">
-        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
-        <wait exact="60s"/>
-        <resume label="SURVEY_CYCLE"/>
-      </do_if>
-
       <label name="POSITION_AT_RESOURCE_AREA"/>
-      <move_to object="this.assignedcontrolled" destination="$safeResourcePosition" finishonapproach="false" forceposition="true" travel="true">
-        <position value="$safeResourcePosition"/>
-        <interrupt_after_time time="1s"/>
+      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="true" travel="true">
+        <safepos value="$targetposition" radius="1km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
       </move_to>
-      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} ge 500m">
-        <resume label="POSITION_AT_RESOURCE_AREA"/>
-      </do_if>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
       <do_if value="$targetsector.owner and $targetsector.owner.mayattack.faction.player">
@@ -144,8 +133,7 @@
       <remove_value name="$reservationKey"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
-      <remove_value name="$safeResourcePosition"/>
-      <wait exact="5s"/>
+        <wait exact="5s"/>
       <resume label="SURVEY_CYCLE"/>
 
       <label name="FINISH"/>
