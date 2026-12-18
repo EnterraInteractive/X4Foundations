@@ -101,8 +101,15 @@ local function split(value, separator)
 end
 
 local function parseSnapshot(payload)
-  local fields = split(payload, "|")
-  if #fields < 8 then return nil end
+  local fields = {}
+  local cursor = 1
+  for index = 1, 8 do
+    local delimiter = string.find(payload, "|", cursor, true)
+    if not delimiter then return nil end
+    fields[index] = string.sub(payload, cursor, delimiter - 1)
+    cursor = delimiter + 1
+  end
+  fields[9] = string.sub(payload, cursor)
   local result = {
     known = tonumber(fields[1]) or 0,
     covered = tonumber(fields[2]) or 0,
