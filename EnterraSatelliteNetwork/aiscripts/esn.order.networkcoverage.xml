@@ -96,30 +96,32 @@
           <do_if value="not $targetobject">
             <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true" known="true"/>
             <do_for_each name="$gate" in="$sectorGates">
-              <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                <match_distance value="$gate" space="$sector" max="75km"/>
-              </find_object>
-              <set_value name="$isCovered" exact="false"/>
-              <do_for_each name="$satellite" in="$nearbySatellites">
-                <do_if value="$satellite.distanceto.{$gate} le $satellite.maxradarrange">
-                  <set_value name="$isCovered" exact="true"/>
+              <do_if value="not $gate.owner or not $gate.owner.mayattack.faction.player">
+                <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+                  <match_distance value="$gate" space="$sector" max="75km"/>
+                </find_object>
+                <set_value name="$isCovered" exact="false"/>
+                <do_for_each name="$satellite" in="$nearbySatellites">
+                  <do_if value="$satellite.distanceto.{$gate} le $satellite.maxradarrange">
+                    <set_value name="$isCovered" exact="true"/>
+                    <break/>
+                  </do_if>
+                </do_for_each>
+                <clear_list list="$nearbySatellites"/>
+                <set_value name="$isReserved" exact="false"/>
+                <do_if value="global.$ESN_CoverageReservations.{$gate}?">
+                  <do_if value="global.$ESN_CoverageReservations.{$gate}.$expires gt player.age and global.$ESN_CoverageReservations.{$gate}.$ship.exists">
+                    <set_value name="$isReserved" exact="true"/>
+                  </do_if>
+                  <do_else>
+                    <remove_value name="global.$ESN_CoverageReservations.{$gate}"/>
+                  </do_else>
+                </do_if>
+                <do_if value="not $isCovered and not $isReserved">
+                  <set_value name="$targetsector" exact="$sector"/>
+                  <set_value name="$targetobject" exact="$gate"/>
                   <break/>
                 </do_if>
-              </do_for_each>
-              <clear_list list="$nearbySatellites"/>
-              <set_value name="$isReserved" exact="false"/>
-              <do_if value="global.$ESN_CoverageReservations.{$gate}?">
-                <do_if value="global.$ESN_CoverageReservations.{$gate}.$expires gt player.age and global.$ESN_CoverageReservations.{$gate}.$ship.exists">
-                  <set_value name="$isReserved" exact="true"/>
-                </do_if>
-                <do_else>
-                  <remove_value name="global.$ESN_CoverageReservations.{$gate}"/>
-                </do_else>
-              </do_if>
-              <do_if value="not $isCovered and not $isReserved">
-                <set_value name="$targetsector" exact="$sector"/>
-                <set_value name="$targetobject" exact="$gate"/>
-                <break/>
               </do_if>
             </do_for_each>
             <clear_list list="$sectorGates"/>
