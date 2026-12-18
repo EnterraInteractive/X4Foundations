@@ -40,7 +40,7 @@
           </do_if>
           <clear_list list="$sectorSatellites" />
         </do_all>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $satelliteCount = $satelliteCount, $lastAudit = player.age]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $satelliteCount = $satelliteCount]" />
         <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
           <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
           <set_value name="global.$ESN_LastSatelliteCount" exact="$satelliteCount" />
