@@ -34,6 +34,17 @@
       </do_if>
       <label name="NETWORK_CYCLE"/>
 
+      <!-- Release a previous-cycle reservation if an interrupt returned this order to its cycle label. -->
+      <do_if value="$targetobject and global.$ESN_CoverageReservations.{$targetobject}.$ship == this.assignedcontrolled">
+        <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+      </do_if>
+      <do_elseif value="$targetsector and global.$ESN_CoverageReservations.{$targetsector}.$ship == this.assignedcontrolled">
+        <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+      </do_elseif>
+      <remove_value name="$targetobject"/>
+      <remove_value name="$targetsector"/>
+      <remove_value name="$targetposition"/>
+
       <!-- Ask X4's normal resupply system for satellite stock before searching for work. -->
       <do_if value="not global.$ESN_Settings.$automationEnabled">
         <wait exact="30s"/>
