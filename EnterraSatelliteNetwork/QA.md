@@ -25,7 +25,7 @@ This checklist is for the final in-game validation pass. XML well-formedness, Lu
 ## Resource survey order
 
 - [ ] Assign **Survey Resource Fields** to a player ship carrying resource probes.
-- [ ] Select ore, then repeat with silicon and at least one gas ware.
+- [ ] Select ore, set a minimum yield rating, then repeat with silicon and at least one gas ware.
 - [ ] Confirm the ship targets an undetected resource area in a known non-hostile sector and deploys a probe from a safe position.
 - [ ] Confirm the probe reveals the area and the order moves to the next undetected area.
 - [ ] Assign two survey ships to the same ware and confirm sector/ware reservations prevent duplicate work.
