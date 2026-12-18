@@ -109,7 +109,7 @@ local function parseSnapshot(payload)
     fields[index] = string.sub(payload, cursor, delimiter - 1)
     cursor = delimiter + 1
   end
-  fields[9] = string.sub(payload, cursor)
+  fields[11] = string.sub(payload, cursor)
   local result = {
     known = tonumber(fields[1]) or 0,
     covered = tonumber(fields[2]) or 0,
