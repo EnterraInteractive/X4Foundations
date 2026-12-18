@@ -120,13 +120,6 @@
           <set_value name="$stationsWithRadarCoverage" operation="add" exact="$sectorCoveredStationCount" />
           <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
           <set_value name="$sectorOperationalResourceProbeCount" exact="0" />
-          <set_value name="$sectorOreRating" exact="$sector.yieldrating.{ware.ore}" />
-          <set_value name="$sectorSiliconRating" exact="$sector.yieldrating.{ware.silicon}" />
-          <set_value name="$sectorIceRating" exact="$sector.yieldrating.{ware.ice}" />
-          <set_value name="$sectorNividiumRating" exact="$sector.yieldrating.{ware.nividium}" />
-          <set_value name="$sectorHydrogenRating" exact="$sector.yieldrating.{ware.hydrogen}" />
-          <set_value name="$sectorHeliumRating" exact="$sector.yieldrating.{ware.helium}" />
-          <set_value name="$sectorMethaneRating" exact="$sector.yieldrating.{ware.methane}" />
           <set_value name="$bestProbeOreRating" exact="0" />
           <set_value name="$bestProbeSiliconRating" exact="0" />
           <set_value name="$bestProbeIceRating" exact="0" />
@@ -171,7 +164,7 @@
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $sectorOreRating = $sectorOreRating, $sectorSiliconRating = $sectorSiliconRating, $sectorIceRating = $sectorIceRating, $sectorNividiumRating = $sectorNividiumRating, $sectorHydrogenRating = $sectorHydrogenRating, $sectorHeliumRating = $sectorHeliumRating, $sectorMethaneRating = $sectorMethaneRating, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sectorName = $sector.knownname, $stationCount = $sectorStations.count, $tradeStationCount = $sectorTradeStationCount, $coveredStationCount = $sectorCoveredStationCount, $sectorRadarCoverage = $sectorRadarCoverage, $satelliteCount = $sectorOperationalSatelliteCount, $resourceProbeCount = $sectorOperationalResourceProbeCount, $hasSatelliteCoverage = $sectorOperationalSatelliteCount gt 0, $hasResourceProbe = $sectorOperationalResourceProbeCount gt 0, $bestProbeOreRating = $bestProbeOreRating, $bestProbeSiliconRating = $bestProbeSiliconRating, $bestProbeIceRating = $bestProbeIceRating, $bestProbeNividiumRating = $bestProbeNividiumRating, $bestProbeHydrogenRating = $bestProbeHydrogenRating, $bestProbeHeliumRating = $bestProbeHeliumRating, $bestProbeMethaneRating = $bestProbeMethaneRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
         <clear_list list="$sectorStations" />
@@ -197,13 +190,6 @@
         <remove_value name="$sectorRadarCoverage" />
         <remove_value name="$totalRadarCoverage" />
         <remove_value name="$averageRadarCoverage" />
-        <remove_value name="$sectorOreRating" />
-        <remove_value name="$sectorSiliconRating" />
-        <remove_value name="$sectorIceRating" />
-        <remove_value name="$sectorNividiumRating" />
-        <remove_value name="$sectorHydrogenRating" />
-        <remove_value name="$sectorHeliumRating" />
-        <remove_value name="$sectorMethaneRating" />
         <remove_value name="$sectorRecords" />
         <remove_value name="$record" />
         <remove_value name="$probe" />
