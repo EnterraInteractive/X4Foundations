@@ -324,7 +324,7 @@
     <cue name="ESN_ResourceProbeLaunchTelemetry" instantiate="true" namespace="this">
       <conditions>
         <event_resourceprobe_launched space="player.galaxy" />
-        <check_value value="event.object and event.object.exists and event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
+        <check_value value="event.param2.isplayerowned and event.param2.deployablecategory == deployablecategory.resourceprobe" />
       </conditions>
       <actions>
         <set_value name="global.$ESN_EventStats.$resourceProbesLaunched" operation="add" exact="1" />
