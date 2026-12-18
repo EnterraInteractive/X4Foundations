@@ -68,6 +68,7 @@
         <set_value name="$nearbySatellites" exact="null" />
         <set_value name="$sectorRecords" exact="[]" />
         <set_value name="$satelliteCount" exact="0" />
+        <set_value name="$nonOperationalSatelliteCount" exact="0" />
         <set_value name="$resourceProbeCount" exact="0" />
         <set_value name="$nonOperationalResourceProbeCount" exact="0" />
         <set_value name="$knownStationCount" exact="0" />
@@ -182,7 +183,7 @@
         <do_if value="$knownSectors.count gt 0">
           <set_value name="$averageRadarCoverage" exact="$totalRadarCoverage / $knownSectors.count" />
         </do_if>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $nonOperationalResourceProbeCount = $nonOperationalResourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched, $satellitesLost = global.$ESN_EventStats.$satellitesLost, $resourceProbesLost = global.$ESN_EventStats.$resourceProbesLost]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$averageRadarCoverage = $averageRadarCoverage, $knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $nonOperationalSatelliteCount = $nonOperationalSatelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $nonOperationalResourceProbeCount = $nonOperationalResourceProbeCount, $knownStationCount = $knownStationCount, $tradeStationCount = $tradeStationCount, $stationsWithRadarCoverage = $stationsWithRadarCoverage, $sectors = $sectorRecords.clone, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched, $satellitesLost = global.$ESN_EventStats.$satellitesLost, $resourceProbesLost = global.$ESN_EventStats.$resourceProbesLost]" />
         <set_value name="player.entity.$ESN_NetworkSnapshot" exact="global.$ESN_NetworkSnapshot" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" />
         <remove_value name="$knownSectors" />
