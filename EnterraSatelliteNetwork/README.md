@@ -8,12 +8,12 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 - Initializes on new games and save loads.
 - Maintains a shared network snapshot in the global MD namespace.
-- Performs a low-frequency audit of known sectors and functional player-owned satellites.
+- Performs a low-frequency audit of known sectors and operational player-owned satellites.
 - Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
-- Counts functional player-owned resource probes and sectors containing them, independently of satellite radar coverage.
+- Counts operational player-owned resource probes and sectors containing them, independently of satellite radar coverage.
 - Reports X4 9.0 sector yield ratings for ore, silicon, ice, nividium, hydrogen, helium, and methane, plus the best active resource-probe yield rating per resource ware in each known sector.
-- Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, functional satellite counts, resource-probe counts, and sector yield ratings.
-- Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby functional satellites.
+- Publishes per-sector station totals, non-hostile trade-station totals, measured station radar coverage, actual 50 km core-area satellite coverage percentages, operational satellite counts, resource-probe counts, and sector yield ratings.
+- Reports station-by-station radar coverage by comparing each known non-hostile station's distance with the actual maximum radar range of nearby operational satellites.
 - Sends throttled high-priority alerts when a player-owned ship, station, satellite, or resource probe detects or is attacked by a hostile, plus loss alerts when a satellite or resource probe is destroyed; network alerts can be toggled in the management menu.
 - Provides a management-menu switch to pause or resume all assigned fleet coverage orders without removing them from ships, plus a manual refresh action.
 - Records player satellite/resource-probe launches and losses through Mission Director events (save totals begin when the extension is installed; they are not retroactive).
