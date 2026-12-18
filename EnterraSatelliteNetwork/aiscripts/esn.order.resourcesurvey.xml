@@ -187,6 +187,18 @@
         <position value="$safeResourcePosition"/>
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
+      <!-- A long route may outlive the reservation; never deploy after another ship has taken over. -->
+      <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship != this.assignedcontrolled">
+        <remove_value name="$targetsector"/>
+        <remove_value name="$resourceSector"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
+        <remove_value name="$safeResourcePosition"/>
+        <remove_value name="$targetzone"/>
+        <remove_value name="$reservationKey"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
       <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} gt 1km">
         <do_if value="global.$ESN_ResourceReservations.{$reservationKey}.$ship == this.assignedcontrolled">
           <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
