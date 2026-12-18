@@ -41,6 +41,20 @@ jobs:
           content = ET.parse(root / "content.xml").getroot()
           if content.tag != "content" or content.attrib.get("id") != "EnterraSatelliteNetwork":
               raise SystemExit("Unexpected extension content.xml identity")
+          if content.attrib.get("save") != "1":
+              raise SystemExit("Extension must declare save compatibility")
+          wares_text = (root / "libraries" / "wares.xml").read_text(encoding="utf-8")
+          required_prices = [
+              "satellite_mk1",
+              "satellite_mk2",
+              "resourceprobe_01",
+              "<replace sel=\"/wares/ware[@id='satellite_mk1']/price/@average\">1000</replace>",
+              "<replace sel=\"/wares/ware[@id='satellite_mk2']/price/@average\">11000</replace>",
+              "<replace sel=\"/wares/ware[@id='resourceprobe_01']/price/@average\">1150</replace>",
+          ]
+          missing_prices = [feature for feature in required_prices if feature not in wares_text]
+          if missing_prices:
+              raise SystemExit(f"Equipment price rebalance is incomplete: {missing_prices}")
           aiscript_files = list((root / "aiscripts").glob("*.xml"))
           for path in aiscript_files:
               script = ET.parse(path).getroot()
