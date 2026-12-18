@@ -125,9 +125,29 @@
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
 
-      <!-- Wait for the probe to reveal its field before searching again; this prevents duplicate deployment. -->
+      <set_value name="$probeWaitUntil" exact="player.age + 120s"/>
+      <label name="WAIT_FOR_PROBE_OPERATIONAL"/>
+      <do_if value="$newProbe and $newProbe.exists and not $newProbe.isoperational and player.age lt $probeWaitUntil">
+        <wait exact="5s"/>
+        <resume label="WAIT_FOR_PROBE_OPERATIONAL"/>
+      </do_if>
+      <do_if value="not $newProbe or not $newProbe.exists or not $newProbe.isoperational">
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <remove_value name="$newProbe"/>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
+        <remove_value name="$reservationKey"/>
+        <remove_value name="$currentResourceArea"/>
+        <remove_value name="$currentResourcePosition"/>
+        <remove_value name="$probeWaitUntil"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <!-- Wait for the operational probe to reveal its field before searching again; this prevents duplicate deployment. -->
       <label name="WAIT_FOR_RESOURCE_DETECTION"/>
-      <wait exact="60s"/>
+      <wait exact="5s"/>
       <set_value name="$currentResourceArea" exact="null"/>
       <set_value name="$currentResourcePosition" exact="null"/>
       <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
@@ -155,6 +175,7 @@
       <remove_value name="$targetposition"/>
       <remove_value name="$targetResourceArea"/>
       <remove_value name="$reservationKey"/>
+      <remove_value name="$probeWaitUntil"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
       <wait exact="5s"/>
@@ -175,6 +196,7 @@
     <remove_value name="$targetResourceArea"/>
     <remove_value name="$resourceDistance"/>
     <remove_value name="$reservationKey"/>
+    <remove_value name="$probeWaitUntil"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
     <remove_value name="$category"/>
