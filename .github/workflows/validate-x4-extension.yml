@@ -73,6 +73,8 @@ jobs:
               'class.station',
               'automationEnabled',
               'ESN_HostileAttackAlert',
+              'LastHostileAlertByTarget',
+              'RefreshNetwork',
               'event_object_attacked',
               'write_incoming_message',
               'ESN_ToggleAlerts',
@@ -110,6 +112,7 @@ jobs:
               'GetNPCBlackboard',
               '$ESN_NetworkSnapshot',
               'AddUITriggeredEvent',
+              'RefreshNetwork',
               'ESN.SettingsUpdated',
           ]
           missing_ui = [feature for feature in required_ui_features if feature not in ui_text]
