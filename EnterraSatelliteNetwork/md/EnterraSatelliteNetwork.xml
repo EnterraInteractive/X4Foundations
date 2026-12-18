@@ -32,9 +32,12 @@
         <set_value name="$knownSectors" exact="null" />
         <set_value name="$sectorSatellites" exact="null" />
         <set_value name="$sectorResourceProbes" exact="null" />
+        <set_value name="$sectorStations" exact="null" />
         <set_value name="$sectorRecords" exact="[]" />
         <set_value name="$satelliteCount" exact="0" />
         <set_value name="$resourceProbeCount" exact="0" />
+        <set_value name="$knownStationCount" exact="0" />
+        <set_value name="$stationsInCoveredSectors" exact="0" />
         <set_value name="$sectorsWithResourceProbes" exact="0" />
         <set_value name="$coveredSectorCount" exact="0" />
         <set_value name="$uncoveredSectorCount" exact="0" />
@@ -42,6 +45,8 @@
         <do_all exact="$knownSectors.count" counter="$sectorIndex">
           <set_value name="$sector" exact="$knownSectors.{$sectorIndex}" />
           <find_object groupname="$sectorSatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite" />
+          <find_object groupname="$sectorStations" multiple="true" space="$sector" class="class.station" known="true" />
+          <set_value name="$knownStationCount" operation="add" exact="$sectorStations.count" />
           <find_object groupname="$sectorResourceProbes" multiple="true" owner="faction.player" functional="true" space="$sector" deployablecategory="deployablecategory.resourceprobe" />
           <set_value name="$bestOreRating" exact="0" />
           <set_value name="$bestSiliconRating" exact="0" />
@@ -80,21 +85,23 @@
           <do_if value="$sectorSatellites.count gt 0">
             <set_value name="$coveredSectorCount" operation="add" exact="1" />
             <set_value name="$satelliteCount" operation="add" exact="$sectorSatellites.count" />
+            <set_value name="$stationsInCoveredSectors" operation="add" exact="$sectorStations.count" />
           </do_if>
           <do_else>
             <set_value name="$uncoveredSectorCount" operation="add" exact="1" />
           </do_else>
-          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $bestOreRating = $bestOreRating, $bestSiliconRating = $bestSiliconRating, $bestIceRating = $bestIceRating, $bestNividiumRating = $bestNividiumRating, $bestHydrogenRating = $bestHydrogenRating, $bestHeliumRating = $bestHeliumRating, $bestMethaneRating = $bestMethaneRating]" />
+          <append_to_list name="$sectorRecords" exact="table[$sector = $sector, $sectorName = $sector.knownname, $stationCount = $sectorStations.count, $satelliteCount = $sectorSatellites.count, $resourceProbeCount = $sectorResourceProbes.count, $hasSatelliteCoverage = $sectorSatellites.count gt 0, $hasResourceProbe = $sectorResourceProbes.count gt 0, $bestOreRating = $bestOreRating, $bestSiliconRating = $bestSiliconRating, $bestIceRating = $bestIceRating, $bestNividiumRating = $bestNividiumRating, $bestHydrogenRating = $bestHydrogenRating, $bestHeliumRating = $bestHeliumRating, $bestMethaneRating = $bestMethaneRating]" />
           <clear_list list="$sectorSatellites" />
           <clear_list list="$sectorResourceProbes" />
+        <clear_list list="$sectorStations" />
         </do_all>
-        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $sectors = $sectorRecords, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
+        <set_value name="global.$ESN_NetworkSnapshot" exact="table[$knownSectorCount = $knownSectors.count, $coveredSectorCount = $coveredSectorCount, $uncoveredSectorCount = $uncoveredSectorCount, $satelliteCount = $satelliteCount, $sectorsWithResourceProbes = $sectorsWithResourceProbes, $resourceProbeCount = $resourceProbeCount, $knownStationCount = $knownStationCount, $stationsInCoveredSectors = $stationsInCoveredSectors, $sectors = $sectorRecords, $satellitesLaunched = global.$ESN_EventStats.$satellitesLaunched, $resourceProbesLaunched = global.$ESN_EventStats.$resourceProbesLaunched]" />
         <set_value name="$sectorReport" exact="''" />
         <do_all exact="$sectorRecords.count" counter="$recordIndex">
           <set_value name="$record" exact="$sectorRecords.{$recordIndex}" />
           <set_value name="$sectorReport" operation="add" exact="$record.$sectorName + '|' + $record.$satelliteCount + '|' + $record.$resourceProbeCount + '|' + (if $record.$hasSatelliteCoverage then '1' else '0') + '|' + (if $record.$hasResourceProbe then '1' else '0') + '|' + $record.$bestOreRating + '|' + $record.$bestSiliconRating + '|' + $record.$bestIceRating + '|' + $record.$bestNividiumRating + '|' + $record.$bestHydrogenRating + '|' + $record.$bestHeliumRating + '|' + $record.$bestMethaneRating + ';'" />
         </do_all>
-        <set_value name="$networkReport" exact="'' + $knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
+        <set_value name="$networkReport" exact="'' + $knownSectors.count + '|' + $coveredSectorCount + '|' + $uncoveredSectorCount + '|' + $satelliteCount + '|' + $sectorsWithResourceProbes + '|' + $resourceProbeCount + '|' + $knownStationCount + '|' + $stationsInCoveredSectors + '|' + global.$ESN_EventStats.$satellitesLaunched + '|' + global.$ESN_EventStats.$resourceProbesLaunched + '|' + $sectorReport" />
         <raise_lua_event name="'ESN.NetworkSnapshot'" param="$networkReport" />
         <do_if value="$satelliteCount != global.$ESN_LastSatelliteCount or $coveredSectorCount != global.$ESN_LastCoveredSectorCount">
           <debug_text text="'[Enterra Satellite Network] Coverage update: ' + $satelliteCount + ' player satellites across ' + $coveredSectorCount + ' known sectors.'" filter="general" />
@@ -105,6 +112,7 @@
         <remove_value name="$knownSectors" />
         <remove_value name="$sectorSatellites" />
         <remove_value name="$sectorResourceProbes" />
+        <remove_value name="$sectorStations" />
         <remove_value name="$sectorRecords" />
         <remove_value name="$sectorReport" />
         <remove_value name="$networkReport" />
