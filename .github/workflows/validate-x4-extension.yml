@@ -135,6 +135,7 @@ jobs:
               'maxradarrange',
               'match_distance',
               'get_safe_pos',
+              'position value="$safeDeployPosition"',
               'find_zone',
               'normalzone="true"',
               'targetzone',
