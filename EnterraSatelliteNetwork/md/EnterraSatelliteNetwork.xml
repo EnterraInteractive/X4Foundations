@@ -10,7 +10,7 @@
       </conditions>
       <actions>
         <do_if value="not global.$ESN_Settings?">
-          <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 120s, $enabled = true]" />
+          <set_value name="global.$ESN_Settings" exact="table[$auditInterval = 300s, $enabled = true]" />
         </do_if>
         <do_if value="not global.$ESN_LastSatelliteCount?">
           <set_value name="global.$ESN_LastSatelliteCount" exact="-1" />
@@ -21,7 +21,7 @@
         <debug_text text="'[Enterra Satellite Network] Network monitor initialized.'" filter="general" />
       </actions>
     </cue>
-    <cue name="ESN_NetworkAudit" instantiate="true" checkinterval="120s" namespace="this">
+    <cue name="ESN_NetworkAudit" instantiate="true" checkinterval="300s" namespace="this">
       <conditions>
         <check_value value="global.$ESN_Settings.$enabled" />
       </conditions>
