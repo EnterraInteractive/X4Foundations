@@ -32,7 +32,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 - Assign **Maintain Satellite Network** to a player ship carrying satellites. It prioritises known non-hostile trade stations, then other stations and active jump/highway gates; it also ensures each known sector has an operational central sensor within 20 km of its core.
 - Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware and minimum yield rating (0–15). Each ship ranks known sectors by the selected ware, skips sectors that already contain a player probe, and deploys one probe per sector; each probe reports its best yield across resource wares. The menu shows probe readings only, not hidden sector-wide yields.
-- Both orders use normal navigation and request X4 resupply for the exact satellite or resource-probe deployable category they need. The management menu's fleet-automation switch pauses both orders after their current operation.
+- Both orders filter out sectors with no reachable gate path, use normal navigation, and request X4 resupply for the exact satellite or resource-probe deployable category they need. The management menu's fleet-automation switch pauses both orders after their current operation.
 
 ## Release gate
 
