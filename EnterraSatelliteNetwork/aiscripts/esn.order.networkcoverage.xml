@@ -184,10 +184,10 @@
 
       <!-- Reserve the target so several assigned ships do not all deploy at the same gap. -->
       <do_if value="$targetobject">
-        <set_value name="global.$ESN_CoverageReservations.{$targetobject}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+        <set_value name="global.$ESN_CoverageReservations.{$targetobject}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
       </do_if>
       <do_else>
-        <set_value name="global.$ESN_CoverageReservations.{$targetsector}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 600s]"/>
+        <set_value name="global.$ESN_CoverageReservations.{$targetsector}" exact="table[$ship = this.assignedcontrolled, $expires = player.age + 1200s]"/>
       </do_else>
 
       <label name="MOVE_TO_SECTOR"/>
