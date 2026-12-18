@@ -94,7 +94,7 @@
 
           <!-- If stations are covered, check active gates so transit corridors are not left blind. -->
           <do_if value="not $targetobject">
-            <find_gate name="$sectorGates" space="$sector" active="true" multiple="true"/>
+            <find_object groupname="$sectorGates" multiple="true" space="$sector" class="[class.gate, class.highwayentrygate, class.highwayexitgate]" active="true" known="true"/>
             <do_for_each name="$gate" in="$sectorGates">
               <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
                 <match_distance value="$gate" space="$sector" max="75km"/>
