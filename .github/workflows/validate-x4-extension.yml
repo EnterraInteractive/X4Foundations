@@ -125,11 +125,14 @@ jobs:
           missing = [feature for feature in required_md_features if feature not in md_text]
           if missing:
               raise SystemExit(f"Missing required network telemetry elements: {missing}")
+          if 'known="true"' in md_text:
+              raise SystemExit("Sector and station knowledge filters must use the supported knownto selector")
           order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
           required_order_features = [
               'id="ESNNetworkCoverage"',
               'deployablecategory.satellite',
               'find_sector',
+              'knownto="faction.player"',
               'launch_satellite',
               'macro.eq_arg_satellite_02_macro',
               'preferAdvanced',
@@ -171,6 +174,8 @@ jobs:
           missing_order = [feature for feature in required_order_features if feature not in order_text]
           if missing_order:
               raise SystemExit(f"Missing fleet coverage order elements: {missing_order}")
+          if 'known="true"' in order_text:
+              raise SystemExit("Fleet coverage must use the supported knownto selector")
           network_order_xml = ET.fromstring(order_text)
           satellite_launch = network_order_xml.find(".//launch_satellite")
           if satellite_launch is None or set(satellite_launch.attrib) != {"object", "macro"}:
@@ -194,6 +199,7 @@ jobs:
               'yieldrating.{$ware}',
               'bestSectorRating',
               'class.resourceprobe',
+              'knownto="faction.player"',
               '$existingProbes.count',
               'useundiscovered="true"',
               'bestyieldrating.{$ware}',
@@ -220,6 +226,8 @@ jobs:
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
           if missing_resource_order:
               raise SystemExit(f"Missing resource survey order elements: {missing_resource_order}")
+          if 'known="true"' in resource_order_text:
+              raise SystemExit("Resource survey must use the supported knownto selector")
           resource_order_xml = ET.fromstring(resource_order_text)
           resource_launch = resource_order_xml.find(".//launch_resourceprobe")
           if resource_launch is None or set(resource_launch.attrib) != {"object", "macro"}:
