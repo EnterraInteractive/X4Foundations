@@ -28,6 +28,12 @@ This extension is being developed independently. It does not bundle, modify, or 
   - Advanced satellite: 11,000 Cr average.
   - Resource probe: 1,150 Cr average.
 
+## Using the ship orders
+
+- Assign **Maintain Satellite Network** to a player ship carrying satellites. It prioritises known non-hostile stations, then active gates, and fills uncovered radar gaps.
+- Assign **Survey Resource Fields** to a player ship carrying resource probes, then choose the minable ware in the order parameter. Each survey ship works on the selected ware and skips areas already detected by the player.
+- Both orders use normal navigation and X4 resupply requests. The management menu's fleet-automation switch pauses both orders after their current operation.
+
 ## Remaining work
 
 1. More granular hostile-contact filtering and alert routing; the current alert is triggered by hostile attacks on player-owned assets.
