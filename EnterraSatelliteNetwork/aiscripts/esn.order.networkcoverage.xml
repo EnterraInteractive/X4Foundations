@@ -110,7 +110,7 @@
                 </find_object>
                 <set_value name="$isCovered" exact="false"/>
                 <do_for_each name="$satellite" in="$nearbySatellites">
-                  <do_if value="$satellite.distanceto.{$gate} le $satellite.maxradarrange">
+                  <do_if value="$satellite.isoperational and $satellite.distanceto.{$gate} le $satellite.maxradarrange">
                     <set_value name="$isCovered" exact="true"/>
                     <break/>
                   </do_if>
@@ -142,7 +142,7 @@
             </find_object>
             <set_value name="$isCovered" exact="false"/>
             <do_for_each name="$satellite" in="$nearbySatellites">
-              <do_if value="$satellite.distanceto.{$sector.coreposition} le $satellite.maxradarrange">
+              <do_if value="$satellite.isoperational and $satellite.distanceto.{$sector.coreposition} le $satellite.maxradarrange">
                 <set_value name="$isCovered" exact="true"/>
                 <break/>
               </do_if>
@@ -246,7 +246,7 @@
           <match_distance value="$targetobject" space="$targetsector" max="75km"/>
         </find_object>
         <do_for_each name="$satellite" in="$nearbySatellites">
-          <do_if value="$satellite.distanceto.{$targetobject} le $satellite.maxradarrange">
+          <do_if value="$satellite.isoperational and $satellite.distanceto.{$targetobject} le $satellite.maxradarrange">
             <set_value name="$targetCovered" exact="true"/>
             <break/>
           </do_if>
@@ -257,7 +257,7 @@
           <match_distance value="$targetposition" space="$targetsector" max="75km"/>
         </find_object>
         <do_for_each name="$satellite" in="$nearbySatellites">
-          <do_if value="$satellite.distanceto.{$targetposition} le $satellite.maxradarrange">
+          <do_if value="$satellite.isoperational and $satellite.distanceto.{$targetposition} le $satellite.maxradarrange">
             <set_value name="$targetCovered" exact="true"/>
             <break/>
           </do_if>
