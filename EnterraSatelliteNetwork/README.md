@@ -25,12 +25,8 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package is the first executable core: initialization and shared coverage telemetry. It is **not yet a complete feature release**. The next implementation stage is the configurable deployment/coverage controller, followed by station intelligence and the management UI.
+The current package is the first executable core: initialization and shared coverage telemetry. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
 
 ## Installation
 
 Copy the EnterraSatelliteNetwork folder into the game's extensions directory. Do not install it over the original Sector Satellites folder. Keep only one copy of this extension ID installed.
-
-## Validation
-
-XML well-formedness is checked in the repository workflow. Final compatibility validation requires loading the extension in X4 9.00 and checking the Mission Director log in a test save.
