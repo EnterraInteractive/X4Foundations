@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="esn.order.networkcoverage" version="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
-  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="Prioritises known non-hostile trade stations, then other stations and active jump/highway gates. Deploys only where operational player satellites do not provide coverage, adds a central sensor within 20 km of each known sector core, and uses normal navigation and X4 resupply." category="navigation" infinite="true" allowinloop="false">
+  <order id="ESNNetworkCoverage" name="Maintain Satellite Network" description="'Prioritises known non-hostile trade stations, then other stations and active jump/highway gates. Deploys only where operational player satellites do not provide coverage, adds a central sensor within 20 km of each known sector core, and uses normal navigation and X4 resupply.'" category="navigation" infinite="true" allowinloop="false">
     <params>
       <param name="preferAdvanced" type="bool" default="false" text="Prefer advanced satellites" comment="Disabled by default to keep network deployment inexpensive. Enable to use 75 km advanced satellites first; the order falls back to basic satellites if needed."/>
     </params>
     <requires>
       <match class="class.ship"/>
     </requires>
-    <location condition="this.ship.isplayerowned"/>
+    <location object="this.ship" condition="this.ship.isplayerowned"/>
   </order>
 
   <interrupts>
@@ -446,10 +446,10 @@
         <resume label="NETWORK_CYCLE"/>
       </do_if>
       <do_if value="$newSatellite and $targetobject">
-        <debug_text text="'[Enterra Satellite Network] Deployed coverage satellite near ' + $targetobject.knownname + '.'" chance="$debugchance"/>
+
       </do_if>
       <do_if value="$newSatellite and not $targetobject">
-        <debug_text text="'[Enterra Satellite Network] Deployed central coverage satellite in ' + $targetsector.knownname + '.'" chance="$debugchance"/>
+
       </do_if>
       <do_if value="$targetobject">
         <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
