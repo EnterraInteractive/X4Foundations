@@ -85,20 +85,22 @@
           <set_value name="$totalRadarCoverage" operation="add" exact="$sectorRadarCoverage" />
           <do_for_each name="$station" in="$sectorStations">
             <do_if value="not $station.owner or not $station.owner.mayattack.faction.player">
-              <set_value name="$sectorTradeStationCount" operation="add" exact="1" />
-              <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
-                <match_distance value="$station" space="$sector" max="75km" />
-              </find_object>
-              <set_value name="$stationCovered" exact="false" />
-              <do_for_each name="$nearbySatellite" in="$nearbySatellites">
-                <do_if value="$nearbySatellite.distanceto.{$station} le $nearbySatellite.maxradarrange">
-                  <set_value name="$stationCovered" exact="true" />
-                  <break />
+              <do_if value="$station.istradestation">
+                <set_value name="$sectorTradeStationCount" operation="add" exact="1" />
+                <find_object groupname="$nearbySatellites" multiple="true" owner="faction.player" functional="true" space="$sector" class="class.satellite">
+                  <match_distance value="$station" space="$sector" max="75km" />
+                </find_object>
+                <set_value name="$stationCovered" exact="false" />
+                <do_for_each name="$nearbySatellite" in="$nearbySatellites">
+                  <do_if value="$nearbySatellite.distanceto.{$station} le $nearbySatellite.maxradarrange">
+                    <set_value name="$stationCovered" exact="true" />
+                    <break />
+                  </do_if>
+                </do_for_each>
+                <clear_list list="$nearbySatellites" />
+                <do_if value="$stationCovered">
+                  <set_value name="$sectorCoveredStationCount" operation="add" exact="1" />
                 </do_if>
-              </do_for_each>
-              <clear_list list="$nearbySatellites" />
-              <do_if value="$stationCovered">
-                <set_value name="$sectorCoveredStationCount" operation="add" exact="1" />
               </do_if>
             </do_if>
           </do_for_each>
