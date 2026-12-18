@@ -21,6 +21,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Repeat with advanced satellites and verify their larger radar range is respected.
 - [ ] Assign two coverage ships and confirm reservations prevent both ships from deploying at the same target.
 - [ ] Confirm a ship with no satellite stock requests X4 resupply specifically for satellite stock and resumes after stock is restored.
+- [ ] Confirm an unreachable sector or failed navigation path releases its reservation and retries later instead of looping forever.
 - [ ] Confirm a ship pauses after its current operation when fleet automation is disabled.
 - [ ] Confirm fully covered sectors cause the order to idle for five minutes and that successful deployments are followed by a 60-second cooldown before the next galaxy scan.
 
@@ -31,7 +32,7 @@ Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --g
 - [ ] Confirm the ship selects a known, non-hostile, non-contested, non-hazardous sector with non-zero yield and no existing player probe, then deploys at a safe resource position.
 - [ ] Confirm the probe becomes operational and publishes its 9.0 best-yield reading; confirm the order then selects another eligible sector after a 60-second deployment cooldown.
 - [ ] Assign two survey ships to the same ware and confirm sector reservations prevent duplicate work.
-- [ ] Confirm no eligible unprobed sector causes the order to idle and retry later.
+- [ ] Confirm failed navigation releases the resource-sector reservation and retries later; no eligible unprobed sector causes the order to idle and retry later.
 - [ ] Confirm no-probe stock requests X4 resupply specifically for resource probes.
 
 ## Alerts and telemetry
