@@ -191,6 +191,22 @@ function menu.createFrame()
   addTextRow(tableWidget, "Galaxy-wide radar coverage and resource-probe deployment report", false)
   addTextRow(tableWidget, " ", false)
 
+  addTextRow(tableWidget, " ", false)
+  addTextRow(tableWidget, "NETWORK CONTROLS", false, 14)
+  local alertRow = tableWidget:addRow(true, {})
+  local alertButton = alertRow[1]:createButton({ height = 28 })
+  alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Hostile alerts: ON  — click to disable" or "Hostile alerts: OFF  — click to enable") or "Hostile alerts: loading...")
+  alertRow[1].handlers.onClick = function()
+    AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
+  end
+  local automationRow = tableWidget:addRow(true, {})
+  local automationButton = automationRow[1]:createButton({ height = 28 })
+  automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet coverage automation: ON  — click to pause" or "Fleet coverage automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
+  automationRow[1].handlers.onClick = function()
+    AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
+  end
+  addTextRow(tableWidget, " ", false)
+
   local snapshot = menu.snapshot
   if not snapshot then
     addTextRow(tableWidget, "Waiting for the first network audit...", false)
@@ -204,21 +220,6 @@ function menu.createFrame()
       snapshot.probes, snapshot.probeSectors), false)
     addTextRow(tableWidget, string.format("Launches this extension session: %d satellites    %d resource probes",
       snapshot.satelliteLaunches, snapshot.probeLaunches), false)
-    addTextRow(tableWidget, " ", false)
-    addTextRow(tableWidget, "NETWORK CONTROLS", false, 14)
-    local alertRow = tableWidget:addRow(true, {})
-    local alertButton = alertRow[1]:createButton({ height = 28 })
-    alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Hostile alerts: ON  — click to disable" or "Hostile alerts: OFF  — click to enable") or "Hostile alerts: loading...")
-    alertRow[1].handlers.onClick = function()
-      AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
-    end
-    local automationRow = tableWidget:addRow(true, {})
-    local automationButton = automationRow[1]:createButton({ height = 28 })
-    automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet coverage automation: ON  — click to pause" or "Fleet coverage automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
-    automationRow[1].handlers.onClick = function()
-      AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
-    end
-    addTextRow(tableWidget, " ", false)
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "Status     Sector     Stations     Satellites     Probes     Best yield rating by ware (0-15)", false)
     for _, sector in ipairs(snapshot.sectors) do
