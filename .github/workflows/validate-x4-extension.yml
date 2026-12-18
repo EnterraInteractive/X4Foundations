@@ -205,7 +205,6 @@ jobs:
               'knownto="faction.player"',
               'match_gate_distance object="this.assignedcontrolled" min="0"',
               '$existingProbes.count',
-              'useundiscovered="true"',
               'bestyieldrating.{$ware}',
               'get_zone_at_position',
               'position value="$safeResourcePosition"',
