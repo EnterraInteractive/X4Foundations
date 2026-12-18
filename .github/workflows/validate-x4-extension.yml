@@ -11,7 +11,9 @@ on:
   pull_request:
     paths:
       - "EnterraSatelliteNetwork/**/*.xml"
+      - "EnterraSatelliteNetwork/**/*.lua"
       - "EnterraSatelliteNetwork/content.xml"
+      - "EnterraSatelliteNetwork/ui.xml"
       - ".github/workflows/validate-x4-extension.yml"
 
 jobs:
