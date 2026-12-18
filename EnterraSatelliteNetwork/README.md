@@ -9,7 +9,9 @@ This extension is being developed independently. It does not bundle, modify, or 
 - Initializes on new games and save loads.
 - Maintains a shared network snapshot in the global MD namespace.
 - Performs a low-frequency audit of known sectors and functional player-owned satellites.
-- Counts known sectors, covered sectors, and deployed player satellites.
+- Counts known sectors, covered sectors, uncovered sectors, and deployed player satellites.
+- Records player satellite and resource-probe launches through Mission Director events (session totals begin when the extension initializes; they are not retroactive).
+- Publishes the launch counters alongside the latest coverage snapshot for the future management interface.
 - Writes a log entry only when network coverage totals change.
 - Uses one shared audit rather than separate high-frequency galaxy scans for each feature.
 - Rebalances vanilla equipment prices while preserving the vanilla production recipes:
@@ -29,7 +31,7 @@ This extension is being developed independently. It does not bundle, modify, or 
 
 ## Development status
 
-The current package contains the first network telemetry core and the initial equipment-price rebalance. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
+The current package contains the initial network telemetry core, event-based deployment counters, uncovered-sector counts, and the initial equipment-price rebalance. It is **not yet a complete feature release**. Final validation requires loading the extension in X4 9.00 and checking the Mission Director log and market prices in a test save. The XML files have been checked locally for well-formedness; in-game behavior is not yet verified.
 
 ## Installation
 
