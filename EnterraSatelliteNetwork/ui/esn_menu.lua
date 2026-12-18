@@ -247,8 +247,6 @@ function menu.createFrame()
     addTextRow(tableWidget, "SECTOR COVERAGE", false, 14)
     addTextRow(tableWidget, "50 km core     Sector     Stations covered / trade / known     Satellites     Probes     Sector yield ratings by ware / best probe", false)
     for _, sector in ipairs(snapshot.sectors) do
-      local status = sector.covered and "HAS SAT" or "NO SAT"
-      local probeStatus = sector.surveyed and "ACTIVE" or "—"
       local ratings = string.format("Ore %.1f  Si %.1f  Ice %.1f  Niv %.1f  H2 %.1f  He %.1f  CH4 %.1f  Best probe %.1f",
         sector.ore, sector.silicon, sector.ice, sector.nividium, sector.hydrogen, sector.helium, sector.methane, sector.bestProbeRating)
       addTextRow(tableWidget, string.format("%6.1f%%  %-24s  %3d / %3d / %3d              %3d         %3d       %s",
