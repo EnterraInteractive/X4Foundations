@@ -25,6 +25,32 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.1
+      - name: Validate Mission Director and AI scripts against X4 9.00 schemas
+        run: |
+          python -m pip install --disable-pip-version-check lxml
+          schema_dir="$RUNNER_TEMP/x4-9.00-schemas"
+          mkdir -p "$schema_dir"
+          schema_base="https://raw.githubusercontent.com/jbenj00/LMP_Beta/00963ab494286a35b9672b1e8e6d27bea4ab99b0/refs/x4_scripting_ref/schemas"
+          curl -fsSL "$schema_base/common.xsd" -o "$schema_dir/common.xsd"
+          curl -fsSL "$schema_base/md.xsd" -o "$schema_dir/md.xsd"
+          curl -fsSL "$schema_base/aiscripts.xsd" -o "$schema_dir/aiscripts.xsd"
+          python - <<'PY'
+          from pathlib import Path
+          from lxml import etree
+
+          root = Path("EnterraSatelliteNetwork")
+          schema_dir = Path(__import__("os").environ["RUNNER_TEMP"]) / "x4-9.00-schemas"
+          checks = [
+              (schema_dir / "md.xsd", sorted((root / "md").glob("*.xml")), "Mission Director"),
+              (schema_dir / "aiscripts.xsd", sorted((root / "aiscripts").glob("*.xml")), "AI script"),
+          ]
+          for schema_path, documents, label in checks:
+              schema = etree.XMLSchema(etree.parse(str(schema_path)))
+              for document in documents:
+                  parsed = etree.parse(str(document))
+                  schema.assertValid(parsed)
+                  print(f"X4 9.00 schema OK ({label}): {document}")
+          PY
       - name: Parse extension XML and Lua
         run: |
           python - <<'PY'
