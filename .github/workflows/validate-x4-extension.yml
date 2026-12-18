@@ -232,6 +232,9 @@ jobs:
               'this.assignedcontrolled.safesize',
               'this.assignedcontrolled.safesize * 3',
               'ESN_ResourceReservations',
+              'ESN_ResourceAreaAssignments',
+              'areaAlreadyAssigned',
+              'global.$ESN_ResourceAreaAssignments.{$targetResourceArea}',
               'wait exact="60s"',
           ]
           missing_resource_order = [feature for feature in required_resource_order_features if feature not in resource_order_text]
