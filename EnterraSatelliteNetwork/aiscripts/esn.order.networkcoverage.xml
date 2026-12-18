@@ -208,11 +208,25 @@
       <label name="MOVE_TO_SECTOR"/>
       <do_if value="this.assignedcontrolled.sector != $targetsector">
         <set_command command="command.move" param="$targetsector"/>
-        <run_script name="'move.generic'">
+        <run_script name="'move.generic'" result="$movesuccess">
           <param name="destination" value="$targetsector"/>
           <param name="endintargetzone" value="true"/>
           <param name="recallsubordinates" value="true"/>
         </run_script>
+        <do_if value="not $movesuccess">
+          <do_if value="$targetobject">
+            <remove_value name="global.$ESN_CoverageReservations.{$targetobject}"/>
+          </do_if>
+          <do_else>
+            <remove_value name="global.$ESN_CoverageReservations.{$targetsector}"/>
+          </do_else>
+          <remove_value name="$targetsector"/>
+          <remove_value name="$targetobject"/>
+          <remove_value name="$targetposition"/>
+          <remove_value name="$movesuccess"/>
+          <wait exact="300s"/>
+          <resume label="NETWORK_CYCLE"/>
+        </do_if>
         <wait exact="1s"/>
         <do_if value="this.assignedcontrolled.sector != $targetsector">
           <resume label="MOVE_TO_SECTOR"/>
