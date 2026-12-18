@@ -44,6 +44,7 @@ jobs:
           mkdir -p "$game_root/libraries" "$extension_root"
           cp "$schema_source/md.xsd" "$schema_source/aiscripts.xsd" "$schema_source/common.xsd" "$schema_source/scriptproperties.xml" "$game_root/libraries/"
           cp -R EnterraSatelliteNetwork/md EnterraSatelliteNetwork/aiscripts "$extension_root/"
+          # This CI image carries the 9.00 schemas, not the full game catalog/scripts; unresolved vanilla references are warnings, while script/schema errors fail.
           npx --yes x4-script-check@1.2.0 --unpacked "$game_root" --fail-on error "$extension_root"
       - name: Parse extension XML and Lua
         run: |
