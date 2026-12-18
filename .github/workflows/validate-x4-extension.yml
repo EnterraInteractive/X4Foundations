@@ -172,6 +172,7 @@ jobs:
           order_text = (root / "aiscripts" / "esn.order.networkcoverage.xml").read_text(encoding="utf-8")
           required_order_features = [
               'id="ESNNetworkCoverage"',
+              'name="\'Maintain Satellite Network\'"',
               'category="navigation"',
               'description="\'Prioritises known non-hostile trade stations',
               '<location object="this.ship"',
@@ -241,6 +242,7 @@ jobs:
           resource_order_text = (root / "aiscripts" / "esn.order.resourcesurvey.xml").read_text(encoding="utf-8")
           required_resource_order_features = [
               'id="ESNResourceSurvey"',
+              'name="\'Survey Resource Fields\'"',
               '<match class="class.ship"/>',
               'type="ware"',
               'description="\'Selects known, safe sectors',
