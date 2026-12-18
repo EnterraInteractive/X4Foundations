@@ -188,7 +188,6 @@
         <remove_value name="$sectorHydrogenRating" />
         <remove_value name="$sectorHeliumRating" />
         <remove_value name="$sectorMethaneRating" />
-        <remove_value name="$bestProbeRating" />
         <remove_value name="$sectorRecords" />
         <remove_value name="$record" />
         <remove_value name="$probe" />
