@@ -13,7 +13,7 @@ local menu = {
 }
 
 local TOP_LEVEL_ID = "enterrasatellitenetwork"
-local SCROLLING_MARK = "chemodunOverflowScrolling"
+local SCROLLING_MARK = "esnOverflowScrolling"
 local TOP_LEVEL_CHECK = 5
 
 local function topLevelRoom()
@@ -57,7 +57,7 @@ local function checkTopLevelRow()
   menu.topLevelCheckQueued = nil
   if not hasTopLevelEntry() then return end
   local room, shown, max = topLevelRoom()
-  if room < 0 then enableTopLevelScrolling(shown, max) end
+  if room < 0 then enableTopLevelScrolling(shown, max) else releaseTopLevelScrolling() end
   scheduleTopLevelCheck()
 end
 
@@ -116,7 +116,7 @@ local function ensurePlayerId()
 end
 
 local function asBoolean(value)
-  return value == true or value == 1
+  return value == true or value == 1 or tonumber(value) == 1
 end
 
 local function readNetworkSnapshot()
@@ -221,7 +221,7 @@ function menu.createFrame()
   addTextRow(tableWidget, "NETWORK CONTROLS", false, 14)
   local alertRow = tableWidget:addRow(true, {})
   local alertButton = alertRow[1]:createButton({ height = 28 })
-  alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Network alerts: ON  — click to disable" or "Network alerts: OFF  — click to enable") or "Hostile alerts: loading...")
+  alertButton:setText(menu.settingsLoaded and (menu.alertsEnabled and "Network alerts: ON  — click to disable" or "Network alerts: OFF  — click to enable") or "Network alerts: loading...")
   alertRow[1].handlers.onClick = function()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAlerts", "")
   end
@@ -233,7 +233,7 @@ function menu.createFrame()
   end
   local automationRow = tableWidget:addRow(true, {})
   local automationButton = automationRow[1]:createButton({ height = 28 })
-  automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet automation: ON  — click to pause" or "Fleet automation: PAUSED  — click to resume") or "Fleet coverage automation: loading...")
+  automationButton:setText(menu.settingsLoaded and (menu.automationEnabled and "Fleet automation: ON  — click to pause" or "Fleet automation: PAUSED  — click to resume") or "Fleet automation: loading...")
   automationRow[1].handlers.onClick = function()
     AddUITriggeredEvent("EnterraSatelliteNetworkMenu", "ToggleAutomation", "")
   end
