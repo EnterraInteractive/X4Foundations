@@ -193,6 +193,8 @@ jobs:
               'yieldrating.{$ware}',
               'bestSectorRating',
               'class.resourceprobe',
+              '$existingProbe.isoperational',
+              '$sectorHasOperationalProbe',
               'useundiscovered="true"',
               'bestyieldrating.{$ware}',
               'get_zone_at_position',
