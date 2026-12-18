@@ -100,6 +100,16 @@
       </move_to>
       <stop_moving object="this.assignedcontrolled" immediate="true"/>
 
+      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} gt 5km">
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
+        <remove_value name="$reservationKey"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
       <do_if value="$targetsector.owner and $targetsector.owner.mayattack.faction.player">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="300s"/>
