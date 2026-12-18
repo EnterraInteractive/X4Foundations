@@ -53,6 +53,7 @@
 
       <set_value name="$targetsector" exact="null"/>
       <set_value name="$targetposition" exact="null"/>
+      <set_value name="$safeResourcePosition" exact="null"/>
       <set_value name="$targetResourceArea" exact="null"/>
       <set_value name="$resourceDistance" exact="null"/>
 
@@ -95,17 +96,30 @@
         </do_if>
       </do_if>
 
-      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="false" forceposition="false" travel="true">
-        <safepos value="$targetposition" radius="1km" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg"/>
-      </move_to>
-      <stop_moving object="this.assignedcontrolled" immediate="true"/>
-
-      <do_if value="this.assignedcontrolled.distanceto.{$targetposition} gt 5km">
+      <get_safe_pos result="$safeResourcePosition" zone="$targetsector" radius="1km" value="$targetposition" ignored="this.assignedcontrolled" directionobject="this.assignedcontrolled" angle="60deg" allowyaxis="true"/>
+      <do_if value="not $safeResourcePosition">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <remove_value name="$targetsector"/>
         <remove_value name="$targetposition"/>
         <remove_value name="$targetResourceArea"/>
         <remove_value name="$reservationKey"/>
+        <remove_value name="$safeResourcePosition"/>
+        <wait exact="60s"/>
+        <resume label="SURVEY_CYCLE"/>
+      </do_if>
+
+      <move_to object="this.assignedcontrolled" destination="$targetsector" finishonapproach="true" forceposition="false" travel="true">
+        <position value="$safeResourcePosition"/>
+      </move_to>
+      <stop_moving object="this.assignedcontrolled" immediate="true"/>
+
+      <do_if value="this.assignedcontrolled.distanceto.{$safeResourcePosition} gt 500m">
+        <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
+        <remove_value name="$targetsector"/>
+        <remove_value name="$targetposition"/>
+        <remove_value name="$targetResourceArea"/>
+        <remove_value name="$reservationKey"/>
+        <remove_value name="$safeResourcePosition"/>
         <wait exact="60s"/>
         <resume label="SURVEY_CYCLE"/>
       </do_if>
@@ -184,6 +198,7 @@
       <remove_value name="$targetposition"/>
       <remove_value name="$targetResourceArea"/>
       <remove_value name="$reservationKey"/>
+      <remove_value name="$safeResourcePosition"/>
       <remove_value name="$probeWaitUntil"/>
       <remove_value name="$currentResourceArea"/>
       <remove_value name="$currentResourcePosition"/>
@@ -205,6 +220,7 @@
     <remove_value name="$targetResourceArea"/>
     <remove_value name="$resourceDistance"/>
     <remove_value name="$reservationKey"/>
+    <remove_value name="$safeResourcePosition"/>
     <remove_value name="$probeWaitUntil"/>
     <remove_value name="$currentResourceArea"/>
     <remove_value name="$currentResourcePosition"/>
