@@ -121,7 +121,7 @@
         <resume label="SURVEY_CYCLE"/>
       </do_if>
 
-      <launch_resourceprobe object="this.assignedcontrolled" category="$category" name="$newProbe"/>
+      <launch_resourceprobe object="this.assignedcontrolled" name="$newProbe"/>
       <do_if value="@this.assignedcontrolled.order.isinfinite">
         <set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
       </do_if>
