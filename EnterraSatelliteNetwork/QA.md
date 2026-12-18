@@ -2,6 +2,8 @@
 
 This checklist is for the final in-game validation pass. XML well-formedness, Lua 5.1 syntax, static field-contract checks, and GitHub Actions do not replace these tests.
 
+Before loading the mod, if Node.js 22 is available, run `npx x4-script-check --game "<X4 Foundations install folder>" EnterraSatelliteNetwork` from the repository root. This validates Mission Director, AI-script, and library patches against the installed game's actual schemas and libraries.
+
 ## Install and load
 
 - [ ] Install only the `EnterraSatelliteNetwork` folder under `extensions`; leave the original `sectorsatellites` package untouched.
