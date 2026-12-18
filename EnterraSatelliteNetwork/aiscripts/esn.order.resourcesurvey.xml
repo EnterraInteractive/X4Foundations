@@ -112,7 +112,7 @@
 
       <!-- Another probe may have revealed the area while this ship was travelling. -->
       <set_value name="$currentResourceArea" exact="null"/>
-      <find_closest_resource ware="$ware" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
+      <find_closest_resource ware="$ware" minrating="$minrating" refobject="this.assignedcontrolled" onlyundetected="true" ignoredangerousregions="true" resourcearea="$currentResourceArea" position="$currentResourcePosition"/>
       <do_if value="$currentResourceArea != $targetResourceArea">
         <remove_value name="global.$ESN_ResourceReservations.{$reservationKey}"/>
         <wait exact="5s"/>
