@@ -205,7 +205,7 @@
 
       <do_if value="$targetobject">
         <set_value name="$targetposition" exact="$targetobject.position"/>
-        <get_safe_pos result="$safeDeployPosition" zone="$targetobject.zone" object="$targetobject" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
+        <get_safe_pos result="$safeDeployPosition" zone="$targetobject.zone" value="$targetobject.position" directionobject="$targetobject" angle="60deg" radius="5km" ignored="this.assignedcontrolled" allowyaxis="true"/>
         <set_value name="$moveDestination" exact="$targetobject.zone"/>
       </do_if>
       <do_else>
