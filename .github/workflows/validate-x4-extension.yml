@@ -90,6 +90,7 @@ jobs:
               'knownStationCount',
               'stationsWithRadarCoverage',
               'get_satellite_coverage',
+              'istradestation',
               'sectorRadarCoverage',
               'sectorCoveredStationCount',
               'maxradarrange',
