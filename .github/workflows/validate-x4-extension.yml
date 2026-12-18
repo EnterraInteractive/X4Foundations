@@ -196,7 +196,6 @@ jobs:
               'bestSectorRating',
               'class.resourceprobe',
               '$existingProbes.count',
-              'hasNonOperationalResourceProbe',
               'useundiscovered="true"',
               'bestyieldrating.{$ware}',
               'get_zone_at_position',
