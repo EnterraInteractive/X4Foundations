@@ -55,3 +55,5 @@ debuglog.txt) to the author.
 Fleet status classification (development branch): the ship information panel now recognises additional common order families, including hold/wait, defend/intercept/bombard, repeat orders, loading/unloading, automine/local/sector mining, and travel/docking aliases. Unknown non-string values are handled safely. These indicators require in-game verification against X4 9.00 order icon IDs.
 
 Fleet status fallback (development branch): subordinate ship status chips now fall back from the order icon to the displayed order name, description, and behaviour name when an icon is missing. The same order classifier is used for the ship information panel and its subordinate list.
+
+Map multi-selection (development branch): grouped ship icons in the map selection bar now show a hover summary of the current orders represented in that group, including counts for repeated orders. The summary is informational only; selection, grouping, and command behaviour are unchanged.
