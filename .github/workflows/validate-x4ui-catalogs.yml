@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - main
+      - "feature/**"
     paths:
       - "x4ui/ext_*.cat"
       - "x4ui/ext_*.dat"
