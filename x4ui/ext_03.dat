@@ -1,0 +1,2935 @@
+-- Interface-Mod "Klar & ruhig" - Stufe 10b: Infopanel nach dem Zielentwurf
+--
+-- 1) Kopf (ersetzt menu.createOrdersMenuHeader, gilt fuer alle Reiter des Infopanels):
+--    * bei Schiffen oben die Schiffskarte: Symbol, Name, Statusmarke, Zentrieren, Typ/Groesse/Kennung/Sektor,
+--      Schild- und Huellenbalken
+--    * Hauptreiter als Text: Uebersicht, Befehle, Ausruestung, Crew, Logbuch (mit Unterstrich am aktiven Reiter)
+--    * Unterreiter als Marken: bei Schiffen unter "Uebersicht" (Uebersicht, Kampf, Flug, Pilot, Laderaum),
+--      unter "Befehle" die drei Befehlsseiten des Spiels (Warteschlange, Erweitert, Dauerbefehle)
+-- 2) Inhalt "Uebersicht" bei Schiffen (menu.setupInfoSubmenuRows): das Spiel baut wie immer alle Zeilen; eine
+--    Weiche laesst nur die Zeilen des gewaehlten Unterreiters in die Tabelle, alle anderen gehen in stumme
+--    Ersatzzeilen. Im Unterreiter "Uebersicht" steht oben der Kasten "Aktuelle Aufgabe" als ein Block.
+-- 3) Ruhiges Zeilenbild in allen Reitern des Infopanels: die drei verschiedenen Zeilenhintergruende des Spiels
+--    (normal, nicht waehlbar, blau) werden durchsichtig, Beschriftungen grau, Werte hell, ohne Doppelpunkt.
+-- Alles in pcall: bei einem Fehler zeichnet das Spiel sein normales Panel (bis zum Neustart), das Logbuch meldet es.
+
+
+-- Texte (Stufe 24a): eigene Seite 77510 in t/0001-l049.xml (deutsch) bzw. t/0001-l044.xml (englisch)
+local X4UI_TEXTPAGE = 77510
+local function TX(id, ...)
+	local text = ReadText(X4UI_TEXTPAGE, id)
+	if select("#", ...) > 0 then
+		local ok, out = pcall(string.format, text, ...)
+		if ok then
+			return out
+		end
+	end
+	return text
+end
+
+-- Statusmarken sind Bilder mit Schrift: englische Fassung "_en" (Textdatei 77510/3001 = "en")
+local MARKE_SUFFIX
+local function MARKE(status)
+	if MARKE_SUFFIX == nil then
+		MARKE_SUFFIX = (TX(3001) == "en") and "_en" or ""
+	end
+	return "x4ui_marke_" .. status .. MARKE_SUFFIX
+end
+
+local SCREEN = "X4UI"
+local ffi = require("ffi")
+
+local MAP_ROWHEIGHT = 16
+local NAME_FONTSIZE = 12
+local SMALL_FONTSIZE = 9
+local TAB_FONTSIZE = 10
+local CHIP_ASPECT = 4
+local PILL_ASPECT = 10
+local HCOLS = 10                 -- Spalten der Kopftabelle (Reiter je 2 Spalten); das Spiel erlaubt hoechstens 13
+                                 -- (widget_fullscreen.lua, maxCols), mehr bringt die ganze Oberflaeche zum Absturz
+
+local menu
+if type(Menus) == "table" then
+	for _, m in ipairs(Menus) do
+		if m.name == "MapMenu" then
+			menu = m
+			break
+		end
+	end
+end
+
+local function report(control)
+	if type(AddUITriggeredEvent) == "function" then
+		AddUITriggeredEvent(SCREEN, control)
+	end
+	if type(DebugError) == "function" then
+		DebugError("[X4UI] " .. control)
+	end
+end
+
+if (not menu) or (type(menu.setupInfoSubmenuRows) ~= "function") or (type(menu.createOrdersMenuHeader) ~= "function") then
+	if type(DebugError) == "function" then
+		DebugError("[X4UI] Infopanel: Spielfunktionen nicht gefunden")
+	end
+	return
+end
+
+local broken = false
+local function fail(where, err)
+	broken = true
+	local text = "Infopanel (" .. where .. "): " .. tostring(err)
+	if type(DebugError) == "function" then
+		DebugError("[X4UI] " .. text)
+	end
+	report("info_fehler")
+	-- genaue Meldung fuers Logbuch (md/x4ui.xml, Cue Fehlertext); Pfad vor dem Dateinamen kuerzen
+	if type(AddUITriggeredEvent) == "function" then
+		AddUITriggeredEvent(SCREEN, "fehlertext", (string.gsub(text, "[%w%p]*[/\\]", "")))
+	end
+end
+
+local function setting(key)
+	if type(X4UI) == "table" and type(X4UI.get) == "function" then
+		local ok, value = pcall(X4UI.get, key)
+		if ok and value ~= nil then
+			return value
+		end
+	end
+	return "an"
+end
+
+local function enabled()
+	return (not broken) and (setting("infopanel") ~= "aus")
+end
+
+local function C(name, ...)
+	local ok, a = pcall(function (...) return ffi.C[name](...) end, ...)
+	if ok then
+		return a
+	end
+	return nil
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Hilfen
+-- ------------------------------------------------------------------------------------------------------------
+local STATUS = {
+	-- Keep this classification aligned with Property Owned and the ship interaction panel.
+	-- Specific patterns are used instead of broad words such as "move" or "transfer".
+	{ key = "wartet",  patterns = { "wait", "syncpoint", "queue", "holdposition", "holdfire", "hold" } },
+	{ key = "kampf",   patterns = { "attack", "protect", "escort", "police", "patrol", "intercept", "bombard", "defend", "guard", "sector", "plunder", "board", "flee", "tacticalorder", "lasertower", "deploystaticdefence" } },
+	{ key = "handel",  patterns = { "trade", "buy", "sell", "middleman", "distribut", "disitribut", "supply", "repeatorders", "load", "unload", "depositinventory" } },
+	{ key = "bergbau", patterns = { "mining", "automine", "localmining", "sectormining", "mine", "collect", "salvage", "prospect", "recycle" } },
+	{ key = "bau",     patterns = { "build", "deploy", "equip", "repair", "transferworkers" } },
+	{ key = "flug",    patterns = { "move", "travel", "flyto", "explore", "visit", "follow", "undock", "dock", "search", "rescue", "taxi", "planet", "recon", "assist" } },
+}
+local function statusFor(rawicon)
+	if (rawicon == nil) or (rawicon == "") then
+		return "idle"
+	end
+	if type(rawicon) ~= "string" then
+		return "aktiv"
+	end
+	local normalized = string.lower(rawicon)
+	for _, entry in ipairs(STATUS) do
+		for _, pattern in ipairs(entry.patterns) do
+			if string.find(normalized, pattern, 1, true) then
+				return entry.key
+			end
+		end
+	end
+	return "aktiv"
+end
+
+if type(X4UI) == "table" then
+	X4UI.statusFor = statusFor          -- fuer das Rechtsklick-Menue (Statusmarke neben dem Namen)
+end
+
+local SIZES = { "ship_xl", "ship_l", "ship_m", "ship_s", "ship_xs" }
+local function sizeText(classid)
+	for _, class in ipairs(SIZES) do
+		if Helper.isComponentClass(classid, class) then
+			return Helper.getClassText(class)
+		end
+	end
+	return ""
+end
+
+local function joinParts(parts)
+	local out = {}
+	for _, p in ipairs(parts) do
+		if p and (p ~= "") then
+			out[#out + 1] = p
+		end
+	end
+	return table.concat(out, "  \194\183  ")    -- "  ·  "
+end
+
+local function truncate(text, font, fontsize, width)
+	if (type(TruncateText) == "function") and width and (width > 0) and (type(text) == "string") then
+		return TruncateText(text, font, Helper.scaleFont(font, fontsize), width)
+	end
+	return text
+end
+
+local function unlocked(object, what)
+	if type(IsInfoUnlockedForPlayer) == "function" then
+		local ok, value = pcall(IsInfoUnlockedForPlayer, object, what)
+		if ok then
+			return value
+		end
+	end
+	return true
+end
+
+local function sameColor(a, b)
+	return (type(a) == "table") and (type(b) == "table") and (a.r == b.r) and (a.g == b.g) and (a.b == b.b) and (a.a == b.a)
+end
+
+local function isShip(object)
+	if (not object) or (object == 0) then
+		return false
+	end
+	local ok, realclassid = pcall(GetComponentData, object, "realclassid")
+	return ok and realclassid and Helper.isComponentClass(realclassid, "ship") or false
+end
+
+local function isStation(object)
+	if (not object) or (object == 0) then
+		return false
+	end
+	local ok, classid = pcall(GetComponentData, object, "classid")
+	return ok and classid and Helper.isComponentClass(classid, "station") or false
+end
+
+-- Objekte mit eigener Karte im Kopf (Name, Unterzeile, Schild/Huelle)
+local function hasCard(object)
+	return isShip(object) or isStation(object)
+end
+
+local function percentText(value)
+	return string.format("%d %%", value)
+end
+
+-- Grossbuchstaben auch fuer deutsche Umlaute (string.upper kennt nur ASCII)
+local function upper(text)
+	if type(text) ~= "string" then
+		return text
+	end
+	text = string.upper(text)
+	return (string.gsub(text, "\195([\164\182\188\169\168\160\162\170\171\180\174\175\179\177\185\187])", function (c)
+		return "\195" .. string.char(string.byte(c) - 32)
+	end))
+end
+
+local COLON = nil
+local function stripColon(text)
+	if type(text) ~= "string" then
+		return text
+	end
+	COLON = COLON or ReadText(1001, 120)
+	if (COLON ~= "") and (#text > #COLON) and (string.sub(text, -#COLON) == COLON) then
+		return string.sub(text, 1, -#COLON - 1)
+	end
+	return text
+end
+
+-- Stumme Ersatzzeile / -gruppe: nehmen alle Aufrufe des Spielcodes an und zeichnen nichts.
+local function chain(self)
+	return self
+end
+local function number100()
+	return 100
+end
+local function mutedIndex(_, key)
+	-- Groessenabfragen (getWidth, getColSpanWidth, getHeight, ...) muessen Zahlen liefern, damit der Spielcode
+	-- damit rechnen kann; alles andere (createText, setColSpan, ...) gibt die Zelle selbst zurueck.
+	if (type(key) == "string") and (string.sub(key, 1, 3) == "get") then
+		return number100
+	end
+	return chain
+end
+local function mutedRow(numcols)
+	local cellmeta = { __index = mutedIndex }
+	local row = { properties = {}, index = 0, x4uiMuted = true }
+	for i = 1, (numcols or 8) do
+		row[i] = setmetatable({ properties = {}, handlers = {}, index = i, row = row }, cellmeta)
+	end
+	return row
+end
+local function mutedGroup()
+	local g = { properties = {}, subgroups = {}, x4uiMuted = true, numrows = 0, firstrow = 0 }
+	function g:addRow() return mutedRow(8) end
+	function g:addEmptyRow() return mutedRow(8) end
+	function g:addRowGroup() return mutedGroup() end
+	return setmetatable(g, { __index = mutedIndex })
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Ruhiges Zeilenbild: Zeilenhintergruende durchsichtig, Beschriftungen grau
+-- ------------------------------------------------------------------------------------------------------------
+local function isRowBackground(color)
+	if color == nil then
+		return true
+	end
+	for _, id in ipairs({ "row_background", "row_background_unselectable", "row_background_blue" }) do
+		if sameColor(color, Color[id]) then
+			return true
+		end
+	end
+	return false
+end
+
+local function styleLabels(row, numcols)
+	if row.x4ui or row.x4uiNoLabel then
+		return
+	end
+	local cells = {}
+	local c = 1
+	while c <= numcols do
+		local cell = row[c]
+		if type(cell) ~= "table" then
+			break
+		end
+		if cell.type and (cell.type ~= "cell") then
+			cells[#cells + 1] = cell
+		end
+		c = c + math.max(1, cell.colspan or 1)
+	end
+	local labelindex
+	for i, cell in ipairs(cells) do
+		if (not labelindex) and (cell.type == "text") then
+			labelindex = i
+		end
+	end
+	if labelindex and (#cells > labelindex) then
+		local first = cells[labelindex]
+		if rawget(first.properties, "color") == nil then
+			first.properties.color = Color["x4ui_leise"]
+		end
+		local text = rawget(first.properties, "text")
+		if type(text) == "string" then
+			first.properties.text = stripColon(text)
+		end
+	end
+end
+
+local function restyleTables(frame, fromindex, labels)
+	local T = Color["x4ui_transparent"]
+	for i = fromindex + 1, #frame.content do
+		local ftable = frame.content[i]
+		if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows and (not ftable.x4ui) then
+			local numcols = ftable.numcolumns or 0
+			for _, row in ipairs(ftable.rows) do
+				local old = rawget(row.properties, "bgColor")
+				if (not row.x4ui) and isRowBackground(old) then
+					rawset(row.properties, "bgColor", T)
+					for c = 1, numcols do
+						local cell = row[c]
+						if (type(cell) == "table") and (type(cell.properties) == "table") and (cell.type ~= "flowchartnode") and (cell.type ~= "flowchartedge") then
+							local cbg = rawget(cell.properties, "cellBGColor")
+							if (cbg == nil) or sameColor(cbg, old) or isRowBackground(cbg) then
+								rawset(cell.properties, "cellBGColor", T)
+							end
+						end
+					end
+				end
+				if labels then
+					styleLabels(row, numcols)
+				end
+			end
+		end
+	end
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Reiter
+-- ------------------------------------------------------------------------------------------------------------
+local MAIN = {
+	{ id = "info",    label = TX(1501),  cats = { "objectinfo" } },
+	{ id = "orders",  label = TX(1502),    cats = { "orderqueue", "orderqueue_advanced", "standingorders" } },
+	{ id = "loadout", label = TX(1503), cats = { "objectloadout" } },
+	{ id = "crew",    label = TX(1504),       cats = { "objectcrew" } },
+	{ id = "logbook", label = TX(1505),    cats = { "objectlogbook" } },
+}
+local ORDER_SUBS = {
+	{ id = "orderqueue",          label = TX(1506) },
+	{ id = "orderqueue_advanced", label = TX(1507) },
+	{ id = "standingorders",      label = TX(1508) },
+}
+local function shipSubs(object)
+	local pilot = TX(1509)
+	local ok, classid = pcall(GetComponentData, object, "classid")
+	if ok and classid and (Helper.isComponentClass(classid, "ship_m") or Helper.isComponentClass(classid, "ship_l") or Helper.isComponentClass(classid, "ship_xl")) then
+		pilot = TX(1510)
+	end
+	return {
+		{ id = "uebersicht", label = TX(1501) },
+		{ id = "kampf",      label = TX(1511) },
+		{ id = "flug",       label = TX(1512) },
+		{ id = "pilot",      label = pilot },
+		{ id = "laderaum",   label = TX(1513) },
+	}
+end
+
+local drawTask    -- weiter unten definiert (Kasten "Aktuelle Aufgabe")
+local subTab = { left = "uebersicht", right = "uebersicht" }
+local LOADOUT_SUBS = {
+	{ id = "waffen",     label = TX(1514) },
+	{ id = "geschuetze", label = TX(1515) },
+	{ id = "drohnen",    label = TX(1516) },
+	{ id = "verband",    label = TX(1517) },
+	{ id = "weiteres",   label = TX(1518) },
+}
+local STATION_LOADOUT_SUBS = {      -- Stationen haben keine Waffengruppen
+	{ id = "geschuetze", label = TX(1515) },
+	{ id = "drohnen",    label = TX(1516) },
+	{ id = "verband",    label = TX(1517) },
+	{ id = "weiteres",   label = TX(1518) },
+}
+local loadoutTab = { left = "geschuetze", right = "geschuetze" }
+local crewTab = { left = "kapitaen", right = "kapitaen" }
+local function crewSubs(object)
+	local pilot = TX(1509)
+	local ok, classid = pcall(GetComponentData, object, "classid")
+	if ok and classid and (Helper.isComponentClass(classid, "ship_m") or Helper.isComponentClass(classid, "ship_l") or Helper.isComponentClass(classid, "ship_xl")) then
+		pilot = TX(1510)
+	end
+	return {
+		{ id = "kapitaen",  label = pilot },
+		{ id = "besetzung", label = TX(1519) },
+		{ id = "crewliste", label = TX(1520) },
+	}
+end
+local stationTab = { left = "uebersicht", right = "uebersicht" }
+local function stationSubs(object)
+	local manager = TX(1521)
+	local ok, npc = pcall(GetComponentData, object, "tradenpc")
+	if ok and npc then
+		local ok2, female = pcall(GetComponentData, npc, "isfemale")
+		if ok2 and female then
+			manager = TX(1522)
+		end
+	end
+	local okO, owned = pcall(GetComponentData, object, "isplayerowned")
+	local subs = { { id = "uebersicht", label = TX(1501) } }
+	if okO and owned then
+		subs[#subs + 1] = { id = "verwaltung", label = TX(1523) }     -- Konto und Handelsregeln nur bei eigenen Stationen
+	end
+	subs[#subs + 1] = { id = "manager", label = manager }
+	subs[#subs + 1] = { id = "lager",   label = TX(1524) }
+	return subs
+end
+local lastOrderCat = { left = "orderqueue", right = "orderqueue" }
+local pendingSelection = {}
+
+local function advancedShown()
+	if C("IsMasterVersion") and ((C("GetConfigSetting", "advancedorderqueue") or 0) <= 0) then
+		return false
+	end
+	return true
+end
+
+local function contains(list, value)
+	for _, v in ipairs(list) do
+		if v == value then
+			return true
+		end
+	end
+	return false
+end
+
+local function validFor(object, cat)
+	if (not object) or (object == 0) then
+		return false
+	end
+	local ok, valid = pcall(menu.isInfoModeValidFor, object, cat)
+	return ok and valid or false
+end
+
+local function refresh(instance)
+	menu.settoprow = 1
+	menu.selectedRows["infotable" .. instance] = nil
+	menu.topRows["infotable" .. instance] = nil
+	if instance == "left" then
+		menu.refreshInfoFrame(1, 0)
+	else
+		menu.refreshInfoFrame2(1, 0)
+	end
+end
+
+-- Spaltenaufteilung fuer n gleich breite Felder in HCOLS Spalten
+local function spans(n)
+	local out, used = {}, 0
+	for i = 1, n do
+		local w = math.floor((HCOLS - used) / (n - i + 1))
+		out[i] = { col = used + 1, span = w }
+		used = used + w
+	end
+	return out
+end
+
+-- Leerzeile im Kopf; fest wie alle Kopfzeilen (feste Zeilen muessen oben am Stueck stehen)
+local function fixedSpacer(ftable, height)
+	local row = ftable:addRow(false, { fixed = true, bgColor = Color["x4ui_transparent"], borderBelow = false })
+	row[1]:setColSpan(ftable.numcolumns):createText(" ", { fontsize = 1, minRowHeight = height, scaling = false })
+	return row
+end
+
+local function createCard(ht, object)
+	local object64 = ConvertStringTo64Bit(tostring(object))
+	local name, idcode, icon, classid, shiptypename, sector, isplayerowned, ownername = GetComponentData(object64, "name", "idcode", "icon", "classid", "shiptypename", "sector", "isplayerowned", "ownername")
+	local ship = Helper.isComponentClass(classid, "ship")
+	local showchip = isplayerowned and ship
+	local nameinfo = unlocked(object64, "name")
+	local defenceinfo = unlocked(object64, "defence_status")
+	local unknowntext = ReadText(1001, 3210)
+	local titlecolor = (type(menu.getObjectColor) == "function") and menu.getObjectColor(object64) or Color["text_normal"]
+	local T = Color["x4ui_transparent"]
+
+	local rawicon, ordername = "", ""
+	if isplayerowned and (type(menu.getOrderInfo) == "function") then
+		local ok, _, r, _, n = pcall(menu.getOrderInfo, object64)
+		if ok then
+			rawicon, ordername = r or "", n or ""
+		end
+	end
+
+	fixedSpacer(ht, Helper.scaleY(4))
+
+	-- Kopf
+	local row = ht:addRow("info_focus", { fixed = true, bgColor = T, borderBelow = false })
+	local rowheight = math.floor(Helper.scaleY(MAP_ROWHEIGHT) * 1.9)
+	local iconcell = row[1]
+	if icon and (icon ~= "") then
+		local iconsize = math.min(iconcell:getWidth(), rowheight)
+		iconcell:createIcon(icon, { scaling = false, width = iconsize, height = iconsize, x = math.floor((iconcell:getWidth() - iconsize) / 2), y = 0, color = titlecolor })
+	end
+	local namecell = row[2]:setColSpan(showchip and 6 or 8)
+	local shown = Helper.unlockInfo(nameinfo, name or "")
+	local available = namecell:getWidth() - Helper.scaleX(6)
+	local shownt = truncate(shown, Helper.standardFontBold, NAME_FONTSIZE, available)
+	namecell:createText(shownt, {
+		font = Helper.standardFontBold,
+		fontsize = NAME_FONTSIZE,
+		color = titlecolor,
+		x = 2,
+		y = 4,
+		minRowHeight = math.floor(MAP_ROWHEIGHT * 1.9),
+		mouseOverText = (shownt ~= shown) and shown or "",
+	})
+	if showchip then
+		local chipcell = row[8]:setColSpan(2)
+		local cellwidth = chipcell:getWidth()
+		local chipheight = math.floor(math.min(rowheight * 0.55, (cellwidth - Helper.scaleX(6)) / CHIP_ASPECT))
+		local chipwidth = chipheight * CHIP_ASPECT
+		chipcell:createIcon(MARKE(statusFor(rawicon)), {
+			scaling = false,
+			width = chipwidth,
+			height = chipheight,
+			x = math.floor((cellwidth - chipwidth) / 2),
+			y = 0,
+			color = Color["x4ui_weiss"],
+			mouseOverText = ordername,
+		})
+	end
+	local bsize = Helper.scaleY(MAP_ROWHEIGHT)
+	local focuscell = row[10]
+	focuscell:createButton({ width = bsize, height = bsize, x = math.floor((focuscell:getWidth() - bsize) / 2), y = math.floor((rowheight - bsize) / 2), scaling = false, bgColor = T, highlightColor = Color["x4ui_hover"], borderColor = T, cellBGColor = T }):setIcon("menu_center_selection", { width = bsize, height = bsize, scaling = false })
+	focuscell.handlers.onClick = function ()
+		return C("SetFocusMapComponent", menu.holomap, menu.infoSubmenuObject, true)
+	end
+
+	-- Unterzeile
+	row = ht:addRow(false, { fixed = true, bgColor = T, borderBelow = false })
+	local sub
+	if ship then
+		sub = joinParts({ Helper.unlockInfo(nameinfo, shiptypename or ""), sizeText(classid), Helper.unlockInfo(nameinfo, idcode or ""), sector })
+	else
+		sub = joinParts({ Helper.unlockInfo(unlocked(object64, "owner"), ownername or ""), Helper.unlockInfo(nameinfo, idcode or ""), sector })
+	end
+	local subcell = row[2]:setColSpan(9)
+	subcell:createText(truncate(sub, Helper.standardFont, SMALL_FONTSIZE, subcell:getWidth() - Helper.scaleX(6)), { fontsize = SMALL_FONTSIZE, color = Color["x4ui_leise"], x = 2, y = 0 })
+
+	fixedSpacer(ht, Helper.scaleY(6))
+
+	-- Schild und Huelle
+	local function value(key)
+		return function ()
+			if not IsComponentOperational(object64) then
+				return 0
+			end
+			return GetComponentData(object64, key) or 0
+		end
+	end
+	local shield, hull = value("shieldpercent"), value("hullpercent")
+	local h0 = hull()
+	local hullcolor = (h0 < 35) and Color["x4ui_balken_gefahr"] or ((h0 < 70) and Color["x4ui_balken_achtung"] or Color["x4ui_balken_huelle"])
+
+	row = ht:addRow(false, { fixed = true, bgColor = T, borderBelow = false })
+	for _, entry in ipairs({ { col = 1, text = ReadText(1001, 2), value = shield }, { col = 6, text = ReadText(1001, 1), value = hull } }) do
+		row[entry.col]:setColSpan(3):createText(entry.text, { fontsize = SMALL_FONTSIZE, color = Color["x4ui_leise"], x = Helper.standardTextOffsetx })
+		row[entry.col + 3]:setColSpan(2):createText(function () return defenceinfo and percentText(entry.value()) or unknowntext end, { fontsize = SMALL_FONTSIZE, color = Color["x4ui_titel"], halign = "right", x = 10 })
+	end
+	row = ht:addRow(false, { fixed = true, bgColor = T, borderBelow = false })
+	local barheight = math.max(Helper.scaleY(5), 4)
+	for _, entry in ipairs({ { col = 1, value = shield, color = Color["x4ui_balken_schild"] }, { col = 6, value = hull, color = hullcolor } }) do
+		local cell = row[entry.col]:setColSpan(5)
+		local width = math.floor(cell:getWidth() - Helper.scaleX(Helper.standardTextOffsetx) - Helper.scaleX(10))
+		local current = defenceinfo and entry.value or function () return 0 end
+		cell:createStatusBar({
+			scaling = false,
+			current = current,
+			start = current,
+			max = 100,
+			width = width,
+			height = barheight,
+			x = Helper.scaleX(Helper.standardTextOffsetx),
+			y = Helper.scaleY(2),
+			valueColor = entry.color,
+			posChangeColor = T,
+			negChangeColor = T,
+			markerColor = T,
+			cellBGColor = T,
+		})
+	end
+	fixedSpacer(ht, Helper.scaleY(8))
+end
+
+local function newHeader(frame, frameborder, instance)
+	local ht = frame:addTable(HCOLS, { tabOrder = 1, reserveScrollBar = false, frameborder = frameborder.id })
+	ht.x4ui = true
+	if instance == "left" then
+		menu.orderHeaderTable = ht
+	else
+		menu.orderHeaderTableRight = ht
+	end
+	local T = Color["x4ui_transparent"]
+	local object = menu.infoSubmenuObject
+	local mode = menu.infoMode[instance]
+	local ship = isShip(object)
+	local station = (not ship) and isStation(object)
+
+	if ship or station then
+		createCard(ht, object)
+	else
+		fixedSpacer(ht, Helper.scaleY(4))
+	end
+
+	-- Hauptreiter
+	local tabrow = ht:addRow("orders_tabs", { fixed = true, bgColor = T, borderBelow = false })
+	local linerow
+	local positions = spans(#MAIN)
+	local activeMain
+	local states = {}
+	for i, tab in ipairs(MAIN) do
+		local cats = {}
+		for _, cat in ipairs(tab.cats) do
+			if (cat ~= "orderqueue_advanced") or advancedShown() then
+				cats[#cats + 1] = cat
+			end
+		end
+		local valid = false
+		for _, cat in ipairs(cats) do
+			if validFor(object, cat) then
+				valid = true
+			end
+		end
+		local active = contains(cats, mode)
+		if active then
+			activeMain = tab
+		end
+		states[i] = { cats = cats, valid = valid, active = active }
+		local pos = positions[i]
+		local cell = tabrow[pos.col]:setColSpan(pos.span)
+		cell:createButton({
+			active = valid,
+			height = Helper.scaleY(22),
+			scaling = false,
+			bgColor = T,
+			highlightColor = Color["x4ui_hover"],
+			borderColor = T,
+			cellBGColor = T,
+		}):setText(tab.label, {
+			halign = "center",
+			fontsize = TAB_FONTSIZE,
+			font = active and Helper.standardFontBold or Helper.standardFont,
+			color = active and Color["x4ui_titel"] or (valid and Color["x4ui_leise"] or Color["x4ui_reiter_inaktiv"]),
+		})
+		cell.handlers.onClick = function ()
+			local target
+			if tab.id == "orders" then
+				target = contains(cats, mode) and mode or lastOrderCat[instance]
+				if (not contains(cats, target)) or (not validFor(object, target)) then
+					target = nil
+					for _, cat in ipairs(cats) do
+						if (not target) and validFor(object, cat) then
+							target = cat
+						end
+					end
+				end
+			else
+				target = cats[1]
+			end
+			if target then
+				pendingSelection[instance] = { row = "main", col = pos.col }
+				return menu.buttonInfoSubMode(target, pos.col, instance)
+			end
+		end
+	end
+	linerow = ht:addRow(false, { fixed = true, bgColor = T, borderBelow = false })
+	for i, pos in ipairs(positions) do
+		linerow[pos.col]:setColSpan(pos.span):createText(" ", { fontsize = 1, minRowHeight = 2, scaling = false, cellBGColor = states[i].active and Color["x4ui_reiter_aktiv"] or Color["x4ui_reiter_linie"] })
+	end
+
+	-- Unterreiter
+	local subs, current, onSub
+	if activeMain and (activeMain.id == "info") and ship and enabled() then
+		subs = shipSubs(object)
+		local known = false
+		for _, s in ipairs(subs) do
+			if s.id == subTab[instance] then
+				known = true
+			end
+		end
+		if not known then
+			subTab[instance] = "uebersicht"
+		end
+		current = subTab[instance]
+		onSub = function (s, col)
+			if subTab[instance] ~= s.id then
+				subTab[instance] = s.id
+				pendingSelection[instance] = { row = "sub", col = col }
+				refresh(instance)
+			end
+		end
+	elseif activeMain and (activeMain.id == "info") and station and enabled() then
+		subs = stationSubs(object)
+		local known = false
+		for _, s in ipairs(subs) do
+			if s.id == stationTab[instance] then
+				known = true
+			end
+		end
+		if not known then
+			stationTab[instance] = "uebersicht"
+		end
+		current = stationTab[instance]
+		onSub = function (s, col)
+			if stationTab[instance] ~= s.id then
+				stationTab[instance] = s.id
+				pendingSelection[instance] = { row = "sub", col = col }
+				refresh(instance)
+			end
+		end
+	elseif activeMain and (activeMain.id == "loadout") and (ship or station) and enabled() then
+		subs = ship and LOADOUT_SUBS or STATION_LOADOUT_SUBS
+		local known = false
+		for _, s in ipairs(subs) do
+			if s.id == loadoutTab[instance] then
+				known = true
+			end
+		end
+		if not known then
+			loadoutTab[instance] = subs[1].id
+		end
+		current = loadoutTab[instance]
+		onSub = function (s, col)
+			if loadoutTab[instance] ~= s.id then
+				loadoutTab[instance] = s.id
+				pendingSelection[instance] = { row = "sub", col = col }
+				refresh(instance)
+			end
+		end
+	elseif activeMain and (activeMain.id == "crew") and ship and enabled() then
+		subs = crewSubs(object)
+		local known = false
+		for _, s in ipairs(subs) do
+			if s.id == crewTab[instance] then
+				known = true
+			end
+		end
+		if not known then
+			crewTab[instance] = subs[1].id
+		end
+		current = crewTab[instance]
+		onSub = function (s, col)
+			if crewTab[instance] ~= s.id then
+				crewTab[instance] = s.id
+				pendingSelection[instance] = { row = "sub", col = col }
+				refresh(instance)
+			end
+		end
+	elseif activeMain and (activeMain.id == "orders") then
+		subs = {}
+		for _, s in ipairs(ORDER_SUBS) do
+			-- nur Unterreiter, die es fuer das Objekt gibt (Stationen: keine Warteschlange, nur Dauerbefehle)
+			if ((s.id ~= "orderqueue_advanced") or advancedShown()) and ((s.id == mode) or validFor(object, s.id)) then
+				subs[#subs + 1] = s
+			end
+		end
+		current = mode
+		lastOrderCat[instance] = mode
+		onSub = function (s, col)
+			if (mode ~= s.id) and validFor(object, s.id) then
+				lastOrderCat[instance] = s.id
+				pendingSelection[instance] = { row = "sub", col = col }
+				return menu.buttonInfoSubMode(s.id, col, instance)
+			end
+		end
+	end
+	local subrow
+	if subs and (#subs > 1) then
+		fixedSpacer(ht, Helper.scaleY(6))
+		subrow = ht:addRow("orders_subtabs", { fixed = true, bgColor = T, borderBelow = false })
+		local subpos = spans(#subs)
+		for i, s in ipairs(subs) do
+			local pos = subpos[i]
+			local isactive = (s.id == current)
+			local valid = (activeMain.id ~= "orders") or validFor(object, s.id)
+			local cell = subrow[pos.col]:setColSpan(pos.span)
+			local width = math.floor(cell:getWidth() - Helper.scaleX(4))
+			local height = math.max(Helper.scaleY(20), math.floor(width / PILL_ASPECT))
+			local button = cell:createButton({
+				scaling = false,
+				width = width,
+				height = height,
+				x = Helper.scaleX(2),
+				y = 0,
+				active = valid,
+				bgColor = T,
+				highlightColor = Color["x4ui_hover"],
+				borderColor = T,
+				cellBGColor = T,
+			})
+			button:setIcon("x4ui_pille_10", { width = width, height = height, x = 0, y = 0, color = isactive and Color["x4ui_filter_bg_aktiv"] or Color["x4ui_filter_bg"] })
+			button:setText(s.label, { halign = "center", fontsize = SMALL_FONTSIZE, color = isactive and Color["x4ui_filter_fg_aktiv"] or (valid and Color["x4ui_filter_fg"] or Color["x4ui_reiter_inaktiv"]), font = isactive and Helper.standardFontBold or Helper.standardFont })
+			cell.handlers.onClick = function () return onSub(s, pos.col) end
+		end
+	end
+	fixedSpacer(ht, Helper.scaleY(6))
+
+	-- Auswahl nach einem Klick auf einen Reiter wiederherstellen (Tastatur/Controller bleiben auf den Reitern)
+	local key = "orderHeaderTable" .. instance
+	local sel = pendingSelection[instance]
+	pendingSelection[instance] = nil
+	if sel then
+		local targetrow = ((sel.row == "sub") and subrow) or tabrow
+		ht.properties.defaultInteractiveObject = true
+		ht:setSelectedRow(targetrow.index)
+		ht:setSelectedCol(sel.col or 0)
+	elseif type(menu.selectedRows[key]) == "number" then
+		-- Auffrischen durch das Spiel: dieselbe Zeile wie vorher (Zeilenindex dieser Tabelle)
+		local index = math.min(menu.selectedRows[key], #ht.rows)
+		ht.properties.defaultInteractiveObject = true
+		ht:setSelectedRow(index)
+		ht:setSelectedCol(menu.selectedCols[key] or 0)
+	end
+	menu.selectedRows[key] = nil
+	menu.selectedCols[key] = nil
+	return ht
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Nachbearbeitung der fertig gebauten Reiter-Tabelle (laeuft im Kopf, also nach dem Aufbau durch das Spiel):
+-- Zeilen umsortieren, zusammenlegen, nach Unterreitern filtern, Abschnittskoepfe im Stil des Entwurfs.
+-- Hier werden nur Tabellen-Objekte umgebaut, keine Spielfunktionen umhuellt (siehe Hinweis zu gesperrten Funktionen).
+-- ------------------------------------------------------------------------------------------------------------
+local function widgetCells(row, numcols)
+	local cells = {}
+	local c = 1
+	while c <= numcols do
+		local cell = row[c]
+		if type(cell) ~= "table" then
+			break
+		end
+		if cell.type and (cell.type ~= "cell") and (cell.colspan or 1) > 0 then
+			cells[#cells + 1] = cell
+		end
+		c = c + math.max(1, cell.colspan or 1)
+	end
+	return cells
+end
+
+local function cellText(cell)
+	local t = cell and cell.properties and rawget(cell.properties, "text")
+	if type(t) == "function" then
+		local ok, v = pcall(t, cell)
+		t = ok and v or nil
+	end
+	return t
+end
+
+local function isHeaderRow(row, numcols)
+	local cells = widgetCells(row, numcols)
+	if (#cells ~= 1) or (cells[1].type ~= "text") then
+		return false
+	end
+	local p = cells[1].properties
+	return (rawget(p, "halign") == "center") and sameColor(rawget(p, "cellBGColor"), Color["container_subsection_header"])
+end
+
+local function isSpacerRow(row, numcols)
+	local cells = widgetCells(row, numcols)
+	if #cells ~= 1 or cells[1].type ~= "text" then
+		return false
+	end
+	local t = rawget(cells[1].properties, "text")
+	return (t == " ") and ((rawget(cells[1].properties, "fontsize") or 99) <= 1)
+end
+
+local function isFocusRow(row)
+	local d = row.rowdata
+	return (d == "info_focus") or ((type(d) == "table") and (d[1] == "info_focus"))
+end
+
+-- Abschnittskopf im Stil des Entwurfs: links, Grossbuchstaben, klein, grau, auf dunklem Band
+local function styleHeaderRow(row, numcols)
+	if row.x4uiHead then
+		return
+	end
+	row.x4uiHead = true
+	local cell = widgetCells(row, numcols)[1]
+	local p = cell.properties
+	local text = rawget(p, "text")
+	if type(text) == "string" then
+		p.text = upper(text)
+	end
+	p.halign = "left"
+	p.x = Helper.standardTextOffsetx + 4
+	p.color = Color["x4ui_leise"]
+	p.font = Helper.standardFont
+	p.fontsize = SMALL_FONTSIZE - 1
+	p.cellBGColor = Color["x4ui_kasten_bg"]
+	rawset(row.properties, "bgColor", Color["x4ui_kasten_bg"])
+end
+
+-- Zeilen behalten/verwerfen und Tabelle neu durchnummerieren (Zeilengruppen, Auswahl, erste sichtbare Zeile)
+local function compactTable(ftable, keep, before)
+	local rows, map = {}, {}
+	local function put(row)
+		rows[#rows + 1] = row
+		row.index = #rows
+	end
+	for i, row in ipairs(ftable.rows) do
+		if not (row.x4uiTemp or row.x4uiInsert) then
+			local k = keep(row, i)            -- keep() darf before[row] noch setzen
+			if before and before[row] then
+				for _, extra in ipairs(before[row]) do
+					put(extra)
+				end
+			end
+			if k then
+				put(row)
+				map[i] = #rows
+			end
+		end
+	end
+	if before and before._end then
+		for _, extra in ipairs(before._end) do
+			put(extra)
+		end
+	end
+	for _, row in ipairs(rows) do
+		row.x4uiInsert = nil      -- ab jetzt normale Zeilen der Tabelle (erst nach dem Durchlauf zuruecksetzen)
+	end
+	local function mapped(old)
+		if type(old) ~= "number" or old <= 0 then
+			return old
+		end
+		for i = old, 1, -1 do
+			if map[i] then
+				return map[i]
+			end
+		end
+		return (#rows > 0) and 1 or 0
+	end
+	-- Auswahl/erste Zeile NICHT umrechnen: das Spiel setzt sie aus Helper.currentTableRow des letzten Anzeigens,
+	-- also bereits in den Nummern der umgebauten Tabelle. Nur auf die neue Laenge begrenzen.
+	if type(ftable.selectedrow) == "number" and ftable.selectedrow > #rows then
+		ftable.selectedrow = #rows
+	end
+	if type(ftable.toprow) == "number" and ftable.toprow > #rows then
+		ftable.toprow = #rows
+	end
+	ftable.rows = rows
+
+	-- Zeilengruppen: Zaehler neu, leere Gruppen entfernen, Nummern neu vergeben
+	local byIndex = {}
+	for _, g in ipairs(ftable.rowgroups) do
+		byIndex[g.index] = g
+		g.firstrow, g.numrows = 0, 0
+	end
+	for i, row in ipairs(rows) do
+		local g = row.group and byIndex[row.group]
+		if g then
+			if g.firstrow == 0 then
+				g.firstrow = i
+			end
+			g.numrows = g.numrows + 1
+		end
+	end
+	local function total(g)
+		local n = g.numrows
+		for _, sub in ipairs(g.subgroups or {}) do
+			n = n + total(sub)
+		end
+		return n
+	end
+	local function first(g)
+		local f = (g.firstrow > 0) and g.firstrow or math.huge
+		for _, sub in ipairs(g.subgroups or {}) do
+			f = math.min(f, first(sub))
+		end
+		return f
+	end
+	local kept, newIndex = {}, {}
+	for _, g in ipairs(ftable.rowgroups) do
+		if total(g) > 0 then
+			kept[#kept + 1] = g
+			newIndex[g.index] = #kept
+		end
+	end
+	for _, g in ipairs(kept) do
+		local f = first(g)
+		g.firstrow = (f == math.huge) and 0 or f
+		local subs = {}
+		for _, sub in ipairs(g.subgroups or {}) do
+			if newIndex[sub.index] then
+				subs[#subs + 1] = sub
+			end
+		end
+		g.subgroups = subs
+	end
+	for _, row in ipairs(rows) do
+		if row.group then
+			row.group = newIndex[row.group]
+		end
+	end
+	for _, g in ipairs(kept) do
+		g.index = newIndex[g.index]
+	end
+	ftable.rowgroups = kept
+end
+
+-- Zellen zweier Zeilen tauschen (fuer das Zusammenlegen von Auswahl und Umschalter in eine Zeile)
+-- Die Hintergrundbreite (bgcolspan) gehoert zur Position, nicht zur Zelle: sie bleibt an ihrer Stelle.
+-- (Wandert sie mit, kann der Hintergrund ueber den Tabellenrand reichen -> Absturz der ganzen Oberflaeche.)
+local function swapCells(rowA, colA, rowB, colB)
+	local a, b = rowA[colA], rowB[colB]
+	local bgA, bgB = a.bgcolspan, b.bgcolspan
+	rowA[colA], rowB[colB] = b, a
+	b.row, b.index = rowA, colA
+	a.row, a.index = rowB, colB
+	b.bgcolspan, a.bgcolspan = bgA, bgB
+end
+
+-- Letzte Sicherung vor dem Zeichnen: Spaltenbreiten, Hintergrundbreiten und Zellnummern jeder Zeile pruefen und
+-- notfalls reparieren. Ein einziger Fehler hier legt sonst die ganze Oberflaeche lahm (Tabellenzeilen gehen aus).
+local function sanitizeTable(ftable)
+	local n = ftable.numcolumns or 0
+	local fixed = 0
+	for r, row in ipairs(ftable.rows) do
+		row.index = r
+		-- Zellnummern
+		for c = 1, n do
+			local cell = row[c]
+			if type(cell) == "table" then
+				if cell.index ~= c or cell.row ~= row then
+					cell.index, cell.row = c, row
+					fixed = fixed + 1
+				end
+			end
+		end
+		-- Spaltenbreiten
+		local c = 1
+		while c <= n do
+			local cell = row[c]
+			if type(cell) ~= "table" then
+				break
+			end
+			local span = cell.colspan or 1
+			if span < 1 then
+				cell.colspan, span = 1, 1        -- verdeckt, aber von keiner Zelle davor -> wieder sichtbar machen
+				fixed = fixed + 1
+			end
+			if c + span - 1 > n then
+				span = n - c + 1
+				cell.colspan = span
+				fixed = fixed + 1
+			end
+			for i = c + 1, c + span - 1 do
+				if row[i] and row[i].colspan ~= 0 then
+					row[i].colspan = 0
+					fixed = fixed + 1
+				end
+			end
+			c = c + span
+		end
+		-- Hintergrundbreiten
+		c = 1
+		while c <= n do
+			local cell = row[c]
+			if type(cell) ~= "table" then
+				break
+			end
+			local span = cell.bgcolspan or 1
+			if span < 1 then
+				cell.bgcolspan, span = 1, 1
+				fixed = fixed + 1
+			end
+			if c + span - 1 > n then
+				span = n - c + 1
+				cell.bgcolspan = span
+				fixed = fixed + 1
+			end
+			for i = c + 1, c + span - 1 do
+				if row[i] and row[i].bgcolspan ~= 0 then
+					row[i].bgcolspan = 0
+					fixed = fixed + 1
+				end
+			end
+			c = c + span
+		end
+	end
+	-- Gewaehlte Zelle: Das Spiel waehlt die letzte waehlbare Zeile bis selectedrow; die Zelle in selectedcol muss
+	-- bedienbar sein (Knopf, Auswahl, Haken, Eingabe, aktiver Regler), sonst verweigert CreateTable die ganze Tabelle.
+	local selrow, selcol = ftable.selectedrow, ftable.selectedcol
+	if type(selcol) == "number" and selcol > 0 then
+		local best
+		for r = 1, math.min(#ftable.rows, (type(selrow) == "number") and selrow or 0) do
+			if ftable.rows[r].rowdata then
+				best = ftable.rows[r]
+			end
+		end
+		local ok = false
+		local cell = best and best[selcol]
+		if (type(cell) == "table") and ((cell.colspan or 1) > 0) then
+			local t = cell.type
+			if (t == "button") or (t == "checkbox") or (t == "dropdown") or (t == "editbox") or (t == "slidercell") then
+				ok = true
+				if rawget(cell.properties, "active") == false then
+					ok = false
+				end
+				if (t == "slidercell") and (rawget(cell.properties, "readOnly") == true) then
+					ok = false
+				end
+				if rawget(best.properties, "interactive") == false then
+					ok = false
+				end
+			end
+		end
+		if not ok then
+			ftable.selectedcol = 0
+			fixed = fixed + 1
+		end
+	end
+	return fixed
+end
+
+local ON_TEXTS
+local function onTexts()
+	if not ON_TEXTS then
+		ON_TEXTS = { [ReadText(1001, 8631)] = true, [ReadText(1001, 8622)] = true, [ReadText(1001, 8629)] = true }
+	end
+	return ON_TEXTS
+end
+
+-- Umschalter-Knopf als Marke: AKTIV gruen, INAKTIV grau (Text und Farbe laufend aus der Spielfunktion)
+local function styleToggle(btn)
+	local p = btn.properties
+	local tp = p.text
+	local orig = rawget(tp, "text")
+	local function current(cell)
+		if type(orig) == "function" then
+			local ok, v = pcall(orig, cell)
+			return ok and v or ""
+		end
+		return orig or ""
+	end
+	tp.text = function (cell) return upper(current(cell)) end
+	tp.color = function (cell) return onTexts()[current(cell)] and Color["x4ui_chip_handel_fg"] or Color["x4ui_chip_idle_fg"] end
+	tp.font = Helper.standardFontBold
+	tp.fontsize = SMALL_FONTSIZE - 1
+	tp.halign = "center"
+	tp.x = 0
+	tp.y = 0
+	p.bgColor = Color["x4ui_transparent"]
+	p.borderColor = Color["x4ui_transparent"]
+	p.highlightColor = Color["x4ui_hover"]
+	local origActive = rawget(p, "active")
+	local function isActive(cell)
+		if type(origActive) == "function" then
+			local ok, v = pcall(origActive, cell)
+			return ok and v and true or false
+		end
+		return origActive ~= false
+	end
+	if (origActive == false) or (type(origActive) == "function") then
+		-- gesperrte Knoepfe zeichnet das Spiel grau ohne Bild (z. B. Untergebene einer Station "Gestartet"):
+		-- Knopf immer aktiv lassen, Klick nur weitergeben, wenn das Spiel ihn erlaubt; gesperrt = graue Marke
+		p.active = true
+		if type(btn.handlers) == "table" then
+			local onClick = btn.handlers.onClick
+			btn.handlers.onClick = function (...)
+				if (type(onClick) == "function") and isActive(btn) then
+					return onClick(...)      -- Endaufruf
+				end
+			end
+		end
+	end
+	local function isOn(cell)
+		return isActive(cell) and onTexts()[current(cell)]
+	end
+	tp.color = function (cell) return isOn(cell) and Color["x4ui_chip_handel_fg"] or Color["x4ui_chip_idle_fg"] end
+	p.highlightColor = function (cell) return isActive(cell) and Color["x4ui_hover"] or Color["x4ui_transparent"] end
+	local width = btn:getWidth()
+	local height = Helper.scaleY(MAP_ROWHEIGHT)
+	local iw = math.min(width - Helper.scaleX(4), height * CHIP_ASPECT)
+	local ih = math.floor(iw / CHIP_ASPECT)
+	local ip = p.icon
+	ip.icon = "x4ui_pille_4"
+	ip.width = iw
+	ip.height = ih
+	ip.x = math.floor((width - iw) / 2)
+	ip.y = math.floor((height - ih) / 2)
+	ip.scaling = false
+	ip.color = function (cell) return isOn(cell) and Color["x4ui_chip_handel_bg"] or Color["x4ui_chip_idle_bg"] end
+end
+
+-- Auswahl (Zeile A) und Umschalter (Zeile B darunter, gleiche Spalte) in eine Zeile legen.
+-- Gibt true zurueck, wenn Zeile B danach leer ist und entfallen kann.
+local TOGGLE_COLS = 3
+
+-- Einstellung "andocken" = "liste": Umschalter Angedockt/Gestartet der Untergebenen als Auswahlliste
+local function dockAsList()
+	if (type(X4UI) == "table") and (type(X4UI.get) == "function") then
+		local ok, v = pcall(X4UI.get, "andocken")
+		return ok and (v == "liste")
+	end
+	return false
+end
+
+local DOCK_TEXTS
+local function isDockToggle(btn)
+	if not DOCK_TEXTS then
+		DOCK_TEXTS = { [ReadText(1001, 8630)] = true, [ReadText(1001, 8629)] = true }
+	end
+	local tp = rawget(btn.properties, "text")
+	local tx = (type(tp) == "table") and rawget(tp, "text")
+	if type(tx) == "function" then
+		local ok, v = pcall(tx, btn)
+		tx = ok and v or nil
+	end
+	return (type(tx) == "string") and DOCK_TEXTS[tx] or false
+end
+
+-- Gruppennummer aus dem Namen der Zeile ("Gruppe Alpha (2/3)")
+local function groupIndexOf(row, numcols)
+	local cell = row[1]
+	if (type(cell) ~= "table") or (cell.type ~= "text") then
+		return nil
+	end
+	local tx = rawget(cell.properties, "text")
+	if type(tx) == "function" then
+		local ok, v = pcall(tx, cell)
+		tx = ok and v or nil
+	end
+	if type(tx) ~= "string" then
+		return nil
+	end
+	for k = 1, 10 do
+		local name = ReadText(20401, k)
+		if (name ~= "") and (string.sub(tx, 1, #name) == name) then
+			return k
+		end
+	end
+	return nil
+end
+
+-- Knopf-Zelle in eine Auswahlliste umbauen (Zelle leeren wie eine unbenutzte Zelle, dann neu anlegen)
+local function toDockDropdown(btn, freeCell, object, i)
+	local active = rawget(btn.properties, "active")
+	local mot = rawget(btn.properties, "mouseOverText")
+	local saved = { type = btn.type, props = btn.properties, handlers = btn.handlers, mt = getmetatable(btn) }
+	local ok, err = pcall(function ()
+		btn.type = "cell"
+		setmetatable(btn, getmetatable(freeCell))
+		btn.properties = setmetatable({}, getmetatable(freeCell.properties))
+		btn.handlers = {}
+		local options = {
+			{ id = "docked", text = ReadText(1001, 8630), icon = "", displayremoveoption = false },
+			{ id = "launched", text = ReadText(1001, 8629), icon = "", displayremoveoption = false },
+		}
+		local act = active
+		if type(act) == "function" then
+			local okA, v = pcall(act)
+			act = okA and v
+		end
+		btn:createDropDown(options, { active = act ~= false, mouseOverText = mot or "", height = Helper.standardTextHeight,
+			startOption = function () return ffi.C.ShouldSubordinateGroupDockAtCommander(object, i) and "docked" or "launched" end })
+		btn.handlers.onDropDownActivated = function () menu.noupdate = true end
+		btn.handlers.onDropDownConfirmed = function (_, id)
+			ffi.C.SetSubordinateGroupDockAtCommander(object, i, id == "docked")
+			menu.noupdate = false
+		end
+		if btn.type ~= "dropdown" then
+			error("Auswahlliste nicht angelegt")
+		end
+	end)
+	if not ok then
+		btn.type, btn.properties, btn.handlers = saved.type, saved.props, saved.handlers
+		setmetatable(btn, saved.mt)
+		return false
+	end
+	return true
+end
+
+local function mergeToggle(rowA, rowB, numcols)
+	local cellsB = widgetCells(rowB, numcols)
+	local btn
+	for _, cell in ipairs(cellsB) do
+		-- Knopf des Spiels oder Auswahlliste von "Reactive Docking" (gleiche Stelle)
+		if ((cell.type == "button") or (cell.type == "dropdown")) and ((cell.colspan or 1) >= 6) and (cell.index + cell.colspan - 1 == numcols) then
+			btn = cell
+		end
+	end
+	if not btn then
+		return false, false
+	end
+	local dd = rowA[btn.index]
+	if (type(dd) ~= "table") or (dd.type ~= "dropdown") or (dd.colspan ~= btn.colspan) then
+		return false, false
+	end
+	local c, span = btn.index, btn.colspan
+	local target = numcols - TOGGLE_COLS + 1
+	dd:setColSpan(span - TOGGLE_COLS)               -- Spalten ab target werden wieder frei (colspan 1)
+	btn.colspan = 1                                 -- vor dem Tausch zuruecksetzen, damit setColSpan sauber rechnet
+	for i = c + 1, c + span - 1 do
+		if rowB[i] then
+			rowB[i].colspan = 1
+		end
+	end
+	swapCells(rowA, target, rowB, c)
+	btn:setColSpan(TOGGLE_COLS)
+	if btn.type == "button" then
+		local converted = false
+		if dockAsList() and isDockToggle(btn) and (type(menu.infoSubmenuObject) ~= "nil") then
+			local i = groupIndexOf(rowA, numcols)
+			local free = rowB[c]
+			if i and (type(free) == "table") and (free.type == "cell") then
+				converted = toDockDropdown(btn, free, ConvertStringTo64Bit(tostring(menu.infoSubmenuObject)), i)
+			end
+		end
+		if not converted then
+			styleToggle(btn)
+		end
+	end
+	return true, (#cellsB == 1)
+end
+
+
+-- Neue Zeile am Tabellenende anlegen, die compactTable an die gewuenschte Stelle setzt
+local function insertedRow(ftable, bg, group)
+	local row = ftable:addRow(false, { bgColor = bg or Color["x4ui_transparent"], borderBelow = false })
+	row.x4uiInsert = true
+	row.x4ui = true
+	row.group = group
+	return row
+end
+
+local function headRow(ftable, text, group)
+	local row = insertedRow(ftable, Color["x4ui_kasten_bg"], group)
+	row.x4uiHead = true
+	row[1]:setColSpan(ftable.numcolumns):createText(upper(text), {
+		fontsize = SMALL_FONTSIZE - 1, color = Color["x4ui_leise"], x = Helper.standardTextOffsetx + 4,
+		minRowHeight = Helper.headerRow1Height or 20, y = Helper.headerRow1Offsety or 2, cellBGColor = Color["x4ui_kasten_bg"],
+	})
+	return row
+end
+
+local function rowFirstText(row, n)
+	for _, cell in ipairs(widgetCells(row, n)) do
+		if cell.type == "text" then
+			return cell
+		end
+	end
+	return nil
+end
+
+-- Sterne des Spiels (Helper.displaySkill) als Balken mit 5 Strichen: Wert 0..15 in Dritteln
+local function skillValue(text)
+	if (type(text) ~= "string") or (not string.find(text, "menu_star_0", 1, true)) then
+		return nil
+	end
+	local rest = string.gsub(text, "\027%[menu_star_0%d[_%w]*%]", "")
+	if string.find(rest, "%S") then
+		return nil
+	end
+	local v = 0
+	for d in string.gmatch(text, "menu_star_0(%d)") do
+		d = tonumber(d)
+		v = v + ((d == 4) and 3 or ((d == 3) and 2 or ((d == 2) and 1 or 0)))
+	end
+	return math.min(15, v)
+end
+
+-- Sterne in Texten (Auswahllisten, Knopf-Zweittexte, Kontextmenue) durch Balkenstriche ersetzen: gleiche Bildgroesse
+-- wie die Sterne (quadratisch, Textzeilenhoehe), daher sicher im Fliesstext. 04 voll, 03 zwei Drittel, 02 ein Drittel, 01 leer
+local SEG = { ["4"] = "3", ["3"] = "2", ["2"] = "1", ["1"] = "0" }
+local function barText(text)
+	if (type(text) ~= "string") or (not string.find(text, "menu_star_0", 1, true)) then
+		return text, false
+	end
+	-- leere Striche dunkelgrau wie bei Crew > Kapitaen (eigene Textfarbe nur fuer sie, danach wieder Grundfarbe)
+	local out = string.gsub(text, "\027%[menu_star_0(%d)[_%w]*%]", function (d)
+		local seg = SEG[d] or "0"
+		if seg == "0" then
+			return "\027#FF353D4A#\027[x4ui_seg_0]\027X"
+		end
+		return "\027[x4ui_seg_" .. seg .. "]"
+	end)
+	return out, true
+end
+
+local function barTextProps(tp)
+	if type(tp) ~= "table" then
+		return
+	end
+	local new, changed = barText(rawget(tp, "text"))
+	if changed then
+		tp.text = new
+		tp.color = Color["x4ui_chip_bau_fg"]
+	end
+end
+
+-- alle Sterne einer Zelle (Knopf, Auswahlliste, Text mit weiterem Inhalt) umwandeln
+local function barCell(cell)
+	if cell.type == "button" then
+		barTextProps(rawget(cell.properties, "text"))
+		barTextProps(rawget(cell.properties, "text2"))
+	elseif cell.type == "dropdown" then
+		local opts = rawget(cell.properties, "options")
+		if type(opts) == "table" then
+			for _, o in ipairs(opts) do
+				if type(o) == "table" then
+					o.text = barText(o.text)
+					o.text2 = barText(o.text2)
+				end
+			end
+		end
+		barTextProps(rawget(cell.properties, "text2"))
+	elseif cell.type == "text" then
+		local new, changed = barText(rawget(cell.properties, "text"))
+		if changed then
+			cell.properties.text = new
+		end
+	end
+end
+
+local function replaceStars(ftable, row, cell)
+	local v = skillValue(rawget(cell.properties, "text"))
+	if not v then
+		return false
+	end
+	local tmp = ftable:addRow(false, {})
+	tmp.x4uiTemp = true
+	local c, span = cell.index, math.max(1, cell.colspan or 1)
+	local nc = tmp[c]
+	if span > 1 then
+		nc:setColSpan(span)
+	end
+	local w = cell:getWidth()
+	local iw = math.max(Helper.scaleX(40), math.min(w - Helper.scaleX(8), Helper.scaleX(112)))
+	local ih = math.max(4, math.floor(iw / 16))
+	nc:createIcon(string.format("x4ui_skill_%02d", v), {
+		scaling = false, width = iw, height = ih, x = math.max(0, w - iw - Helper.scaleX(4)), y = 0,
+		color = Color["x4ui_weiss"], mouseOverText = rawget(cell.properties, "mouseOverText") or "",
+	})
+	swapCells(row, c, tmp, c)
+	return true
+end
+
+local function rowPadding(row, px)
+	rawset(row.properties, "paddingTop", Helper.scaleY(px))
+	rawset(row.properties, "paddingBottom", Helper.scaleY(px))
+end
+
+
+-- Zelle innerhalb einer Zeile verschieben (Ziel muss frei sein) und neue Breite setzen
+local function moveCell(row, from, to, span)
+	local cell = row[from]
+	local oldspan = math.max(1, cell.colspan or 1)
+	for i = from + 1, from + oldspan - 1 do
+		if row[i] then
+			row[i].colspan = 1
+		end
+	end
+	cell.colspan = 1
+	if from ~= to then
+		swapCells(row, from, row, to)
+	end
+	for i = to + 1, to + span - 1 do
+		if row[i] then
+			row[i].colspan = 0
+		end
+	end
+	cell.colspan = span
+	return cell
+end
+
+-- Neue Zelle an Spalte col (Breite span) anlegen; build(cell) legt den Inhalt an. Die alte Zelle wird verworfen,
+-- von ihr verdeckte Spalten werden wieder frei, von der neuen verdeckte ausgeblendet.
+local function newCell(ftable, row, col, span, build)
+	local tmp = ftable:addRow(false, {})
+	tmp.x4uiTemp = true
+	local c = tmp[col]
+	if span > 1 then
+		c:setColSpan(span)
+	end
+	build(c)
+	local oldspan = math.max(1, row[col].colspan or 1)
+	for i = col + 1, col + oldspan - 1 do
+		if row[i] then
+			row[i].colspan = 1
+		end
+	end
+	swapCells(row, col, tmp, col)
+	for i = col + 1, col + span - 1 do
+		if row[i] then
+			row[i].colspan = 0
+		end
+	end
+	row[col].colspan = span
+	return row[col]
+end
+
+-- Ganze Zeile in einer Farbe (Zeile und alle Zellen), vom Umfaerben ausgenommen
+local function paintRow(row, n, color)
+	row.x4ui = true
+	rawset(row.properties, "bgColor", color)
+	for c = 1, n do
+		local cell = row[c]
+		if (type(cell) == "table") and (type(cell.properties) == "table") then
+			cell.properties.cellBGColor = color
+		end
+	end
+end
+
+local function boxSpacer(ftable, n, color, height, group)
+	local row = insertedRow(ftable, color, group)
+	row[1]:setColSpan(n):createText(" ", { fontsize = 1, minRowHeight = height, scaling = false })
+	paintRow(row, n, color)
+	return row
+end
+
+local function skillIconId(text)
+	local v = skillValue(text)
+	return v and string.format("x4ui_skill_%02d", v) or nil
+end
+
+local LOADOUT_SECTIONS
+local function loadoutSection(title)
+	if not LOADOUT_SECTIONS then
+		LOADOUT_SECTIONS = {
+			[ReadText(1001, 9409)] = "waffen",
+			[ReadText(1001, 8612)] = "geschuetze",
+			[ReadText(1001, 8619)] = "drohnen",
+			[ReadText(1001, 8626)] = "verband",
+		}
+	end
+	return LOADOUT_SECTIONS[title] or "weiteres"
+end
+
+local function emptyNote(ftable)
+	local row = ftable:addRow(false, { bgColor = Color["x4ui_transparent"] })
+	row.x4ui = true
+	row[1]:setColSpan(ftable.numcolumns):createText(TX(1525), { color = Color["x4ui_leise"], halign = "center", y = Helper.scaleY(6), minRowHeight = 2 * MAP_ROWHEIGHT })
+end
+
+local function postLoadout(ftable, instance)
+	local n = ftable.numcolumns
+	local sub = loadoutTab[instance] or "geschuetze"
+	-- 1) Auswahl und Umschalter zusammenlegen (Geschuetze, Drohnen, Untergebene)
+	local drop = {}
+	for i = 2, #ftable.rows do
+		local rowA, rowB = ftable.rows[i - 1], ftable.rows[i]
+		if not drop[i - 1] then
+			local merged, empty = mergeToggle(rowA, rowB, n)
+			if merged and empty then
+				drop[i] = true
+			end
+		end
+	end
+	-- 2) Geschuetze: Kopf "ALLE GESCHUETZE", dann "Alle", dann Kopf "GRUPPEN n" und die einzelnen Gruppen
+	local before = {}
+	local renameHead
+	if sub == "geschuetze" then
+		local firstgroup, count, hasall = nil, 0, false
+		for i, row in ipairs(ftable.rows) do
+			local d = row.rowdata
+			if (not drop[i]) and (type(d) == "string") then
+				if d == "info_turretconfig" then
+					hasall = true
+				elseif string.find(d, "^info_turretconfig%d+$") or string.find(d, "^info_turretgroupconfig%d+$") then
+					count = count + 1
+					firstgroup = firstgroup or row
+				end
+			end
+		end
+		if hasall then
+			renameHead = TX(1526)
+		end
+		if firstgroup and hasall then
+			before[firstgroup] = { headRow(ftable, TX(1527, count), firstgroup.group) }
+		end
+	end
+	-- 3) Abschnitte zuordnen und filtern
+	local section = "kopf"
+	local any = false
+	compactTable(ftable, function (row, i)
+		if drop[i] or isFocusRow(row) then
+			return false
+		end
+		if isHeaderRow(row, n) then
+			section = loadoutSection(cellText(widgetCells(row, n)[1]))
+			if section == sub then
+				styleHeaderRow(row, n)
+				if renameHead and (section == "geschuetze") then
+					widgetCells(row, n)[1].properties.text = upper(renameHead)
+					renameHead = nil
+				end
+				return true
+			end
+			return false
+		end
+		if section ~= sub then
+			return false
+		end
+		if (sub ~= "waffen") and isSpacerRow(row, n) then
+			return false
+		end
+		if (sub == "geschuetze") or (sub == "drohnen") or (sub == "verband") then
+			rowPadding(row, 3)
+		end
+		any = true
+		return true
+	end, before)
+	if not any then
+		emptyNote(ftable)
+	end
+end
+
+
+-- ---------- Crew ----------
+local CREW_SECTIONS
+local function crewSection(title, current)
+	if not CREW_SECTIONS then
+		CREW_SECTIONS = {
+			[ReadText(1001, 4848)] = "kapitaen", [ReadText(1001, 4847)] = "kapitaen", [ReadText(1001, 9403)] = "kapitaen",
+			[ReadText(1001, 9415)] = "besetzung", [ReadText(1001, 9416)] = "besetzung", [ReadText(1001, 80)] = "besetzung",
+			[ReadText(1001, 9404)] = "crewliste",
+		}
+	end
+	return CREW_SECTIONS[title] or current     -- unbekannte Koepfe (Rollen in der Crewliste) gehoeren zum laufenden Abschnitt
+end
+
+-- station = true: Stationen haben keine Unterreiter unter Crew; Manager bekommt den Kasten wie der Kapitaen
+local function postCrew(ftable, instance, station)
+	local n = ftable.numcolumns
+	local sub = station and "station" or (crewTab[instance] or "kapitaen")
+	local section = "kopf"
+	local any = false
+	local before = {}
+	local box = Color["x4ui_kasten_bg"]
+	local pilotTitles = { [ReadText(1001, 4848)] = true, [ReadText(1001, 4847)] = true }
+	local managerTitles = { [ReadText(20208, 30301)] = true, [ReadText(20208, 30302)] = true }
+	local cardRowId = station and "info_manager" or "info_pilot"
+	local cmdtext = stripColon(ReadText(1001, 1112))
+	local state = { card = nil, skills = false, aufgabe = false, cardTitle = nil }
+	local capacityRow
+
+	compactTable(ftable, function (row)
+		if isFocusRow(row) then
+			return false
+		end
+		if isHeaderRow(row, n) then
+			local title = cellText(widgetCells(row, n)[1])
+			if station then
+				if managerTitles[title] and (not state.cardTitle) then
+					state.cardTitle = title  -- Kopf entfaellt, der Kasten des Managers traegt die Beschriftung
+					return false
+				end
+				styleHeaderRow(row, n)
+				return true
+			end
+			section = crewSection(title, section)
+			if section ~= sub then
+				return false
+			end
+			if (sub == "kapitaen") and pilotTitles[title] then
+				state.cardTitle = title      -- Kopf entfaellt, der Kasten des Kapitaens traegt die Beschriftung
+				return false
+			end
+			styleHeaderRow(row, n)
+			if (sub == "besetzung") and (title == ReadText(1001, 80)) then
+				state.crewHead = row
+			end
+			return true
+		end
+		if (not station) and (section ~= sub) then
+			return false
+		end
+		any = true
+		local d = row.rowdata
+
+		if (sub == "kapitaen") or station then
+			local label = rowFirstText(row, n)
+			local labeltext = label and stripColon(cellText(label) or "") or ""
+			if (type(d) == "table") and (d[1] == cardRowId) and (not state.card) and row[1] and (row[1].type == "text") and (row[6] and row[6].type == "text") then
+				-- Kasten des Kapitaens: Symbol, Beschriftung, Name gross, Faehigkeit als Balken
+				state.card = row
+				local isbig = (state.cardTitle == ReadText(1001, 4848))
+				local labelrow = insertedRow(ftable, box, row.group)
+				local cardlabel = station and upper(state.cardTitle or TX(1521)) or upper(isbig and TX(1510) or TX(1509))
+				labelrow[3]:setColSpan(n - 2):createText(cardlabel, { fontsize = SMALL_FONTSIZE - 1, color = Color["x4ui_leise"], x = 2, y = 0 })
+				paintRow(labelrow, n, box)
+				before[row] = { boxSpacer(ftable, n, box, Helper.scaleY(8), row.group), labelrow }
+				local name = moveCell(row, 1, 3, 3)
+				name.properties.font = Helper.standardFontBold
+				name.properties.fontsize = NAME_FONTSIZE
+				name.properties.color = Color["x4ui_titel"]
+				name.properties.x = 2
+				name.properties.y = 0
+				local iconsize = Helper.scaleY(MAP_ROWHEIGHT + 8)
+				newCell(ftable, row, 1, 2, function (c)
+					local w = c:getWidth()
+					c:createIcon("shipbuildst_crew", { scaling = false, width = iconsize, height = iconsize, x = math.max(0, math.floor((w - iconsize) / 2)), y = 0, color = Color["x4ui_leise"] })
+				end)
+				local stars = row[6]
+				local iconid = skillIconId(rawget(stars.properties, "text"))
+				if iconid then
+					local tip = rawget(stars.properties, "mouseOverText") or ""
+					newCell(ftable, row, 6, 2, function (c)
+						local w = c:getWidth()
+						local iw = math.min(w - Helper.scaleX(8), Helper.scaleX(112))
+						c:createIcon(iconid, { scaling = false, width = iw, height = math.max(4, math.floor(iw / 16)), x = math.max(0, w - iw - Helper.scaleX(6)), y = 0, color = Color["x4ui_weiss"], mouseOverText = tip })
+					end)
+				end
+				paintRow(row, n, box)
+				state.skills = true
+				state.afterCard = true
+				return true
+			end
+			if state.skills and row[2] and (row[2].type == "text") and row[6] and (row[6].type == "text") and skillValue(rawget(row[6].properties, "text")) then
+				-- Faehigkeit: Name links, breiter Balken in der Mitte
+				if state.afterCard then
+					state.afterCard = false
+					before[row] = { boxSpacer(ftable, n, box, Helper.scaleY(8), row.group), headRow(ftable, TX(1528), row.group) }
+				end
+				local iconid = skillIconId(rawget(row[6].properties, "text"))
+				local tip = rawget(row[6].properties, "mouseOverText") or ""
+				row[2]:setColSpan(2)
+				newCell(ftable, row, 4, n - 3, function (c)
+					local w = c:getWidth()
+					local iw = math.min(w - Helper.scaleX(8), Helper.scaleX(180))
+					c:createIcon(iconid, { scaling = false, width = iw, height = math.max(4, math.floor(iw / 16)), x = Helper.scaleX(4), y = 0, color = Color["x4ui_weiss"], mouseOverText = tip })
+				end)
+				rowPadding(row, 2)
+				row.x4uiNoLabel = false
+				return true
+			end
+			if state.afterCard then
+				-- Kasten schliessen, falls keine Faehigkeiten folgen
+				state.afterCard = false
+				before[row] = { boxSpacer(ftable, n, box, Helper.scaleY(8), row.group) }
+			end
+			if state.card then
+				state.skills = false
+			end
+			if (not station) and (not state.aufgabe) and (labeltext == cmdtext) then
+				state.aufgabe = true
+				local list = before[row] or {}
+				list[#list + 1] = headRow(ftable, TX(1529), row.group)
+				before[row] = list
+			end
+			if d == "ReplacePilot" then
+				rowPadding(row, 4)
+			end
+		elseif sub == "besetzung" then
+			-- Kopf "BESETZUNG  belegt / Plaetze" statt "CREW" und eigener Kapazitaetszeile
+			local label = rowFirstText(row, n)
+			if (not capacityRow) and label and (stripColon(cellText(label) or "") == stripColon(ReadText(1001, 9078))) then
+				capacityRow = row
+				local cells = widgetCells(row, n)
+				local value = cellText(cells[#cells]) or ""
+				if state.crewHead then
+					local headcell = widgetCells(state.crewHead, n)[1]
+					headcell.properties.text = upper(TX(1519)) .. "     " .. value
+				end
+				return false
+			end
+			if row[1] and (row[1].type == "slidercell") then
+				rowPadding(row, 2)
+			end
+		end
+		-- Personen in der Crewliste hell lassen
+		if (type(d) == "table") and (d[1] == "info_crewperson") then
+			row.x4uiNoLabel = true
+		end
+		return true
+	end, before)
+	if not any then
+		emptyNote(ftable)
+	end
+
+	-- Untergeordnete wie in "Mein Besitz": Name mit zweiter Zeile (Typ, Groesse, Sektor) und Statusmarke
+	local list
+	local temps = false
+	for _, row in ipairs(ftable.rows) do
+		local idx = (type(row.rowdata) == "string") and tonumber(string.match(row.rowdata, "^info_subordinate(%d+)$"))
+		if idx then
+			if not list then
+				list = {}
+				local ok = pcall(function ()
+					for i, ship in ipairs(GetSubordinates(menu.infoSubmenuObject) or {}) do
+						local name, purpose, classid, idcode = GetComponentData(ship, "name", "primarypurpose", "classid", "idcode")
+						list[i] = { id = ConvertIDTo64Bit(ship), name = name, objectid = idcode, classid = classid, purpose = purpose }
+					end
+					table.sort(list, Helper.sortShipsByClassAndPurpose)
+				end)
+				if not ok then
+					list = {}
+				end
+			end
+			local entry = list[idx]
+			local namecell = row[3]
+			if (not namecell) or (namecell.type ~= "text") or ((namecell.colspan or 1) < 3) then
+				namecell = row[2]      -- Stationen: Name ab Spalte 2
+			end
+			if entry and namecell and (namecell.type == "text") and ((namecell.colspan or 1) >= 3) and (namecell.index < 6) then
+				local shiptypename, sector = GetComponentData(entry.id, "shiptypename", "sector")
+				local sub = joinParts({ shiptypename or "", sizeText(entry.classid), sector or "" })
+				local text = rawget(namecell.properties, "text")
+				if type(text) == "string" then
+					namecell.properties.text = text .. "\n" .. ColorText["x4ui_row_sub"] .. sub .. "\027X"
+				end
+				namecell.properties.minRowHeight = 2 * MAP_ROWHEIGHT + 6
+				namecell.properties.y = 3
+				namecell:setColSpan(6 - namecell.index)
+				local rawicon = ""
+				if type(menu.getOrderInfo) == "function" then
+					local okOrder, _, r = pcall(menu.getOrderInfo, entry.id)
+					if okOrder then
+						rawicon = r or ""
+					end
+				end
+				local tmp = ftable:addRow(false, {})
+				tmp.x4uiTemp = true
+				local chip = tmp[6]
+				local cw = row[6]:getWidth()
+				local rowheight = Helper.scaleY(2 * MAP_ROWHEIGHT + 6)
+				local ch = math.floor(math.min(rowheight * 0.45, (cw - Helper.scaleX(6)) / CHIP_ASPECT))
+				chip:createIcon(MARKE(statusFor(rawicon)), { scaling = false, width = ch * CHIP_ASPECT, height = ch, x = math.floor((cw - ch * CHIP_ASPECT) / 2), y = 0, color = Color["x4ui_weiss"] })
+				swapCells(row, 6, tmp, 6)
+				temps = true
+				row.x4uiNoLabel = true
+				rowPadding(row, 2)
+			end
+		end
+	end
+	if temps then
+		compactTable(ftable, function () return true end)
+	end
+
+	-- Schieberegler absichern: das Spiel schaltet beim Ziehen das Auffrischen ab (menu.noupdate) und erst beim
+	-- Loslassen wieder an. Bleibt das Loslassen aus oder tritt ein Fehler auf, haengt sonst das ganze Panel.
+	for _, row in ipairs(ftable.rows) do
+		for c = 1, n do
+			local cell = row[c]
+			if (type(cell) == "table") and (cell.type == "slidercell") and (cell.colspan or 1) > 0 and (not cell.x4uiSafe) then
+				cell.x4uiSafe = true
+				local h = cell.handlers
+				local function guard(name, release)
+					local orig = h[name]
+					h[name] = function (...)
+						if release then
+							-- Loslassen: Auffrischen wieder an, dann die Spielfunktion als Endaufruf (return f(...)), damit
+							-- dieser Mod-Code nicht mehr in der Aufrufkette steht (gesperrte Funktionen beim Neuaufbau)
+							menu.noupdate = false
+							if type(orig) == "function" then
+								return orig(...)
+							end
+							return
+						end
+						if type(orig) ~= "function" then
+							return
+						end
+						local ret = { pcall(orig, ...) }
+						if not ret[1] then
+							menu.noupdate = false
+							if type(DebugError) == "function" then
+								DebugError("[X4UI] Schieberegler (" .. name .. "): " .. tostring(ret[2]))
+							end
+							if type(AddUITriggeredEvent) == "function" then
+								AddUITriggeredEvent(SCREEN, "fehlertext", "Schieberegler (" .. name .. "): " .. (string.gsub(tostring(ret[2]), "[%w%p]*[/\\]", "")))
+							end
+							return
+						end
+						return unpack(ret, 2, table.maxn(ret))
+					end
+				end
+				guard("onSliderCellChanged", false)
+				guard("onSliderCellConfirm", true)
+				guard("onSliderCellDeactivated", true)
+			end
+		end
+	end
+end
+
+
+-- Befehlszeile wie im Entwurf: Name fett mit zweiter Zeile (Ziel, Zusatz wie [Auto]), Zustand als Marke,
+-- flache kleine Knoepfe, alles senkrecht mittig
+local function transformOrderRow(ftable, row, n, index, currentIdx, currentTarget)
+	local namecell, best = nil, 0
+	for c = 2, math.min(5, n) do
+		local cell = row[c]
+		if (type(cell) == "table") and (cell.type == "text") and ((cell.colspan or 1) > best) then
+			namecell, best = cell, cell.colspan or 1
+		end
+	end
+	if not namecell then
+		return
+	end
+	local text = rawget(namecell.properties, "text")
+	if type(text) ~= "string" then
+		return
+	end
+	local base, tag = string.match(text, "^(.-) (\027[^%[]*%[[^%]]+%])$")
+	base = base or text
+	local target = ((index == currentIdx) and currentTarget) or ""
+	local parts = {}
+	if target ~= "" then
+		parts[#parts + 1] = target
+	end
+	if tag then
+		parts[#parts + 1] = tag .. ColorText["x4ui_row_sub"]
+	end
+	if #parts == 0 then
+		parts[1] = " "
+	end
+	namecell.properties.text = base .. "\n" .. ColorText["x4ui_row_sub"] .. table.concat(parts, "  \194\183  ") .. "\027X"
+	namecell.properties.font = Helper.standardFontBold
+	namecell.properties.minRowHeight = 2 * MAP_ROWHEIGHT + 6
+	namecell.properties.y = 3
+	local rowheight = Helper.scaleY(2 * MAP_ROWHEIGHT + 9)
+	local okH, h = pcall(function () return namecell:getMinTextHeight(true) + Helper.scaleY(3) end)
+	if okH and type(h) == "number" and h > 0 then
+		rowheight = math.max(h, Helper.scaleY(MAP_ROWHEIGHT))
+	end
+	-- Zustand "[ausfuehren]" als Marke
+	local state = row[8]
+	if (type(state) == "table") and (state.type == "text") then
+		local st = rawget(state.properties, "text") or ""
+		local label = string.match(st, "%[(.-)%]") or ""
+		-- Farben: laufender Befehl gruen (AUSFUEHREN), wartende blau (BEREIT), Fehler rot, Einrichten gelb
+		local bg, fg = Color["x4ui_chip_flug_bg"], Color["x4ui_chip_flug_fg"]
+		if string.find(st, ColorText["text_negative"], 1, true) then
+			bg, fg = Color["x4ui_chip_kampf_bg"], Color["x4ui_chip_kampf_fg"]
+		elseif string.find(st, ColorText["text_warning"], 1, true) then
+			bg, fg = Color["x4ui_chip_idle_bg"], Color["x4ui_chip_idle_fg"]
+		elseif currentIdx and (index == currentIdx) then
+			bg, fg = Color["x4ui_chip_handel_bg"], Color["x4ui_chip_handel_fg"]
+		end
+		local bh = Helper.scaleY(MAP_ROWHEIGHT)
+		newCell(ftable, row, 8, 1, function (c)
+			local w = c:getWidth()
+			local iw = math.min(w - Helper.scaleX(4), bh * CHIP_ASPECT)
+			local ih = math.floor(iw / CHIP_ASPECT)
+			-- Knopf genau so gross wie die Pille: Bild und Text teilen sich denselben Rahmen, Text exakt mittig
+			c:createButton({ scaling = false, width = iw, height = ih, x = math.floor((w - iw) / 2), y = math.max(0, math.floor((rowheight - ih) / 2)), bgColor = Color["x4ui_transparent"], highlightColor = Color["x4ui_transparent"], borderColor = Color["x4ui_transparent"], mouseOverText = label })
+				:setIcon("x4ui_pille_4", { scaling = false, width = iw, height = ih, x = 0, y = 0, color = bg })
+				:setText(upper(label), { halign = "center", x = 0, y = 0, font = Helper.standardFontBold, fontsize = SMALL_FONTSIZE - 2, color = fg })
+		end)
+	end
+	-- kleine Knoepfe flach und mittig
+	for c = 1, n do
+		local cell = row[c]
+		if (type(cell) == "table") and (cell.type == "button") and (c ~= 8) and (cell.colspan or 1) > 0 then
+			cell.properties.borderColor = Color["x4ui_transparent"]
+			local bh = rawget(cell.properties, "height") or Helper.scaleY(MAP_ROWHEIGHT)
+			if type(bh) == "number" then
+				cell.properties.y = math.max(0, math.floor((rowheight - bh) / 2))
+			end
+		end
+	end
+end
+
+-- ---------- Befehle (Warteschlange) ----------
+local function postOrders(ftable, instance)
+	local n = ftable.numcolumns
+	local object = menu.infoSubmenuObject
+	-- Kopfblock vor der Befehlsliste: Kapitaensangaben entfallen (stehen unter Crew),
+	-- Kommandant, Untergeordnete und Formation wandern ans Ende unter "VERBAND".
+	local firsthead
+	for _, row in ipairs(ftable.rows) do
+		if isHeaderRow(row, n) then
+			firsthead = row
+			break
+		end
+	end
+	if not firsthead then
+		return
+	end
+	local verband = {}
+	local inblock = true
+	local subtext = stripColon(ReadText(1001, 1503))
+	local cmdtext = stripColon(ReadText(1001, 1112))
+	local dropped = {}
+	for _, row in ipairs(ftable.rows) do
+		if row == firsthead then
+			inblock = false
+		end
+		if inblock and (not isFocusRow(row)) then
+			local d = row.rowdata
+			local label = rowFirstText(row, n)
+			local labeltext = label and stripColon(cellText(label) or "") or ""
+			if (type(d) == "table") and (d[1] == "formation") then
+				verband[#verband + 1] = row
+			elseif (type(d) == "table") and (d[1] ~= nil) and (d[1] ~= "info_focus") then
+				verband[#verband + 1] = row             -- Kommandant
+			elseif (labeltext == subtext) or (labeltext == cmdtext) then
+				verband[#verband + 1] = row             -- Untergeordnete, Kommandant (ohne Kommandant)
+			end
+			dropped[row] = true
+		end
+	end
+	local before = {}
+	-- Kasten "Aktuelle Aufgabe" vor der Befehlsliste
+	local boxrows = {}
+	local okBox = pcall(drawTask, ftable, function (t, rowdata, props)
+		local row = t:addRow(rowdata, props)
+		row.x4uiInsert = true
+		boxrows[#boxrows + 1] = row
+		return row
+	end, object)
+	local top = {}
+	if okBox then
+		for _, row in ipairs(boxrows) do
+			top[#top + 1] = row
+		end
+	end
+	if #verband > 0 then
+		-- VERBAND oben unter "Aktuelle Aufgabe": unten klappte die Formationsliste ueber den Bildschirmrand
+		top[#top + 1] = headRow(ftable, TX(1517))
+		for _, row in ipairs(verband) do
+			rowPadding(row, 2)
+			top[#top + 1] = row
+		end
+		top[#top + 1] = boxSpacer(ftable, n, Color["x4ui_transparent"], Helper.scaleY(8))
+	end
+	if #top > 0 then
+		before[firsthead] = top
+	end
+	local currentIdx = C("GetOrderQueueCurrentIdx", object)
+	currentIdx = currentIdx and tonumber(currentIdx) or nil
+	local currentTarget = ""
+	if type(menu.getOrderInfo) == "function" then
+		local okT, _, _, _, _, _, _, _, t = pcall(menu.getOrderInfo, object, true)
+		if okT and type(t) == "string" then
+			currentTarget = t
+		end
+	end
+	local ordercount = 0
+	for _, row in ipairs(ftable.rows) do
+		local d = row.rowdata
+		if (type(d) == "table") and (type(d[1]) == "number") and (#d == 1) then
+			ordercount = ordercount + 1
+		end
+	end
+	if ordercount > 0 then
+		local headcell = widgetCells(firsthead, n)[1]
+		local t = rawget(headcell.properties, "text")
+		if type(t) == "string" then
+			headcell.properties.text = t .. "     " .. ordercount
+		end
+	end
+	compactTable(ftable, function (row)
+		if isFocusRow(row) or dropped[row] then
+			return false
+		end
+		local d = row.rowdata
+		if (type(d) == "table") and (type(d[1]) == "number") and (#d == 1) then
+			pcall(transformOrderRow, ftable, row, n, d[1], currentIdx, currentTarget)
+		end
+		-- Knopfreihe wie im Entwurf: "Liste starten" (Hauptknopf) links, "Alle loeschen" rechts
+		if (type(d) == "table") and (d[1] == "buttons") then
+			local a, b = row[1], row[8]
+			if (type(a) == "table") and (type(b) == "table") and (a.type == "button") and (b.type == "button") and not row.x4uiSwapped then
+				row.x4uiSwapped = true
+				local spanA, spanB = a.colspan or 1, b.colspan or 1
+				for c = 2, 1 + spanA - 1 do row[c].colspan = 1 end
+				for c = 9, 8 + spanB - 1 do row[c].colspan = 1 end
+				a.colspan, b.colspan = 1, 1
+				swapCells(row, 1, row, 8)
+				for c = 2, spanA do row[c].colspan = 0 end
+				for c = 9, 8 + spanB - 1 do row[c].colspan = 0 end
+				row[1].colspan, row[8].colspan = spanA, spanB
+			end
+		end
+		-- Hauptknopf "Liste starten" hervorheben
+		if (type(row.rowdata) == "table") and (row.rowdata[1] == "buttons") then
+			local cells = widgetCells(row, n)
+			local start = row.x4uiSwapped and cells[1] or cells[#cells]
+			if start and (start.type == "button") and (#cells > 1) then
+				start.properties.bgColor = Color["x4ui_knopf_primaer"]
+				start.properties.borderColor = Color["x4ui_transparent"]
+				if start.properties.text then
+					start.properties.text.color = Color["x4ui_knopf_primaer_text"]
+					start.properties.text.font = Helper.standardFontBold
+				end
+			end
+		end
+		if type(row.rowdata) == "table" and type(row.rowdata[1]) == "number" and (#row.rowdata == 1) then
+			rowPadding(row, 2)         -- Befehlszeilen etwas luftiger
+			row.x4uiNoLabel = true     -- Befehlsname hell lassen (Parameterzeilen {i, j, ...} bekommen graue Beschriftungen)
+		end
+		-- alle Knoepfe flach (ohne Rahmen), wie im Entwurf
+		for c = 1, n do
+			local cell = row[c]
+			if (type(cell) == "table") and (cell.type == "button") and (cell.colspan or 1) > 0 then
+				cell.properties.borderColor = Color["x4ui_transparent"]
+			end
+		end
+		-- Standardverhalten: "Standardverhalten: ---" -> klarer Text ohne doppelte Beschriftung
+		local first = rowFirstText(row, n)
+		if first then
+			local t = rawget(first.properties, "text")
+			local prefix = ReadText(1001, 8320) .. ReadText(1001, 120)
+			if (type(t) == "string") and (string.sub(t, 1, #prefix) == prefix) and (#widgetCells(row, n) <= 2) then
+				local rest = string.gsub(string.sub(t, #prefix + 1), "^%s+", "")
+				if (rest == "") or string.find(rest, "^%-+$") then
+					first.properties.text = TX(1530)
+					first.properties.color = Color["x4ui_leise"]
+				else
+					first.properties.text = rest
+				end
+				row.x4uiNoLabel = true
+			end
+		end
+		return true
+	end, before)
+end
+
+-- ---------- Dauerbefehle ----------
+-- Jede Einstellung (Reaktion auf ein Ereignis, Nachschub, Sperrlisten, Kampfregeln ...) als eigener Kasten wie
+-- "Aktuelle Aufgabe": Titel fett, darunter "Globale Einstellung verwenden" und die Auswahl. Das Spiel baut jede
+-- Einstellung als Folge Titelzeile, Ankreuzzeile, Auswahlzeile(n), Leerzeile - genau die wird eingefaerbt.
+local function cleanBrackets(text)
+	if type(text) ~= "string" then
+		return text
+	end
+	local inner = string.match(text, "^%[(.*)%]$")
+	return inner or text
+end
+
+local function postStanding(ftable)
+	local n = ftable.numcolumns
+	local box = Color["x4ui_kasten_bg"]
+	local rows = ftable.rows
+	local i = 1
+	while i <= #rows do
+		local row = rows[i]
+		local cells = widgetCells(row, n)
+		local nextrow = rows[i + 1]
+		local nextcells = nextrow and widgetCells(nextrow, n) or {}
+		local istitle = (#cells == 1) and (cells[1].type == "text") and (not isHeaderRow(row, n)) and (not isSpacerRow(row, n))
+			and (nextcells[1] ~= nil) and ((nextcells[1].type == "checkbox") or (nextcells[1].type == "dropdown"))
+		if istitle then
+			-- Titel
+			local title = cells[1]
+			local t = rawget(title.properties, "text")
+			if type(t) == "string" then
+				title.properties.text = stripColon(t)
+			end
+			title.properties.font = Helper.standardFontBold
+			title.properties.color = Color["x4ui_titel"]
+			title.properties.x = Helper.standardTextOffsetx + 6
+			title.properties.y = 6
+			title.properties.minRowHeight = MAP_ROWHEIGHT + 8
+			row.x4uiNoLabel = true
+			paintRow(row, n, box)
+			rawset(row.properties, "borderBelow", false)
+			-- Inhalt bis zur Leerzeile oder zum naechsten Titel/Kopf
+			local j = i + 1
+			while j <= #rows do
+				local r = rows[j]
+				if isHeaderRow(r, n) then
+					break
+				end
+				local rc = widgetCells(r, n)
+				if isSpacerRow(r, n) then
+					-- untere Innenkante des Kastens, danach etwas Luft
+					rc[1].properties.minRowHeight = 6
+					paintRow(r, n, box)
+					rawset(r.properties, "borderBelow", false)
+					rawset(r.properties, "paddingBottom", Helper.scaleY(8))
+					j = j + 1
+					break
+				end
+				local nx = rows[j + 1]
+				local nxc = nx and widgetCells(nx, n) or {}
+				if (#rc == 1) and (rc[1].type == "text") and (nxc[1] ~= nil) and ((nxc[1].type == "checkbox") or (nxc[1].type == "dropdown")) and (j > i + 1) then
+					break      -- naechster Titel ohne Leerzeile davor
+				end
+				paintRow(r, n, box)
+				rawset(r.properties, "borderBelow", false)
+				for _, c in ipairs(rc) do
+					local p = c.properties
+					if c.type == "text" then
+						local active = not sameColor(rawget(p, "color"), Color["text_inactive"])
+						p.color = active and Color["x4ui_filter_fg"] or Color["x4ui_reiter_inaktiv"]
+						local t2 = rawget(p, "text")
+						if type(t2) == "string" then
+							p.text = stripColon(t2)
+						end
+					elseif c.type == "checkbox" then
+						p.bgColor = Color["x4ui_filter_bg"]
+					elseif c.type == "dropdown" then
+						local opts = rawget(p, "options")
+						if type(opts) == "table" then
+							for _, o in ipairs(opts) do
+								if type(o) == "table" then
+									o.text2 = cleanBrackets(o.text2)
+								end
+							end
+						end
+						local t2p = rawget(p, "text2")
+						if type(t2p) == "table" then
+							t2p.color = Color["x4ui_leise"]
+						end
+					elseif c.type == "button" then
+						p.borderColor = Color["x4ui_transparent"]
+					end
+				end
+				r.x4uiNoLabel = true
+				j = j + 1
+			end
+			i = j
+		else
+			i = i + 1
+		end
+	end
+end
+
+-- ---------- Logbuch ----------
+local function postLogbook(ftable)
+	local n = ftable.numcolumns
+	local drop = {}
+	local lastTitle
+	for i, row in ipairs(ftable.rows) do
+		local cells = widgetCells(row, n)
+		local first = cells[1]
+		-- Trennlinie zwischen Eintraegen
+		if (#cells == 1) and first.type == "text" and (rawget(first.properties, "text") == "") and ((rawget(first.properties, "minRowHeight") or 99) <= 1) then
+			row.x4ui = true
+			rawset(row.properties, "bgColor", Color["x4ui_reiter_linie"])
+			first.properties.cellBGColor = Color["x4ui_reiter_linie"]
+		elseif first and (first.type == "text") and (rawget(first.properties, "font") == Helper.standardFontBold) and (rawget(first.properties, "wordwrap") == true) then
+			-- Titel: laufende Nummer vorne weg
+			local t = rawget(first.properties, "text")
+			if type(t) == "string" then
+				first.properties.text = string.gsub(t, "^%d+ %- ", "")
+			end
+			lastTitle = row
+			rowPadding(row, 1)
+		elseif first and (first.type == "text") and (first.colspan == 2) and (type(rawget(first.properties, "mouseOverText")) == "string") and (rawget(first.properties, "mouseOverText") ~= "") and lastTitle then
+			-- Zeitzeile: Zeit rechts in die Titelzeile, Zeile entfaellt wenn kein Geldbetrag
+			local titlecell = widgetCells(lastTitle, n)[1]
+			local hasbutton = lastTitle[n] and (lastTitle[n].type == "button")
+			local timespan = hasbutton and 2 or 3
+			local titlespan = n - timespan - (hasbutton and 1 or 0)
+			if titlecell and (titlecell.colspan or 1) > titlespan then
+				titlecell:setColSpan(titlespan)
+				first.colspan = 1
+				if row[2] then
+					row[2].colspan = 1
+				end
+				swapCells(lastTitle, titlespan + 1, row, 1)
+				first:setColSpan(timespan)
+				first.properties.halign = "right"
+				first.properties.color = Color["x4ui_leise"]
+				first.properties.fontsize = SMALL_FONTSIZE
+				first.properties.x = Helper.standardTextOffsetx
+				local money = row[3] and (row[3].type == "text") and rawget(row[3].properties, "text") or ""
+				if (money == "") or (money == nil) then
+					drop[i] = true
+				end
+			end
+			lastTitle = nil
+		elseif first and (first.type == "text") and (first.colspan or 1) >= n - 1 then
+			-- Eintragstext grau
+			if rawget(first.properties, "color") == nil or sameColor(rawget(first.properties, "color"), Color["text_normal"]) then
+				first.properties.color = Color["x4ui_leise"]
+			end
+		end
+	end
+	compactTable(ftable, function (row, i)
+		return (not drop[i]) and (not isFocusRow(row))
+	end)
+end
+
+-- Ab hier fuer jeden Reiter: Titelzeile (Name, Kennung) entfaellt bei Schiffen, weil die Schiffskarte sie zeigt;
+-- Abschnittskoepfe im Stil des Entwurfs; Auswahlfelder ohne hellen Rahmen.
+-- ---------- Feine Trennlinien ----------
+-- Eine 1-Pixel-Zeile in Linienfarbe zwischen zwei gewoehnlichen Zeilen; die Zeilen darum ohne Abstand, damit
+-- nur die Linie sichtbar ist. Keine Linien an Kopfzeilen, Kaesten, Abstandszeilen und Fliesstext (Beschreibung).
+local MAX_ROWS_FOR_LINES = 110            -- Spiel erlaubt hoechstens 170 Zeilen je Tabelle
+local function linesWanted()
+	return (type(X4UI) ~= "table") or (type(X4UI.get) ~= "function") or (X4UI.get("trennlinien") ~= "aus")
+end
+
+local function plainRow(row, n)
+	if row.x4ui or row.x4uiHead or row.x4uiTemp or rawget(row.properties, "fixed") then
+		return false
+	end
+	if rawget(row.properties, "borderBelow") == false then
+		return false
+	end
+	if isHeaderRow(row, n) or isSpacerRow(row, n) or isFocusRow(row) then
+		return false
+	end
+	local cells = widgetCells(row, n)
+	-- nur Zeilen mit mindestens zwei Feldern (Beschriftung + Wert, Name + Marke ...); einzelne Zeilen ueber die
+	-- ganze Breite sind meist Fliesstext, den das Spiel zeilenweise anlegt (z. B. die Beschreibung)
+	if #cells < 2 then
+		return false
+	end
+	for _, cell in ipairs(cells) do
+		local p = cell.properties
+		if (cell.type == "text") and (rawget(p, "wordwrap") == true) then
+			return false
+		end
+		if sameColor(rawget(p, "cellBGColor"), Color["x4ui_kasten_bg"]) then
+			return false
+		end
+	end
+	return true
+end
+
+local function addSeparators(ftable)
+	local n = ftable.numcolumns or 0
+	local rows = ftable.rows
+	if (n < 1) or (#rows < 2) or (#rows > MAX_ROWS_FOR_LINES) then
+		return
+	end
+	local before = {}
+	local any = false
+	local plain = {}
+	for i, row in ipairs(rows) do
+		plain[i] = plainRow(row, n)
+	end
+	for i = 2, #rows do
+		if plain[i - 1] and plain[i] then
+			local sep = insertedRow(ftable, Color["x4ui_trennlinie"], rows[i].group)
+			sep[1]:setColSpan(n):createText(" ", { fontsize = 1, minRowHeight = 1, scaling = false, cellBGColor = Color["x4ui_trennlinie"] })
+			sep.x4uiSep = true
+			rawset(rows[i - 1].properties, "borderBelow", false)
+			before[rows[i]] = { sep }
+			any = true
+		end
+	end
+	if any then
+		compactTable(ftable, function () return true end, before)
+	end
+end
+
+local function postCommon(frame, ship)
+	for _, ftable in ipairs(frame.content) do
+		if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows and (not ftable.x4ui) then
+			local n = ftable.numcolumns or 0
+			if ship and ftable.rows[1] and isFocusRow(ftable.rows[1]) then
+				compactTable(ftable, function (row) return not isFocusRow(row) end)
+			end
+			local temps = false
+			local rowsnow = {}
+			for i, row in ipairs(ftable.rows) do
+				rowsnow[i] = row
+			end
+			for _, row in ipairs(rowsnow) do
+				if not row.x4uiTemp then
+					if isHeaderRow(row, n) then
+						styleHeaderRow(row, n)
+					end
+					for c = 1, n do
+						local cell = row[c]
+						if (type(cell) == "table") and (cell.colspan or 1) > 0 then
+							if cell.type == "dropdown" then
+								cell.properties.borderColor = Color["x4ui_transparent"]
+							elseif cell.type == "slidercell" then
+								-- Regler des Spiels (die Crew-Verteilung haengt an ihnen): heller durchscheinender Grund ohne
+								-- Rahmen, Fuellung als zartes Blau, Rolle fett und Stufen leiser
+								cell.properties.bgColor = Color["x4ui_filter_bg"]          -- dunkle Flaeche wie die Auswahlfelder
+								cell.properties.inactiveBGColor = Color["x4ui_kasten_bg"]
+								cell.properties.borderColor = Color["x4ui_transparent"]
+								cell.properties.valueColor = Color["x4ui_knopf_primaer"]   -- kraeftiges Blau als Fuellung
+								local tp = rawget(cell.properties, "text")
+								if type(tp) == "table" then
+									if c == 1 then
+										tp.font = Helper.standardFontBold
+										tp.color = Color["x4ui_titel"]
+									else
+										tp.color = Color["x4ui_leise"]
+									end
+								end
+							elseif cell.type == "text" then
+								if replaceStars(ftable, row, cell) then
+									temps = true
+								end
+							end
+							if cell.type ~= "slidercell" then
+								pcall(barCell, cell)
+							end
+						end
+					end
+				end
+			end
+			if temps then
+				compactTable(ftable, function () return true end)
+			end
+		end
+	end
+end
+
+local function findContentTable(frame)
+	for i = #frame.content, 1, -1 do
+		local ftable = frame.content[i]
+		if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows and (not ftable.x4ui) then
+			for _, row in ipairs(ftable.rows) do
+				if isFocusRow(row) then
+					return ftable
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function postBuild(frame, instance)
+	local mode = menu.infoMode[instance]
+	local ship = isShip(menu.infoSubmenuObject)
+	local card = ship or isStation(menu.infoSubmenuObject)
+	local ftable = findContentTable(frame)
+	if ship and ftable then
+		if mode == "objectloadout" then
+			postLoadout(ftable, instance)
+		elseif mode == "objectcrew" then
+			postCrew(ftable, instance, false)
+		elseif (mode == "orderqueue") or (mode == "orderqueue_advanced") then
+			postOrders(ftable, instance)
+		end
+	end
+	if ftable and (mode == "objectlogbook") then
+		postLogbook(ftable)
+	end
+	if ftable and (not ship) and card and (mode == "objectloadout") then
+		postLoadout(ftable, instance)
+	end
+	if ftable and (not ship) and card and (mode == "objectcrew") then
+		postCrew(ftable, instance, true)
+	end
+	if ftable and card and (mode == "standingorders") then
+		postStanding(ftable)
+	end
+	postCommon(frame, card)
+end
+
+local function sanitizeFrame(frame)
+	local fixed = 0
+	for _, ftable in ipairs(frame.content) do
+		if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows then
+			fixed = fixed + sanitizeTable(ftable)
+		end
+	end
+	if (fixed > 0) and type(DebugError) == "function" then
+		DebugError("[X4UI] Tabellenpruefung: " .. fixed .. " Stellen repariert")
+	end
+end
+
+local originalHeader = menu.createOrdersMenuHeader
+menu.createOrdersMenuHeader = function (frame, frameborder, instance, ...)
+	if not enabled() then
+		return originalHeader(frame, frameborder, instance, ...)
+	end
+	-- Ruhiges Zeilenbild fuer die Tabellen, die der Reiter bis hierher gebaut hat (der Kopf entsteht in allen
+	-- Reitern nach dem Inhalt). Bewusst hier und nicht durch Umhuellen der Reiter-Funktionen: das Spiel sperrt
+	-- manche Funktionen (z. B. OnlineGetUserItems), sobald Code einer Erweiterung in der Aufrufkette steht.
+	if type(frame) == "table" and frame.content then
+		local okPost, errPost = pcall(postBuild, frame, instance)
+		if not okPost then
+			fail("Reiter " .. tostring(menu.infoMode[instance]), errPost)
+		end
+		pcall(sanitizeFrame, frame)
+		local labels = (menu.infoMode[instance] ~= "objectloadout")    -- Ausruestung: Namen hell lassen
+		local okStyle, errStyle = pcall(restyleTables, frame, 0, labels)
+		if (not okStyle) and type(DebugError) == "function" then
+			DebugError("[X4UI] Zeilenbild: " .. tostring(errStyle))
+		end
+		-- feine Trennlinien (Einstellung "trennlinien")
+		if linesWanted() and (menu.infoMode[instance] ~= "objectlogbook") then     -- Logbuch hat eigene Trenner
+			for _, ftable in ipairs(frame.content) do
+				if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows and (not ftable.x4ui) then
+					local okL, errL = pcall(addSeparators, ftable)
+					if (not okL) and type(DebugError) == "function" then
+						DebugError("[X4UI] Trennlinien: " .. tostring(errL))
+					end
+				end
+			end
+			pcall(sanitizeFrame, frame)
+		end
+	end
+	local before = #frame.content
+	local ok, res = pcall(newHeader, frame, frameborder, instance)
+	if ok then
+		pcall(sanitizeFrame, frame)
+		return res
+	end
+	fail("Kopf", res)
+	-- halb gebaute Kopftabelle entfernen, dann der Kopf des Spiels
+	for i = #frame.content, before + 1, -1 do
+		table.remove(frame.content, i)
+	end
+	return originalHeader(frame, frameborder, instance, ...)
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Auswahl "Neues Standardverhalten" / "Neuer Befehl" (Kontextmenue der Karte) im Stil des Entwurfs:
+-- dunkle ruhige Flaeche, Titel links fett, Kategorien als kleine graue Koepfe, Eintraege flach ohne graue
+-- Knopfflaechen, Faehigkeit als Balkenstriche statt Sterne. Nur Nachbearbeitung, keine Zeilen dazu oder weg.
+-- ------------------------------------------------------------------------------------------------------------
+local function styleNewOrderContext(frame)
+	if type(frame) ~= "table" then
+		return
+	end
+	pcall(function () frame:setBackground("solid", { color = Color["x4ui_kontext_bg"] }) end)
+	for _, ftable in ipairs(frame.content or {}) do
+		if (type(ftable) == "table") and (ftable.type == "table") and ftable.rows then
+			local n = ftable.numcolumns or 1
+			for i, row in ipairs(ftable.rows) do
+				local cell = row[1]
+				if type(cell) == "table" and type(cell.properties) == "table" then
+					local p = cell.properties
+					rawset(row.properties, "borderBelow", false)
+					if cell.type == "text" then
+						local text = rawget(p, "text")
+						if i == 1 then
+							-- Titel
+							rawset(row.properties, "bgColor", Color["x4ui_transparent"])
+							p.cellBGColor = Color["x4ui_transparent"]
+							p.halign = "left"
+							p.x = Helper.standardTextOffsetx + 4
+							p.font = Helper.standardFontBold
+							p.fontsize = NAME_FONTSIZE
+							p.color = Color["x4ui_titel"]
+							p.minRowHeight = 2 * MAP_ROWHEIGHT
+							p.y = math.floor(MAP_ROWHEIGHT / 2)
+						else
+							-- Kategorie
+							if type(text) == "string" then
+								p.text = upper(text)
+							end
+							rawset(row.properties, "bgColor", Color["x4ui_transparent"])
+							rawset(row.properties, "paddingTop", Helper.scaleY(6))
+							p.cellBGColor = Color["x4ui_transparent"]
+							p.halign = "left"
+							p.x = Helper.standardTextOffsetx + 4
+							p.font = Helper.standardFont
+							p.fontsize = SMALL_FONTSIZE - 1
+							p.color = Color["x4ui_leise"]
+						end
+					elseif cell.type == "button" then
+						-- Eintrag: flach, links eingerueckt, Hover wie im Rest des Panels
+						rawset(row.properties, "bgColor", Color["x4ui_transparent"])
+						p.cellBGColor = Color["x4ui_transparent"]
+						p.bgColor = Color["x4ui_transparent"]
+						p.highlightColor = Color["x4ui_hover"]
+						p.borderColor = Color["x4ui_transparent"]
+						local tp = rawget(p, "text")
+						if type(tp) == "table" then
+							tp.x = Helper.standardTextOffsetx + 8
+							if rawget(p, "active") ~= false then
+								tp.color = Color["x4ui_titel"]
+							end
+						end
+						barCell(cell)
+					end
+				end
+			end
+		end
+	end
+end
+
+if type(menu.createNewOrderContext) == "function" then
+	local originalNewOrderContext = menu.createNewOrderContext
+	menu.createNewOrderContext = function (frame, instance, ...)
+		local ret = { originalNewOrderContext(frame, instance, ...) }
+		if enabled() then
+			local ok, err = pcall(styleNewOrderContext, frame)
+			if (not ok) and type(DebugError) == "function" then
+				DebugError("[X4UI] Kontextmenue: " .. tostring(err))
+			end
+		end
+		return unpack(ret)
+	end
+end
+
+-- ------------------------------------------------------------------------------------------------------------
+-- Inhalt "Uebersicht" bei Schiffen: Weiche nach Unterreitern
+-- ------------------------------------------------------------------------------------------------------------
+local FLUG_LABELS = { 8051, 8052, 8053, 2426 }    -- Geschwindigkeiten, Radarreichweite
+
+local S = nil        -- Zustand waehrend menu.setupInfoSubmenuRows
+
+-- Stationen: Abschnitt -> Unterreiter
+local STATION_SECTION_SUB = { general = "uebersicht", other = "uebersicht", konto = "verwaltung", handel = "verwaltung", manager = "manager", lager = "lager", baulager = "lager" }
+-- Kopfzeilen bleiben sichtbar, wo ein Unterreiter mehrere Abschnitte hat
+local STATION_HEAD_VISIBLE = { verwaltung = true, lager = true }
+
+local function stationSection(title)
+	if title == ReadText(1001, 7708) then
+		return "konto"
+	elseif (title == ReadText(1001, 11010)) or (title == ReadText(1001, 11298)) then
+		return "handel"
+	elseif (title == ReadText(20208, 30301)) or (title == ReadText(20208, 30302)) then
+		return "manager"
+	elseif title == ReadText(1001, 1400) then
+		return "lager"
+	elseif title == ReadText(20104, 80101) then
+		return "baulager"
+	end
+	return "other"
+end
+
+local function sectionForTitle(title)
+	if S and (S.mode == "station") then
+		return stationSection(title)
+	end
+	if title == ReadText(1001, 2500) then
+		return "stats"
+	elseif (title == ReadText(1001, 4848)) or (title == ReadText(1001, 4847)) then
+		return "pilot"
+	elseif title == ReadText(1001, 1400) then
+		return "storage"
+	end
+	return "other"
+end
+
+local SECTION_SUBS = {
+	general = { uebersicht = true },
+	stats = { kampf = true, flug = true, pilot = true, laderaum = true },
+	pilot = { pilot = true },
+	storage = { laderaum = true },
+	other = { uebersicht = true },
+}
+
+local function classOf(rowdata)
+	if S.pending then
+		return S.pending
+	end
+	local section = S.section
+	if S.mode == "station" then
+		return STATION_SECTION_SUB[section] or "uebersicht"
+	end
+	if section == "stats" then
+		if rowdata == false then
+			return "pilot"           -- Crewfaehigkeit
+		elseif (type(rowdata) == "string") and string.find(rowdata, "^info_dockedship") then
+			return "laderaum"
+		end
+		return "kampf"
+	elseif section == "pilot" then
+		return "pilot"
+	elseif section == "storage" then
+		return "laderaum"
+	end
+	return "uebersicht"
+end
+
+local function classifyLabel(label)
+	label = stripColon(label)
+	for _, id in ipairs(FLUG_LABELS) do
+		if label == ReadText(1001, id) then
+			return "flug"
+		end
+	end
+	return "kampf"
+end
+
+local function restyled(properties)
+	local p = {}
+	if type(properties) == "table" then
+		for k, v in pairs(properties) do
+			p[k] = v
+		end
+	end
+	p.bgColor = Color["x4ui_transparent"]
+	return p
+end
+
+drawTask = function (ftable, addRow, object)
+	local object64 = ConvertStringTo64Bit(tostring(object))
+	local isplayerowned = GetComponentData(object64, "isplayerowned")
+	if not isplayerowned then
+		return
+	end
+	local ordername, orderdescription, targetname, behaviourname = "", "", "", ""
+	if type(menu.getOrderInfo) == "function" then
+		local ok, _, _, _, n, d, _, _, t, _, _, bn = pcall(menu.getOrderInfo, object64, true)
+		if ok then
+			ordername, orderdescription, targetname, behaviourname = n or "", d or "", t or "", bn or ""
+		end
+	end
+	local box = Color["x4ui_kasten_bg"]
+	local T = Color["x4ui_transparent"]
+	local x = Helper.standardTextOffsetx + 6
+	local function boxrow()
+		local row = addRow(ftable, false, { bgColor = box, borderBelow = false })
+		row.x4ui = true
+		return row
+	end
+	local row = addRow(ftable, false, { bgColor = T, borderBelow = false })
+	row.x4ui = true
+	row[1]:setColSpan(ftable.numcolumns):createText(" ", { fontsize = 1, minRowHeight = 4 })
+
+	row = boxrow()
+	row[1]:setColSpan(ftable.numcolumns):createText(" ", { fontsize = 1, minRowHeight = 6 })
+	row = boxrow()
+	row[1]:setColSpan(ftable.numcolumns):createText(upper(TX(1531)), { fontsize = SMALL_FONTSIZE - 1, color = Color["x4ui_leise"], x = x, y = 0 })
+
+	local task = (ordername ~= "") and ordername or ((behaviourname ~= "") and behaviourname or TX(1532))
+	row = boxrow()
+	local taskcell = row[1]:setColSpan(ftable.numcolumns)
+	taskcell:createText(truncate(task, Helper.standardFontBold, NAME_FONTSIZE, taskcell:getWidth() - Helper.scaleX(2 * x)), {
+		font = Helper.standardFontBold,
+		fontsize = NAME_FONTSIZE,
+		color = Color["x4ui_titel"],
+		x = x,
+		y = 0,
+		mouseOverText = orderdescription,
+	})
+
+	local details = {}
+	if (ordername ~= "") and (behaviourname ~= "") and (behaviourname ~= ordername) then
+		details[#details + 1] = TX(1533, behaviourname)
+	end
+	if targetname and (targetname ~= "") then
+		details[#details + 1] = targetname
+	end
+	if #details > 0 then
+		row = boxrow()
+		local detailcell = row[1]:setColSpan(ftable.numcolumns)
+		local text = joinParts(details)
+		detailcell:createText(truncate(text, Helper.standardFont, SMALL_FONTSIZE, detailcell:getWidth() - Helper.scaleX(2 * x)), { fontsize = SMALL_FONTSIZE, color = Color["x4ui_leise"], x = x, y = 0, mouseOverText = text })
+	end
+	row = boxrow()
+	row[1]:setColSpan(ftable.numcolumns):createText(" ", { fontsize = 1, minRowHeight = 8 })
+	row = addRow(ftable, false, { bgColor = T, borderBelow = false })
+	row.x4ui = true
+	row[1]:setColSpan(ftable.numcolumns):createText(" ", { fontsize = 1, minRowHeight = 8 })
+end
+
+local originalSetup = menu.setupInfoSubmenuRows
+local originalAddInfoRow = menu.addInfoSubmenuRow
+
+if type(originalAddInfoRow) == "function" then
+	menu.addInfoSubmenuRow = function (instance, inputtable, rowgroup, inputrow, inputrowdata, ...)
+		if S and (type(inputrowdata) == "table") and (type(inputrowdata[2]) == "string") then
+			if S.section == "stats" then
+				S.pending = classifyLabel(inputrowdata[2])
+			end
+			inputrowdata[2] = stripColon(inputrowdata[2])
+		end
+		local ret = { pcall(originalAddInfoRow, instance, inputtable, rowgroup, inputrow, inputrowdata, ...) }
+		if S then
+			S.pending = nil
+		end
+		if not ret[1] then
+			error(ret[2], 0)
+		end
+		return unpack(ret, 2, table.maxn(ret))
+	end
+end
+
+local function routedSetup(mode, inputtable, inputobject, instance, ...)
+	local tableAddRow = inputtable.addRow              -- Prototyp-Funktionen (ueber die Metatabelle)
+	local tableAddRowGroup = inputtable.addRowGroup
+	local startindex = #inputtable.rows
+	S = { mode = mode, sub = ((mode == "station") and stationTab[instance] or subTab[instance]) or "uebersicht", section = "general", pending = nil, internal = false, any = false, replaced = false }
+	local state = S
+
+	local headerProxy      -- weiter unten belegt
+	local function lazyGroup(props, parent)
+		local g = { properties = props or {}, subgroups = {}, numrows = 0, firstrow = 0 }
+		local real
+		function g:realize()
+			if not real then
+				state.internal = true
+				local ok, res = pcall(function ()
+					if parent then
+						return parent:realize():addRowGroup(props or {})
+					end
+					return tableAddRowGroup(inputtable, props or {})
+				end)
+				state.internal = false
+				if not ok then
+					error(res, 0)
+				end
+				real = res
+			end
+			return real
+		end
+		function g:addRow(rowdata, properties)
+			if (state.mode == "station") and (properties == Helper.headerRowProperties) then
+				return headerProxy(function ()
+					return g:realize():addRow(false, properties)
+				end)
+			end
+			local class = classOf(rowdata)
+			state.pending = nil
+			if class ~= state.sub then
+				return mutedRow(8)
+			end
+			state.any = true
+			return g:realize():addRow(rowdata, properties)
+		end
+		function g:addEmptyRow(...)
+			if real then
+				return real:addEmptyRow(...)
+			end
+			return mutedRow(8)
+		end
+		function g:addRowGroup(p)
+			return lazyGroup(p, g)
+		end
+		return setmetatable(g, { __index = mutedIndex })
+	end
+
+	-- Kopfzeile erst beim Text entscheiden: Abschnitt merken; bei Stationen (Unterreiter mit mehreren Abschnitten)
+	-- die echte Kopfzeile anlegen, sonst verwerfen (der Unterreiter ersetzt sie)
+	headerProxy = function (makeReal)
+		local row = mutedRow(8)
+		row[1] = setmetatable({ properties = {}, handlers = {}, index = 1, row = row }, { __index = function (t, k)
+			if k == "createText" then
+				return function (self, text, props)
+					state.section = sectionForTitle(text)
+					if (state.mode == "station") and STATION_HEAD_VISIBLE[state.sub] and (classOf(false) == state.sub) then
+						state.internal = true
+						local ok, res = pcall(function ()
+							local real = makeReal()
+							real[1]:setColSpan(8):createText(text, props)
+						end)
+						state.internal = false
+						if not ok then
+							error(res, 0)
+						end
+						state.any = true
+					end
+					return self
+				end
+			end
+			return mutedIndex(t, k)
+		end })
+		return row
+	end
+
+	inputtable.addRow = function (self, rowdata, properties, groupindex)
+		if state.internal then
+			return tableAddRow(self, rowdata, properties, groupindex)
+		end
+		if (not state.replaced) and (rowdata == "info_focus") then
+			state.replaced = true
+			if (state.sub == "uebersicht") and (state.mode ~= "station") then
+				state.internal = true
+				local ok, err = pcall(drawTask, self, tableAddRow, inputobject)
+				state.internal = false
+				if not ok then
+					error(err, 0)
+				end
+			end
+			return mutedRow(self.numcolumns or 8)
+		end
+		if properties == Helper.headerRowProperties then
+			return headerProxy(function ()
+				return tableAddRow(self, false, properties)
+			end)
+		end
+		if groupindex then
+			return tableAddRow(self, rowdata, restyled(properties), groupindex)
+		end
+		local class = classOf(rowdata)
+		state.pending = nil
+		if class ~= state.sub then
+			return mutedRow(self.numcolumns or 8)
+		end
+		state.any = true
+		return tableAddRow(self, rowdata, restyled(properties))
+	end
+	inputtable.addRowGroup = function (self, props, parentgroup)
+		if state.internal then
+			return tableAddRowGroup(self, props, parentgroup)
+		end
+		-- Stationen: Gruppen nie vorab verwerfen (Kontoverwaltung steht in der Gruppe "Allgemein"); die Gruppe entsteht
+		-- erst, wenn eine Zeile darin sichtbar ist
+		if (state.mode ~= "station") and not SECTION_SUBS[state.section][state.sub] then
+			return mutedGroup()
+		end
+		return lazyGroup(props, nil)
+	end
+
+	local ret = { pcall(originalSetup, mode, inputtable, inputobject, instance, ...) }
+	rawset(inputtable, "addRow", nil)
+	rawset(inputtable, "addRowGroup", nil)
+	S = nil
+	if not ret[1] then
+		error(ret[2], 0)
+	end
+
+	if (state.sub ~= "uebersicht") and (not state.any) then
+		local row = tableAddRow(inputtable, false, { bgColor = Color["x4ui_transparent"] })
+		row.x4ui = true
+		row[1]:setColSpan(8):createText(TX(1525), { color = Color["x4ui_leise"], halign = "center", y = Helper.scaleY(6), minRowHeight = 2 * MAP_ROWHEIGHT })
+	end
+	return startindex, unpack(ret, 2, table.maxn(ret))
+end
+
+-- Einhaengen: Uebersicht mit Weiche, alle Reiter mit ruhigem Zeilenbild
+menu.setupInfoSubmenuRows = function (mode, inputtable, inputobject, instance, ...)
+	if (not enabled()) or ((mode ~= "ship") and (mode ~= "station")) or (type(inputtable) ~= "table") then
+		return originalSetup(mode, inputtable, inputobject, instance, ...)
+	end
+	local ret = { pcall(routedSetup, mode, inputtable, inputobject, instance, ...) }
+	if ret[1] then
+		return unpack(ret, 3, table.maxn(ret))
+	end
+	S = nil
+	fail("Uebersicht", ret[2])
+	-- Die Tabelle ist jetzt nur teilweise gefuellt; beim naechsten Auffrischen zeichnet das Spiel sein normales Panel.
+end
+
+-- Rueckmeldung beim ersten Oeffnen der Karte
+local reported = false
+if type(menu.onShowMenu) == "function" then
+	local originalShow = menu.onShowMenu
+	menu.onShowMenu = function (...)
+		if not reported then
+			reported = true
+			pcall(report, "info_ok")
+		end
+		return originalShow(...)      -- Endaufruf: kein Mod-Code in der Aufrufkette (gesperrte Funktionen)
+	end
+end
+
+-- Fuer andere Teile des Mods (Spielerinfo): Sterne im Text als Balkenstriche
+if type(X4UI) == "table" then
+	X4UI.barText = barText
+end

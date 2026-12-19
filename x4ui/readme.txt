@@ -51,3 +51,5 @@ Errors
 If a redesigned menu fails, the game's own menu is shown and a message is written
 to the logbook. Please send the debug log (start the game with -debug all -logfile
 debuglog.txt) to the author.
+
+Fleet status classification (development branch): the ship information panel now recognises additional common order families, including hold/wait, defend/intercept/bombard, repeat orders, loading/unloading, automine/local/sector mining, and travel/docking aliases. Unknown non-string values are handled safely. These indicators require in-game verification against X4 9.00 order icon IDs.
