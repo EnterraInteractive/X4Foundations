@@ -123,18 +123,31 @@ local STATUS = {
 	{ key = "bau",     patterns = { "build", "deploy", "equip", "repair", "transferworkers" } },
 	{ key = "flug",    patterns = { "move", "travel", "flyto", "explore", "visit", "follow", "undock", "dock", "search", "rescue", "taxi", "planet", "recon", "assist" } },
 }
-local function statusFor(rawicon)
-	if (rawicon == nil) or (rawicon == "") then
+local function statusFor(rawicon, ordername, orderdescription, behaviourrawicon, behaviourname)
+	-- Icon identifiers are preferred; visible order and behaviour names fill gaps where the game has no icon.
+	local sources = {
+		tostring(rawicon or ""),
+		tostring(behaviourrawicon or ""),
+		string.lower(tostring(ordername or "")),
+		string.lower(tostring(behaviourname or "")),
+		string.lower(tostring(orderdescription or "")),
+	}
+	local hasSource = false
+	for i, value in ipairs(sources) do
+		sources[i] = string.lower(value)
+		if sources[i] ~= "" then
+			hasSource = true
+		end
+	end
+	if not hasSource then
 		return "idle"
 	end
-	if type(rawicon) ~= "string" then
-		return "aktiv"
-	end
-	local normalized = string.lower(rawicon)
 	for _, entry in ipairs(STATUS) do
 		for _, pattern in ipairs(entry.patterns) do
-			if string.find(normalized, pattern, 1, true) then
-				return entry.key
+			for _, value in ipairs(sources) do
+				if (value ~= "") and string.find(value, pattern, 1, true) then
+					return entry.key
+				end
 			end
 		end
 	end
@@ -1817,11 +1830,11 @@ local function postCrew(ftable, instance, station)
 				namecell.properties.minRowHeight = 2 * MAP_ROWHEIGHT + 6
 				namecell.properties.y = 3
 				namecell:setColSpan(6 - namecell.index)
-				local rawicon = ""
+				local rawicon, ordername, orderdescription, behaviourname = "", "", "", ""
 				if type(menu.getOrderInfo) == "function" then
-					local okOrder, _, r = pcall(menu.getOrderInfo, entry.id)
+					local okOrder, _, r, _, _, _, n, d, _, _, _, _, bn = pcall(menu.getOrderInfo, entry.id, true)
 					if okOrder then
-						rawicon = r or ""
+						rawicon, ordername, orderdescription, behaviourname = r or "", n or "", d or "", bn or ""
 					end
 				end
 				local tmp = ftable:addRow(false, {})
@@ -1830,7 +1843,7 @@ local function postCrew(ftable, instance, station)
 				local cw = row[6]:getWidth()
 				local rowheight = Helper.scaleY(2 * MAP_ROWHEIGHT + 6)
 				local ch = math.floor(math.min(rowheight * 0.45, (cw - Helper.scaleX(6)) / CHIP_ASPECT))
-				chip:createIcon(MARKE(statusFor(rawicon)), { scaling = false, width = ch * CHIP_ASPECT, height = ch, x = math.floor((cw - ch * CHIP_ASPECT) / 2), y = 0, color = Color["x4ui_weiss"] })
+				chip:createIcon(MARKE(statusFor(rawicon, ordername, orderdescription, nil, behaviourname)), { scaling = false, width = ch * CHIP_ASPECT, height = ch, x = math.floor((cw - ch * CHIP_ASPECT) / 2), y = 0, color = Color["x4ui_weiss"] })
 				swapCells(row, 6, tmp, 6)
 				temps = true
 				row.x4uiNoLabel = true
