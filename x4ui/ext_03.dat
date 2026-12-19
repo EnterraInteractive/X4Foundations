@@ -1843,7 +1843,7 @@ local function postCrew(ftable, instance, station)
 				local cw = row[6]:getWidth()
 				local rowheight = Helper.scaleY(2 * MAP_ROWHEIGHT + 6)
 				local ch = math.floor(math.min(rowheight * 0.45, (cw - Helper.scaleX(6)) / CHIP_ASPECT))
-				chip:createIcon(MARKE(statusFor(rawicon, ordername, orderdescription, nil, behaviourname)), { scaling = false, width = ch * CHIP_ASPECT, height = ch, x = math.floor((cw - ch * CHIP_ASPECT) / 2), y = 0, color = Color["x4ui_weiss"] })
+				chip:createIcon(MARKE(statusFor(rawicon, ordername, orderdescription, nil, behaviourname)), { scaling = false, width = ch * CHIP_ASPECT, height = ch, x = math.floor((cw - ch * CHIP_ASPECT) / 2), y = 0, color = Color["x4ui_weiss"], mouseOverText = joinParts({ ordername, orderdescription, behaviourname }) })
 				swapCells(row, 6, tmp, 6)
 				temps = true
 				row.x4uiNoLabel = true
