@@ -986,6 +986,11 @@ local function newPropertyRow(state, instance, ftable, rowgroup, component, iter
 		line1 = actualname
 		sub[#sub + 1] = shiptypename
 		sub[#sub + 1] = sizeText(classid)
+		-- Put the current command directly in the row so fleet orders can be scanned
+		-- from Property Owned without opening each ship's information panel.
+		if isplayerowned and ordername and (ordername ~= "") then
+			sub[#sub + 1] = ordername
+		end
 	end
 	if displaylocation then
 		sub[#sub + 1] = locationtext
