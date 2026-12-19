@@ -1,0 +1,34 @@
+name: Validate X4 UI catalogs
+
+on:
+  pull_request:
+    paths:
+      - "x4ui/ext_*.cat"
+      - "x4ui/ext_*.dat"
+      - "tools/validate_x4ui_catalogs.py"
+      - ".github/workflows/validate-x4ui-catalogs.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "x4ui/ext_*.cat"
+      - "x4ui/ext_*.dat"
+      - "tools/validate_x4ui_catalogs.py"
+      - ".github/workflows/validate-x4ui-catalogs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Check CAT/DAT integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate X4 UI catalogs
+        run: python tools/validate_x4ui_catalogs.py x4ui
