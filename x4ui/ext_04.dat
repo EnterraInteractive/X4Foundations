@@ -1602,7 +1602,7 @@ local function selectionOrderSummary(group)
 		entries[#entries + 1] = (count > 1) and (tostring(count) .. " x " .. name) or name
 	end
 	table.sort(entries)
-	return table.concat(entries, "\\n")
+	return table.concat(entries, "\n")
 end
 
 local function relationColor(key)
