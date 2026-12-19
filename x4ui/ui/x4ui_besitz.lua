@@ -121,17 +121,35 @@ local STATUS = {
 	{ key = "flug",    patterns = { "move", "travel", "flyto", "explore", "visit", "follow", "undock", "dockat", "dock", "search", "rescue", "taxi", "planet", "recon", "assist" } },
 }
 
-local function statusFor(rawicon)
-	-- Order icon identifiers are supplied by the game. Normalize them before matching so
-	-- capitalization or a missing icon cannot silently produce the wrong status chip.
-	rawicon = string.lower(tostring(rawicon or ""))
-	if rawicon == "" then
+local function statusFor(rawicon, ordername, orderdescription, behaviourrawicon, behaviourname)
+	-- Prefer the game's stable icon identifiers, then use the visible order/behaviour
+	-- labels as a fallback. This keeps status chips useful when an order has no icon.
+	local sources = {
+		tostring(rawicon or ""),
+		tostring(behaviourrawicon or ""),
+		string.lower(tostring(ordername or "")),
+		string.lower(tostring(behaviourname or "")),
+		string.lower(tostring(orderdescription or "")),
+	}
+	for i, value in ipairs(sources) do
+		sources[i] = string.lower(value)
+	end
+	local hasSource = false
+	for _, value in ipairs(sources) do
+		if value ~= "" then
+			hasSource = true
+			break
+		end
+	end
+	if not hasSource then
 		return "idle"
 	end
 	for _, entry in ipairs(STATUS) do
 		for _, pattern in ipairs(entry.patterns) do
-			if string.find(rawicon, pattern, 1, true) then
-				return entry.key
+			for _, value in ipairs(sources) do
+				if (value ~= "") and string.find(value, pattern, 1, true) then
+					return entry.key
+				end
 			end
 		end
 	end
@@ -913,7 +931,7 @@ local function newPropertyRow(state, instance, ftable, rowgroup, component, iter
 	end
 	local displaylocation = location and not (commanderlocation and IsSameComponent(location, commanderlocation))
 	local _, rawicon, _, ordername, orderdescription, _, ordermouseover, _, _, behaviourrawicon, behaviourname = menu.getOrderInfo(convertedComponent)
-	local status = statusFor(rawicon)
+	local status = statusFor(rawicon, ordername, orderdescription, behaviourrawicon, behaviourname)
 
 	-- Stufe 19a: feine Linie zwischen zwei Objektzeilen (Einstellung "besitzlinien"). Die Linie wird beim Aufbau
 	-- eingefuegt, damit alle Zeilennummern (Auswahl, Rahmen, oberste Zeile) von Anfang an zur Tabelle passen.
