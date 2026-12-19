@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("x4ui")
-ENTRY = re.compile(r"^(.+?)\\s+(\\d+)\\s+\\d+\\s+([0-9a-fA-F]{32})$")
+ENTRY = re.compile(r"^(.+?)\s+(\d+)\s+\d+\s+([0-9a-fA-F]{32})$")
 
 
 def fail(message: str) -> None:
