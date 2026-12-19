@@ -40,6 +40,13 @@ Exo 2, Copyright 2013 The Exo 2 Project Authors, SIL Open Font License 1.1 (see 
 Requirements
 Game version 9.00.
 
+
+Fleet list improvements in the development branch
+------------------------------------------------
+- Owned ship rows show the current order alongside ship type, size and location.
+- Status badges use order and behaviour identifiers, with visible order text as a fallback when an icon is unavailable.
+- Combat-readiness bars warn when shields are low, in addition to the existing hull warnings.
+
 Errors
 If a redesigned menu fails, the game's own menu is shown and a message is written
 to the logbook. Please send the debug log (start the game with -debug all -logfile
