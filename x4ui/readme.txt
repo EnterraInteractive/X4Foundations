@@ -1,0 +1,46 @@
+﻿MUIO - modernised user interface overhaul (X4: Foundations)
+===========================================================
+
+A new, calm look for the menus of X4: Foundations - dark panels, fine lines, own
+line icons, the Exo 2 font and an adjustable font size.
+
+Redesigned menus
+- Map: side bars, layers and search, object list, missions, build plots,
+  Property Owned (two-line rows with shield/hull and status badges)
+- Context menu (right-click) with four configurable quick buttons
+- Info panel with text tabs and sub-tabs
+- Player information (empire, logbook, messages, transactions, statistics)
+- Encyclopedia in three columns
+- Shipyard and equipment, station building
+- Logical Station Overview, station transaction log
+- Diplomacy (faction list and details without tabs)
+- Ship and dock interactions (compact panel in the cockpit)
+- Research
+- Options
+
+Settings
+Options > Settings > MUIO. Every part can be switched off on its own; it
+then looks like in the original game. Changes take effect the next time a menu is
+opened.
+
+Installation
+1. Subscribe on the Steam Workshop - or copy the folder "x4ui" into
+   "X4 Foundations/extensions/".
+2. In the game: Options > Settings > "Protected UI mode" must be OFF
+   (the mod changes the game's Lua menus).
+3. Start or load a game.
+
+Languages
+English and German. Texts that come from the game itself appear in the game's
+language; the mod's own texts are English for all languages other than German.
+
+Font
+Exo 2, Copyright 2013 The Exo 2 Project Authors, SIL Open Font License 1.1 (see x4ui/lizenz/Exo2_OFL.txt).
+
+Requirements
+Game version 9.00.
+
+Errors
+If a redesigned menu fails, the game's own menu is shown and a message is written
+to the logbook. Please send the debug log (start the game with -debug all -logfile
+debuglog.txt) to the author.
