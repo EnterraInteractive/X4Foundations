@@ -1076,7 +1076,9 @@ local function newPropertyRow(state, instance, ftable, rowgroup, component, iter
 	local function hullvalue()
 		return IsComponentOperational(object64) and (GetComponentData(object64, "hullpercent") or 0) or 0
 	end
+	local shield = shieldvalue()
 	local hull = hullvalue()
+	local shieldcolor = (shield < 25) and Color["x4ui_balken_gefahr"] or ((shield < 60) and Color["x4ui_balken_achtung"] or Color["x4ui_balken_schild"])
 	local hullcolor = (hull < 35) and Color["x4ui_balken_gefahr"] or ((hull < 70) and Color["x4ui_balken_achtung"] or Color["x4ui_balken_huelle"])
 	local barheight = math.max(Helper.scaleY(6), math.floor(rowheight * 0.18))
 	local bary = math.floor((rowheight - barheight) / 2)
@@ -1084,7 +1086,7 @@ local function newPropertyRow(state, instance, ftable, rowgroup, component, iter
 		local sh = shieldvalue()
 		return ((sh > 0) and (ReadText(1001, 2) .. ReadText(1001, 120) .. " " .. sh .. "%\n") or "") .. ReadText(1001, 1) .. ReadText(1001, 120) .. " " .. hullvalue() .. "%"
 	end
-	for i, entry in ipairs({ { value = shieldvalue, color = Color["x4ui_balken_schild"] }, { value = hullvalue, color = hullcolor } }) do
+	for i, entry in ipairs({ { value = shieldvalue, color = shieldcolor }, { value = hullvalue, color = hullcolor } }) do
 		local cell = row[barcol + i - 1]
 		local width = math.floor(cell:getWidth() - Helper.scaleX(8))
 		cell:createStatusBar({
