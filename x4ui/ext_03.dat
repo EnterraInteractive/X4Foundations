@@ -117,7 +117,7 @@ local STATUS = {
 	-- Keep this classification aligned with Property Owned and the ship interaction panel.
 	-- Specific patterns are used instead of broad words such as "move" or "transfer".
 	{ key = "wartet",  patterns = { "wait", "syncpoint", "queue", "holdposition", "holdfire", "hold" } },
-	{ key = "kampf",   patterns = { "attack", "protect", "escort", "police", "patrol", "intercept", "bombard", "defend", "guard", "sector", "plunder", "board", "flee", "tacticalorder", "lasertower", "deploystaticdefence" } },
+	{ key = "kampf",   patterns = { "attack", "protect", "escort", "police", "patrol", "intercept", "bombard", "defend", "defendarea", "defendposition", "sectordefence", "sectordefense", "intersectordefence", "guard", "plunder", "board", "flee", "tacticalorder", "lasertower", "deploystaticdefence" } },
 	{ key = "handel",  patterns = { "trade", "buy", "sell", "middleman", "distribut", "disitribut", "supply", "repeatorders", "load", "unload", "depositinventory" } },
 	{ key = "bergbau", patterns = { "mining", "automine", "localmining", "sectormining", "mine", "collect", "salvage", "prospect", "recycle" } },
 	{ key = "bau",     patterns = { "build", "deploy", "equip", "repair", "transferworkers" } },
