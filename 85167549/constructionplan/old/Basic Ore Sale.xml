@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1778564648" name="Basic Ore Sale" description="">
+    <entry index="1" macro="storage_tel_l_container_01_macro">
+      <offset>
+        <position x="155.562" y="-400" z="415.955"/>
+        <rotation yaw="90"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="dockarea_arg_m_02_tradestation_01_macro" connection="connectionsnap004">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="155.562" z="1215.955"/>
+        <rotation yaw="-179.99989"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="2" connection="connectionsnap003"/>
+      <offset>
+        <position x="155.563" z="1615.955"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap005"/>
+      <offset>
+        <position x="155.562" y="-400" z="-384.045"/>
+        <rotation yaw="89.99993"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap005"/>
+      <offset>
+        <position x="155.564" y="-400" z="-1184.045"/>
+        <rotation yaw="89.99988"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="5" connection="connectionsnap005"/>
+      <offset>
+        <position x="155.565" z="-1584.045"/>
+        <rotation yaw="-90.00014"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap006">
+      <predecessor index="4" connection="connectionsnap003"/>
+      <offset>
+        <position x="-644.438" y="-400" z="-384.046"/>
+        <rotation yaw="89.99995"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap005"/>
+      <offset>
+        <position x="-644.436" y="-400" z="-1184.046"/>
+        <rotation yaw="89.99989"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="7" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1044.438" z="-384.046"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="storage_tel_l_solid_01_macro" connection="connectionsnap005">
+      <predecessor index="7" connection="connectionsnap001"/>
+      <offset>
+        <position x="-644.438" y="-400" z="415.954"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap003">
+      <predecessor index="4" connection="connectionsnap006"/>
+      <offset>
+        <position x="955.562" y="-400" z="-384.044"/>
+        <rotation yaw="89.99993"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="11" connection="connectionsnap005"/>
+      <offset>
+        <position x="955.564" y="-400" z="-1184.044"/>
+        <rotation yaw="89.99988"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="storage_tel_l_solid_01_macro" connection="connectionsnap005">
+      <predecessor index="11" connection="connectionsnap001"/>
+      <offset>
+        <position x="955.562" y="-400" z="415.956"/>
+        <rotation yaw="89.99995"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="11" connection="connectionsnap006"/>
+      <offset>
+        <position x="1355.563" z="-384.044"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

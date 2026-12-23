@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="99E7F0A6-AA7C-4D52-880D-357D9EE437B8_1790142447" name="Leadfeathers HQ Step 2" description="">
+    <entry index="1" macro="landmarks_player_hq_01_research_macro" fixed="1"/>
+    <entry index="2" macro="dockarea_arg_m_station_01_lowtech_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-276.711" z="4903.252"/>
+        <rotation yaw="-3.2296"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position z="-4910.993"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_m_container_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position y="-800" z="-4910.993"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="1" connection="connectionsnap003"/>
+      <offset>
+        <position x="4052.288" z="2774.249"/>
+        <rotation yaw="-34.39446"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="5" connection="connectionsnap001"/>
+      <offset>
+        <position x="3261.445" z="3929.484"/>
+        <rotation yaw="-124.39445" pitch="30.00001"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="5" connection="connectionsnap002"/>
+      <offset>
+        <position x="4843.13" z="1619.013"/>
+        <rotation yaw="-124.39445" pitch="30"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="5" connection="connectionsnap004"/>
+      <offset>
+        <position x="4382.355" z="3000.203"/>
+        <rotation yaw="-34.39445"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="8" connection="connectionsnap001"/>
+      <offset>
+        <position x="3591.513" z="4155.439"/>
+        <rotation yaw="-124.39443" pitch="30.00001"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="8" connection="connectionsnap002"/>
+      <offset>
+        <position x="5173.197" z="1844.968"/>
+        <rotation yaw="-124.39445" pitch="30"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

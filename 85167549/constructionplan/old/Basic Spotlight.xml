@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777846897" name="Basic Spotlight" description="">
+    <entry index="1" macro="radar_arg_dish_01_macro">
+      <offset>
+        <position x="30.741" z="-1256.775"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="dockarea_arg_m_station_01_lowtech_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="con_snap_02"/>
+      <offset>
+        <position x="30.741" z="-856.775"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

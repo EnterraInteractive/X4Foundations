@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1765751978" name="Trade Station Terran" description="">
+    <patches>
+      <patch extension="ego_dlc_terran" version="900" name="Cradle of Humanity"/>
+    </patches>
+    <entry index="1" macro="dockarea_ter_m_station_01_hightech_macro">
+      <offset>
+        <position x="562.858" y="2361.684" z="-0.0002441"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="struct_ter_base_03_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-837.142" y="2361.685"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="struct_ter_base_03_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap003"/>
+      <offset>
+        <position x="562.857" y="2361.684" z="-1400"/>
+        <rotation yaw="-179.99989"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="struct_ter_base_03_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap005"/>
+      <offset>
+        <position x="1962.858" y="2361.684" z="-0.0005362"/>
+        <rotation yaw="90.00004"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="struct_ter_base_03_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap007"/>
+      <offset>
+        <position x="562.859" y="2361.685" z="1400"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="storage_ter_l_container_01_macro" connection="connectionsnap06">
+      <predecessor index="4" connection="connectionsnap03"/>
+      <offset>
+        <position x="2362.859" y="1961.684" z="599.999"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="storage_ter_l_container_01_macro" connection="connectionsnap05">
+      <predecessor index="4" connection="connectionsnap04"/>
+      <offset>
+        <position x="2362.857" y="1961.683" z="-600.002"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="storage_ter_l_container_01_macro" connection="connectionsnap05">
+      <predecessor index="2" connection="connectionsnap03"/>
+      <offset>
+        <position x="-1237.143" y="1961.685" z="-600"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="storage_ter_l_container_01_macro" connection="connectionsnap06">
+      <predecessor index="2" connection="connectionsnap04"/>
+      <offset>
+        <position x="-1237.142" y="1961.685" z="600"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="storage_ter_l_liquid_01_macro" connection="connectionsnap04">
+      <predecessor index="3" connection="connectionsnap04"/>
+      <offset>
+        <position x="-37.143" y="1961.684" z="-1800"/>
+        <rotation yaw="-89.99994"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="storage_ter_l_solid_01_macro" connection="connectionsnap03">
+      <predecessor index="3" connection="connectionsnap03"/>
+      <offset>
+        <position x="1162.857" y="1961.684" z="-1800.001"/>
+        <rotation yaw="-89.99992"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="storage_ter_l_container_01_macro" connection="connectionsnap03">
+      <predecessor index="4" connection="connectionsnap001"/>
+      <offset>
+        <position x="3162.857" y="1961.684" z="-0.001791"/>
+        <rotation yaw="-89.99994"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="storage_ter_l_container_01_macro" connection="connectionsnap04">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="-2037.143" y="1961.685" z="0.0002729"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="storage_ter_l_liquid_01_macro" connection="connectionsnap04">
+      <predecessor index="5" connection="connectionsnap03"/>
+      <offset>
+        <position x="-37.141" y="1961.685" z="1800"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="storage_ter_l_solid_01_macro" connection="connectionsnap03">
+      <predecessor index="5" connection="connectionsnap04"/>
+      <offset>
+        <position x="1162.859" y="1961.685" z="1799.999"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="pier_ter_tradestation_01_macro" connection="connectionsnap006">
+      <predecessor index="1" connection="connectionsnap010"/>
+      <offset>
+        <position x="562.858" y="1961.684" z="-0.0002616"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="hab_arg_s_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap009"/>
+      <offset>
+        <position x="562.858" y="2961.684" z="-0.0002091"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="pier_ter_harbor_04_macro" connection="connectionsnap008">
+      <predecessor index="17" connection="connectionsnap002"/>
+      <offset>
+        <position x="562.858" y="3361.684" z="-0.0001742"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

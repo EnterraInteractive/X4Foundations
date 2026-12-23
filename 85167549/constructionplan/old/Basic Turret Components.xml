@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1778425997" name="Basic Turret Components" description="">
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-1448.322" z="408.481"/>
+        <rotation yaw="-0.000122943"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1648.322" z="408.481"/>
+        <rotation yaw="-0.000136604"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_container_01_macro">
+      <offset>
+        <position x="-848.322" y="-400" z="408.483"/>
+        <rotation yaw="-0.000215151"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap004"/>
+      <offset>
+        <position x="-848.322" y="800" z="408.483"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="struct_arg_cross_01_macro" connection="connectionsnap002">
+      <predecessor index="3" connection="connectionsnap006"/>
+      <offset>
+        <position x="-848.324" z="1008.483"/>
+        <rotation yaw="-0.000223802"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap003"/>
+      <offset>
+        <position x="-848.32" z="-191.517"/>
+        <rotation yaw="-0.0002065"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="prod_gen_scanningarrays_macro" connection="connectionsnap001">
+      <predecessor index="5" connection="connectionsnap006"/>
+      <offset>
+        <position x="-648.324" y="400" z="1408.483"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_gen_microchips_macro" connection="connectionsnap001">
+      <predecessor index="6" connection="connectionsnap006"/>
+      <offset>
+        <position x="-648.32" y="200" z="-791.516"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="-48.322" y="-400" z="408.487"/>
+        <rotation yaw="-0.000276623"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap004"/>
+      <offset>
+        <position x="-48.322" y="800" z="408.487"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="struct_arg_cross_01_macro" connection="connectionsnap002">
+      <predecessor index="9" connection="connectionsnap006"/>
+      <offset>
+        <position x="-48.325" z="1008.487"/>
+        <rotation yaw="-0.000285274"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap003"/>
+      <offset>
+        <position x="-48.319" z="-191.513"/>
+        <rotation yaw="-0.000267971"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="prod_gen_scanningarrays_macro" connection="connectionsnap001">
+      <predecessor index="11" connection="connectionsnap006"/>
+      <offset>
+        <position x="151.674" y="400" z="1408.487"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="prod_gen_microchips_macro" connection="connectionsnap001">
+      <predecessor index="12" connection="connectionsnap006"/>
+      <offset>
+        <position x="151.681" y="200" z="-791.512"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap005"/>
+      <offset>
+        <position x="751.678" y="-400" z="408.491"/>
+        <rotation yaw="-0.000338094"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="15" connection="connectionsnap004"/>
+      <offset>
+        <position x="751.678" y="800" z="408.491"/>
+        <rotation yaw="-0.000148216"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="struct_arg_cross_01_macro" connection="connectionsnap002">
+      <predecessor index="15" connection="connectionsnap006"/>
+      <offset>
+        <position x="751.674" z="1008.491"/>
+        <rotation yaw="-0.000346746"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="15" connection="connectionsnap003"/>
+      <offset>
+        <position x="751.681" z="-191.509"/>
+        <rotation yaw="-0.000329443"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="prod_gen_scanningarrays_macro" connection="connectionsnap001">
+      <predecessor index="17" connection="connectionsnap006"/>
+      <offset>
+        <position x="951.673" y="400" z="1408.491"/>
+        <rotation yaw="-0.00012818"/>
+      </offset>
+    </entry>
+    <entry index="20" macro="prod_gen_microchips_macro" connection="connectionsnap001">
+      <predecessor index="18" connection="connectionsnap006"/>
+      <offset>
+        <position x="951.683" y="200" z="-791.508"/>
+        <rotation yaw="-0.000145028"/>
+      </offset>
+    </entry>
+    <entry index="21" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="15" connection="connectionsnap005"/>
+      <offset>
+        <position x="1151.678" z="408.493"/>
+        <rotation yaw="179.99962"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777330654" name="Basic Metal" description="">
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-826.107" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1026.107" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="-226.107" y="-400" z="67.939"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="573.893" y="-400" z="67.941"/>
+        <rotation yaw="-0.000153679"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap004"/>
+      <offset>
+        <position x="-426.107" y="600" z="667.939"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap004"/>
+      <offset>
+        <position x="373.892" y="600" z="667.941"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap005"/>
+      <offset>
+        <position x="1373.893" y="-400" z="67.943"/>
+        <rotation yaw="-0.000215151"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap004"/>
+      <offset>
+        <position x="1173.891" y="600" z="667.943"/>
+        <rotation yaw="-0.000134555"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

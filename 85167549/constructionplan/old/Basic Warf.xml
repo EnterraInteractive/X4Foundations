@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1768179158" name="Basic Warf" description="">
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-177.132" z="817.426"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_03_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap004"/>
+      <offset>
+        <position x="-177.132" z="1217.427"/>
+        <rotation yaw="89.99995"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="1" connection="connectionsnap003"/>
+      <offset>
+        <position x="-177.132" y="-400" z="217.426"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="buildmodule_gen_ships_m_dockarea_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="622.868" y="200" z="817.427"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="hab_arg_l_01_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap003"/>
+      <offset>
+        <position x="-177.132" y="1000" z="1217.426"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="622.868" y="-400" z="217.427"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="6" connection="connectionsnap005"/>
+      <offset>
+        <position x="1422.868" y="-400" z="217.429"/>
+        <rotation yaw="-0.000141613"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="51D4ACB3-7B70-48CB-9A05-CDF2F3BB33C4_1751652379" name="Shipyard" description="">
+    <patches>
+      <patch extension="ego_dlc_pirate" version="760" name="Tides of Avarice"/>
+      <patch extension="ego_dlc_terran" version="760" name="Cradle of Humanity"/>
+    </patches>
+    <entry index="1" macro="pier_ter_tradestation_01_macro">
+      <offset>
+        <position x="-623.804" y="2700.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="struct_arg_vertical_01_macro">
+      <offset>
+        <position x="-623.804" y="1100.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="struct_ter_cross_01_macro" connection="connectionsnap006">
+      <predecessor index="2" connection="connectionsnap002"/>
+      <offset>
+        <position x="-623.804" y="700.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="struct_arg_vertical_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="-623.804" y="300.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="struct_arg_vertical_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap002"/>
+      <offset>
+        <position x="-623.804" y="-99.711" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="struct_ter_cross_01_macro" connection="connectionsnap006">
+      <predecessor index="5" connection="connectionsnap002"/>
+      <offset>
+        <position x="-623.804" y="-499.711" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="buildmodule_gen_ships_xl_macro" connection="connectionsnap001">
+      <predecessor index="6" connection="connectionsnap003"/>
+      <offset>
+        <position x="-2823.804" y="-499.711" z="-77.284"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="6" connection="connectionsnap004"/>
+      <offset>
+        <position x="176.196" y="-899.711" z="-77.282"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="8" connection="connectionsnap005"/>
+      <offset>
+        <position x="976.196" y="-899.711" z="-77.281"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="hab_pir_l_01_macro" connection="connectionsnap001">
+      <predecessor index="8" connection="connectionsnap004"/>
+      <offset>
+        <position x="176.196" y="500.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="hab_ter_l_01_macro">
+      <offset>
+        <position x="576.196" y="700.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="hab_pir_m_01_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap004"/>
+      <offset>
+        <position x="976.196" y="300.289" z="-77.282"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="dockarea_ter_m_station_01_hightech_macro" connection="connectionsnap010">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="-623.804" y="1500.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="buildmodule_gen_ships_l_macro" connection="connectionsnap001">
+      <predecessor index="13" connection="connectionsnap007"/>
+      <offset>
+        <position x="776.196" y="1500.289" z="-77.285"/>
+        <rotation yaw="-179.99989"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="struct_arg_vertical_01_macro" connection="connectionsnap002">
+      <predecessor index="13" connection="connectionsnap009"/>
+      <offset>
+        <position x="-623.804" y="1900.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="struct_arg_vertical_01_macro" connection="connectionsnap002">
+      <predecessor index="15" connection="connectionsnap001"/>
+      <offset>
+        <position x="-623.804" y="2300.289" z="-77.283"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="buildmodule_gen_ships_m_dockarea_01_macro" connection="connectionsnap003">
+      <predecessor index="13" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1623.804" y="1500.289" z="-77.283"/>
+        <rotation yaw="-89.99992"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="welfare_gen_gamblinghall_01_macro" connection="connectionsnap002">
+      <predecessor index="13" connection="connectionsnap001"/>
+      <offset>
+        <position x="-623.804" y="1500.289" z="922.717"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="struct_gen_observationdeck_01_macro" connection="con_snap_01">
+      <predecessor index="18" connection="connectionsnap001"/>
+      <offset>
+        <position x="-623.804" y="1500.289" z="1322.717"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

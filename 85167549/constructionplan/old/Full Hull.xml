@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1778011172" name="Full Hull" description="">
+    <patches>
+      <patch extension="ego_dlc_pirate" version="900" name="Tides of Avarice"/>
+    </patches>
+    <entry index="1" macro="pier_arg_harbor_03_macro">
+      <offset>
+        <position x="698.558" y="-931.669" z="2187.808"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap004">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="698.558" y="-931.669" z="1787.808"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_solid_01_macro" connection="connectionsnap005">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="98.558" y="-1331.669" z="1787.808"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="3" connection="connectionsnap003"/>
+      <offset>
+        <position x="98.558" y="-931.669" z="1187.808"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap004"/>
+      <offset>
+        <position x="98.558" y="-931.669" z="787.808"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="5" connection="connectionsnap002"/>
+      <offset>
+        <position x="98.558" y="-931.669" z="387.808"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="6" connection="connectionsnap002"/>
+      <offset>
+        <position x="98.556" y="-931.669" z="-12.192"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap002"/>
+      <offset>
+        <position x="98.555" y="-931.669" z="-412.192"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="8" connection="connectionsnap002"/>
+      <offset>
+        <position x="98.555" y="-931.669" z="-812.193"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap006"/>
+      <offset>
+        <position x="298.554" y="-331.669" z="-1412.193"/>
+        <rotation yaw="-179.99976"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="7" connection="connectionsnap006"/>
+      <offset>
+        <position x="298.556" y="-531.669" z="187.808"/>
+        <rotation yaw="-179.99976"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="prod_gen_hullparts_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap006"/>
+      <offset>
+        <position x="295.794" y="-531.669" z="1535.799"/>
+        <rotation yaw="29.54389"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap005">
+      <predecessor index="3" connection="connectionsnap001"/>
+      <offset>
+        <position x="-701.442" y="-1331.669" z="1787.809"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="13" connection="connectionsnap003"/>
+      <offset>
+        <position x="-701.443" y="-931.669" z="1187.809"/>
+        <rotation yaw="90.00009"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="14" connection="connectionsnap004"/>
+      <offset>
+        <position x="-701.443" y="-931.669" z="787.809"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="15" connection="connectionsnap002"/>
+      <offset>
+        <position x="-701.444" y="-931.669" z="387.809"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="16" connection="connectionsnap002"/>
+      <offset>
+        <position x="-701.446" y="-931.669" z="-12.192"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="17" connection="connectionsnap002"/>
+      <offset>
+        <position x="-701.447" y="-931.669" z="-412.192"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="18" connection="connectionsnap002"/>
+      <offset>
+        <position x="-701.448" y="-931.669" z="-812.192"/>
+      </offset>
+    </entry>
+    <entry index="20" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="19" connection="connectionsnap006"/>
+      <offset>
+        <position x="-501.45" y="-331.669" z="-1412.192"/>
+        <rotation yaw="-179.99976"/>
+      </offset>
+    </entry>
+    <entry index="21" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="17" connection="connectionsnap006"/>
+      <offset>
+        <position x="-501.446" y="-531.669" z="187.808"/>
+        <rotation yaw="-179.99976"/>
+      </offset>
+    </entry>
+    <entry index="22" macro="prod_gen_hullparts_macro" connection="connectionsnap001">
+      <predecessor index="14" connection="connectionsnap006"/>
+      <offset>
+        <position x="-504.207" y="-531.669" z="1535.8"/>
+        <rotation yaw="29.54395"/>
+      </offset>
+    </entry>
+    <entry index="23" macro="storage_tel_l_container_01_macro" connection="connectionsnap005">
+      <predecessor index="13" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1501.442" y="-1331.669" z="1787.81"/>
+        <rotation yaw="0.000146849"/>
+      </offset>
+    </entry>
+    <entry index="24" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="23" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1501.443" y="-931.669" z="1187.81"/>
+        <rotation yaw="90.00014"/>
+      </offset>
+    </entry>
+    <entry index="25" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="24" connection="connectionsnap004"/>
+      <offset>
+        <position x="-1501.444" y="-931.669" z="787.81"/>
+        <rotation yaw="0.000143661"/>
+      </offset>
+    </entry>
+    <entry index="26" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="25" connection="connectionsnap002"/>
+      <offset>
+        <position x="-1501.445" y="-931.669" z="387.81"/>
+        <rotation yaw="0.000143661"/>
+      </offset>
+    </entry>
+    <entry index="27" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="26" connection="connectionsnap002"/>
+      <offset>
+        <position x="-1501.448" y="-931.669" z="-12.19"/>
+        <rotation yaw="0.000143661"/>
+      </offset>
+    </entry>
+    <entry index="28" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+      <predecessor index="27" connection="connectionsnap002"/>
+      <offset>
+        <position x="-1501.45" y="-931.669" z="-412.19"/>
+        <rotation yaw="0.000143661"/>
+      </offset>
+    </entry>
+    <entry index="29" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="28" connection="connectionsnap002"/>
+      <offset>
+        <position x="-1501.451" y="-931.669" z="-812.19"/>
+        <rotation yaw="0.000143661"/>
+      </offset>
+    </entry>
+    <entry index="30" macro="prod_gen_refinedmetals_macro" connection="connectionsnap001">
+      <predecessor index="29" connection="connectionsnap006"/>
+      <offset>
+        <position x="-1301.453" y="-331.669" z="-1412.191"/>
+        <rotation yaw="-179.99974"/>
+      </offset>
+    </entry>
+    <entry index="31" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="27" connection="connectionsnap006"/>
+      <offset>
+        <position x="-1301.447" y="-531.669" z="187.81"/>
+        <rotation yaw="-179.99974"/>
+      </offset>
+    </entry>
+    <entry index="32" macro="prod_gen_hullparts_macro" connection="connectionsnap001">
+      <predecessor index="24" connection="connectionsnap006"/>
+      <offset>
+        <position x="-1304.207" y="-531.669" z="1535.801"/>
+        <rotation yaw="29.54401"/>
+      </offset>
+    </entry>
+    <entry index="33" macro="hab_pir_l_01_macro" connection="connectionsnap001">
+      <predecessor index="13" connection="connectionsnap004"/>
+      <offset>
+        <position x="-701.442" y="68.331" z="1787.809"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

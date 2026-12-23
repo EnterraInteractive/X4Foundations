@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1765586489" name="Solar 44" description="">
+    <entry index="1" macro="pier_arg_harbor_03_macro">
+      <offset>
+        <position x="-10.805" y="-437.506" z="2212.167"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="struct_arg_vertical_01_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap003"/>
+      <offset>
+        <position x="-10.805" y="-37.506" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="struct_arg_cross_01_macro" connection="connectionsnap005">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="-10.805" y="362.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap003">
+      <predecessor index="3" connection="connectionsnap001"/>
+      <offset>
+        <position x="-10.805" y="362.494" z="2612.167"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="3" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.805" y="-37.506" z="1612.167"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="struct_arg_vertical_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap008"/>
+      <offset>
+        <position x="-10.805" y="-837.506" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="struct_arg_cross_01_macro" connection="connectionsnap006">
+      <predecessor index="6" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.805" y="-1237.506" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="7" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="-1237.506" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="-1237.506" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.805" y="-1237.506" z="1812.167"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="10" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="-1237.506" z="1812.166"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="10" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="-1237.505" z="1812.167"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="10" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.806" y="-1237.505" z="1412.167"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="13" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="-1237.506" z="1412.166"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="13" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="-1237.505" z="1412.168"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="13" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.806" y="-1237.504" z="1012.167"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="16" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="-1237.505" z="1012.166"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="16" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="-1237.504" z="1012.169"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="16" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.807" y="-1237.504" z="612.167"/>
+      </offset>
+    </entry>
+    <entry index="20" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="19" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="-1237.504" z="612.166"/>
+      </offset>
+    </entry>
+    <entry index="21" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="19" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="-1237.504" z="612.169"/>
+      </offset>
+    </entry>
+    <entry index="22" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="19" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.807" y="-1237.504" z="212.167"/>
+      </offset>
+    </entry>
+    <entry index="23" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="22" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="-1237.504" z="212.166"/>
+      </offset>
+    </entry>
+    <entry index="24" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="22" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="-1237.504" z="212.169"/>
+      </offset>
+    </entry>
+    <entry index="25" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="22" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="-1237.504" z="-187.833"/>
+      </offset>
+    </entry>
+    <entry index="26" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="25" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="-1237.504" z="-187.834"/>
+      </offset>
+    </entry>
+    <entry index="27" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="25" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.807" y="-1237.503" z="-187.831"/>
+      </offset>
+    </entry>
+    <entry index="28" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="25" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="-1237.503" z="-587.833"/>
+      </offset>
+    </entry>
+    <entry index="29" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="28" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="-1237.503" z="-587.835"/>
+      </offset>
+    </entry>
+    <entry index="30" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="28" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.808" y="-1237.503" z="-587.83"/>
+      </offset>
+    </entry>
+    <entry index="31" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="5" connection="connectionsnap003"/>
+      <offset>
+        <position x="-10.805" y="-37.506" z="812.167"/>
+      </offset>
+    </entry>
+    <entry index="32" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="28" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="-1237.503" z="-987.833"/>
+      </offset>
+    </entry>
+    <entry index="33" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="32" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="-1237.503" z="-987.834"/>
+      </offset>
+    </entry>
+    <entry index="34" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="32" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.807" y="-1237.503" z="-987.831"/>
+      </offset>
+    </entry>
+    <entry index="35" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="32" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.809" y="-1237.503" z="-1387.833"/>
+      </offset>
+    </entry>
+    <entry index="36" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="35" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.191" y="-1237.503" z="-1387.834"/>
+      </offset>
+    </entry>
+    <entry index="37" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="35" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.808" y="-1237.502" z="-1387.831"/>
+      </offset>
+    </entry>
+    <entry index="38" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="35" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.809" y="-1237.502" z="-1787.833"/>
+      </offset>
+    </entry>
+    <entry index="39" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="38" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.191" y="-1237.502" z="-1787.835"/>
+      </offset>
+    </entry>
+    <entry index="40" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="38" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.809" y="-1237.502" z="-1787.83"/>
+      </offset>
+    </entry>
+    <entry index="41" macro="struct_arg_vertical_01_macro" connection="connectionsnap002">
+      <predecessor index="3" connection="connectionsnap006"/>
+      <offset>
+        <position x="-10.805" y="762.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="42" macro="struct_arg_cross_01_macro" connection="connectionsnap005">
+      <predecessor index="41" connection="connectionsnap001"/>
+      <offset>
+        <position x="-10.805" y="1162.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="43" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="42" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="1162.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="44" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="42" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="1162.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="45" macro="pier_arg_harbor_03_macro" connection="connectionsnap001">
+      <predecessor index="38" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.809" y="-1237.502" z="-2187.833"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="46" macro="struct_arg_vertical_01_macro" connection="connectionsnap002">
+      <predecessor index="42" connection="connectionsnap006"/>
+      <offset>
+        <position x="-10.805" y="1562.494" z="2212.167"/>
+      </offset>
+    </entry>
+    <entry index="47" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="31" connection="connectionsnap003"/>
+      <offset>
+        <position x="-10.805" y="-37.506" z="12.167"/>
+      </offset>
+    </entry>
+    <entry index="48" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="47" connection="connectionsnap003"/>
+      <offset>
+        <position x="-10.805" y="-37.506" z="-787.833"/>
+      </offset>
+    </entry>
+    <entry index="49" macro="pier_arg_harbor_03_macro" connection="connectionsnap008">
+      <predecessor index="46" connection="connectionsnap001"/>
+      <offset>
+        <position x="-10.805" y="1962.494" z="2212.167"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="50" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="42" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.805" y="1162.494" z="1812.167"/>
+      </offset>
+    </entry>
+    <entry index="51" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="50" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="1162.494" z="1812.166"/>
+      </offset>
+    </entry>
+    <entry index="52" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="50" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="1162.495" z="1812.167"/>
+      </offset>
+    </entry>
+    <entry index="53" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="50" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.806" y="1162.495" z="1412.167"/>
+      </offset>
+    </entry>
+    <entry index="54" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="53" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.195" y="1162.494" z="1412.166"/>
+      </offset>
+    </entry>
+    <entry index="55" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="53" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.805" y="1162.495" z="1412.168"/>
+      </offset>
+    </entry>
+    <entry index="56" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="53" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.806" y="1162.496" z="1012.167"/>
+      </offset>
+    </entry>
+    <entry index="57" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="56" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="1162.495" z="1012.166"/>
+      </offset>
+    </entry>
+    <entry index="58" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="56" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="1162.496" z="1012.169"/>
+      </offset>
+    </entry>
+    <entry index="59" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="56" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.807" y="1162.496" z="612.167"/>
+      </offset>
+    </entry>
+    <entry index="60" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="59" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="1162.496" z="612.166"/>
+      </offset>
+    </entry>
+    <entry index="61" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="59" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="1162.496" z="612.169"/>
+      </offset>
+    </entry>
+    <entry index="62" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="59" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.807" y="1162.496" z="212.167"/>
+      </offset>
+    </entry>
+    <entry index="63" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="62" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.193" y="1162.496" z="212.166"/>
+      </offset>
+    </entry>
+    <entry index="64" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="62" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.806" y="1162.496" z="212.169"/>
+      </offset>
+    </entry>
+    <entry index="65" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="62" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="1162.496" z="-187.833"/>
+      </offset>
+    </entry>
+    <entry index="66" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="65" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="1162.496" z="-187.834"/>
+      </offset>
+    </entry>
+    <entry index="67" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="65" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.807" y="1162.497" z="-187.831"/>
+      </offset>
+    </entry>
+    <entry index="68" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="65" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="1162.497" z="-587.833"/>
+      </offset>
+    </entry>
+    <entry index="69" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="68" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="1162.497" z="-587.835"/>
+      </offset>
+    </entry>
+    <entry index="70" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="68" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.808" y="1162.497" z="-587.83"/>
+      </offset>
+    </entry>
+    <entry index="71" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="68" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.808" y="1162.497" z="-987.833"/>
+      </offset>
+    </entry>
+    <entry index="72" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="71" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.192" y="1162.497" z="-987.835"/>
+      </offset>
+    </entry>
+    <entry index="73" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="71" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.807" y="1162.497" z="-987.831"/>
+      </offset>
+    </entry>
+    <entry index="74" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="71" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.809" y="1162.497" z="-1387.833"/>
+      </offset>
+    </entry>
+    <entry index="75" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="74" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.191" y="1162.497" z="-1387.835"/>
+      </offset>
+    </entry>
+    <entry index="76" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="74" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.808" y="1162.498" z="-1387.831"/>
+      </offset>
+    </entry>
+    <entry index="77" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="74" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.81" y="1162.498" z="-1787.833"/>
+      </offset>
+    </entry>
+    <entry index="78" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="77" connection="connectionsnap004"/>
+      <offset>
+        <position x="1389.191" y="1162.498" z="-1787.836"/>
+      </offset>
+    </entry>
+    <entry index="79" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="77" connection="connectionsnap003"/>
+      <offset>
+        <position x="-1410.809" y="1162.498" z="-1787.83"/>
+      </offset>
+    </entry>
+    <entry index="80" macro="pier_arg_harbor_03_macro" connection="connectionsnap001">
+      <predecessor index="77" connection="connectionsnap002"/>
+      <offset>
+        <position x="-10.81" y="1162.498" z="-2187.833"/>
+        <rotation yaw="-89.99995"/>
+      </offset>
+    </entry>
+    <entry index="81" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="48" connection="connectionsnap003"/>
+      <offset>
+        <position x="-10.806" y="-37.506" z="-1587.833"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

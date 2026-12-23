@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777339742" name="Basic Graphine" description="">
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-1025.048" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1225.049" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="-425.048" y="-400" z="67.939"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="374.952" y="-400" z="67.94"/>
+        <rotation yaw="-0.000153679"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap005"/>
+      <offset>
+        <position x="1174.951" y="-400" z="67.943"/>
+        <rotation yaw="-0.000215151"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="3" connection="connectionsnap004"/>
+      <offset>
+        <position x="-225.048" y="400" z="267.939"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="4" connection="connectionsnap004"/>
+      <offset>
+        <position x="574.952" y="400" z="267.94"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_gen_graphene_macro" connection="connectionsnap002">
+      <predecessor index="5" connection="connectionsnap004"/>
+      <offset>
+        <position x="1374.951" y="400" z="267.943"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="5" connection="connectionsnap005"/>
+      <offset>
+        <position x="1574.951" z="67.944"/>
+        <rotation yaw="179.99974" pitch="0.19618"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

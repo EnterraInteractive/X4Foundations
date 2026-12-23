@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<camerasettings>
+  <follow>
+    <template id="ship_arg_m_miner_solid_01">
+      <position y="30.565" z="-223.406"/>
+    </template>
+    <template id="ship_arg_s_fighter_01">
+      <position y="10.683" z="-53.426"/>
+    </template>
+  </follow>
+</camerasettings>

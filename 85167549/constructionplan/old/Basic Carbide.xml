@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777336229" name="Basic Carbide" description="">
+    <patches>
+      <patch extension="ego_dlc_terran" version="900" name="Cradle of Humanity"/>
+    </patches>
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-826.107" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1026.107" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="-226.107" y="-400" z="67.939"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="573.893" y="-400" z="67.941"/>
+        <rotation yaw="-0.000153679"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap005"/>
+      <offset>
+        <position x="1373.893" y="-400" z="67.943"/>
+        <rotation yaw="-0.000215151"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_ter_siliconcarbide_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap006"/>
+      <offset>
+        <position x="-226.109" y="600" z="867.939"/>
+        <rotation yaw="-90.00008"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="prod_ter_siliconcarbide_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap006"/>
+      <offset>
+        <position x="573.89" y="600" z="867.941"/>
+        <rotation yaw="-90.00018"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_ter_siliconcarbide_macro" connection="connectionsnap001">
+      <predecessor index="5" connection="connectionsnap006"/>
+      <offset>
+        <position x="1373.89" y="600" z="867.943"/>
+        <rotation yaw="-90.00021"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

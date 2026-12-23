@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777675097" name="Basic Shields" description="">
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-1406.19" z="659.008"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="-806.19" y="-400" z="659.009"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap003"/>
+      <offset>
+        <position x="-806.19" z="59.009"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1606.19" z="659.008"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="prod_gen_plasmaconductors_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap004"/>
+      <offset>
+        <position x="-606.193" y="600" z="1259.01"/>
+        <rotation yaw="-0.000281859"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap006"/>
+      <offset>
+        <position x="-806.19" y="800" z="59.009"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap002"/>
+      <offset>
+        <position x="-806.19" z="-340.991"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_gen_shieldcomponents_macro" connection="connectionsnap001">
+      <predecessor index="7" connection="connectionsnap006"/>
+      <offset>
+        <position x="-1089.033" y="400" z="-340.991"/>
+        <rotation yaw="135"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap005"/>
+      <offset>
+        <position x="-6.19" y="-400" z="659.01"/>
+      </offset>
+    </entry>
+    <entry index="10" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap003"/>
+      <offset>
+        <position x="-6.19" z="59.01"/>
+      </offset>
+    </entry>
+    <entry index="11" macro="prod_gen_plasmaconductors_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap004"/>
+      <offset>
+        <position x="193.808" y="600" z="1259.011"/>
+        <rotation yaw="-0.000199442"/>
+      </offset>
+    </entry>
+    <entry index="12" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="10" connection="connectionsnap006"/>
+      <offset>
+        <position x="-6.19" y="800" z="59.01"/>
+      </offset>
+    </entry>
+    <entry index="13" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="10" connection="connectionsnap002"/>
+      <offset>
+        <position x="-6.189" z="-340.99"/>
+      </offset>
+    </entry>
+    <entry index="14" macro="prod_gen_shieldcomponents_macro" connection="connectionsnap001">
+      <predecessor index="13" connection="connectionsnap006"/>
+      <offset>
+        <position x="-289.032" y="400" z="-340.99"/>
+        <rotation yaw="135"/>
+      </offset>
+    </entry>
+    <entry index="15" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="9" connection="connectionsnap005"/>
+      <offset>
+        <position x="793.81" y="-400" z="659.011"/>
+        <rotation yaw="-0.000122943"/>
+      </offset>
+    </entry>
+    <entry index="16" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="15" connection="connectionsnap003"/>
+      <offset>
+        <position x="793.811" z="59.011"/>
+        <rotation yaw="-0.000114292"/>
+      </offset>
+    </entry>
+    <entry index="17" macro="prod_gen_quantumtubes_macro" connection="connectionsnap001">
+      <predecessor index="16" connection="connectionsnap006"/>
+      <offset>
+        <position x="793.811" y="800" z="59.011"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="prod_gen_plasmaconductors_macro" connection="connectionsnap001">
+      <predecessor index="15" connection="connectionsnap004"/>
+      <offset>
+        <position x="993.808" y="600" z="1259.012"/>
+        <rotation yaw="-0.000178951"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="16" connection="connectionsnap002"/>
+      <offset>
+        <position x="793.812" z="-340.989"/>
+        <rotation yaw="-0.000105641"/>
+      </offset>
+    </entry>
+    <entry index="20" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="15" connection="connectionsnap005"/>
+      <offset>
+        <position x="1193.81" z="659.012"/>
+        <rotation yaw="179.99976"/>
+      </offset>
+    </entry>
+    <entry index="21" macro="prod_gen_shieldcomponents_macro" connection="connectionsnap001">
+      <predecessor index="19" connection="connectionsnap006"/>
+      <offset>
+        <position x="510.978" y="400" z="-343.275"/>
+        <rotation yaw="134.53691"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

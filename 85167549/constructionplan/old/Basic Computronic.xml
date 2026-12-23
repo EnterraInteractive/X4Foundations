@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1777338230" name="Basic Computronic" description="">
+    <patches>
+      <patch extension="ego_dlc_terran" version="900" name="Cradle of Humanity"/>
+    </patches>
+    <entry index="1" macro="dockarea_arg_m_station_02_hightech_macro">
+      <offset>
+        <position x="-975.711" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1175.711" z="67.938"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="1" connection="connectionsnap002"/>
+      <offset>
+        <position x="-375.711" y="-400" z="67.939"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="424.289" y="-400" z="67.941"/>
+        <rotation yaw="-0.000153679"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap005"/>
+      <offset>
+        <position x="1224.289" y="-400" z="67.943"/>
+        <rotation yaw="-0.000215151"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_ter_computronicsubstrate_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap006"/>
+      <offset>
+        <position x="-375.712" y="500" z="1067.939"/>
+        <rotation yaw="-90.00002"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="prod_ter_computronicsubstrate_macro" connection="connectionsnap001">
+      <predecessor index="4" connection="connectionsnap006"/>
+      <offset>
+        <position x="424.286" y="500" z="1067.941"/>
+        <rotation yaw="-90.00018"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="prod_ter_computronicsubstrate_macro" connection="connectionsnap001">
+      <predecessor index="5" connection="connectionsnap006"/>
+      <offset>
+        <position x="1224.284" y="500" z="1067.943"/>
+        <rotation yaw="-90.00021"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="pier_arg_harbor_04_macro" connection="con_snap_01">
+      <predecessor index="5" connection="connectionsnap005"/>
+      <offset>
+        <position x="1624.289" z="67.945"/>
+        <rotation yaw="179.99974"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

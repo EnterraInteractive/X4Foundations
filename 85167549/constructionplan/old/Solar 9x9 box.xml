@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1778432688" name="Solar 9x9 box" description="">
+    <patches>
+      <patch extension="ego_dlc_terran" version="900" name="Cradle of Humanity"/>
+    </patches>
+    <entry index="1" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="3294.588" y="3251.372" z="3160.5"/>
+        <rotation yaw="-45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="2" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="1" connection="connectionsnap004"/>
+      <offset>
+        <position x="3294.588" y="2851.372" z="3160.5"/>
+        <rotation yaw="-45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="3" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="-3287.949" y="3251.372" z="3144.166"/>
+        <rotation yaw="45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="4" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="3" connection="connectionsnap004"/>
+      <offset>
+        <position x="-3287.949" y="2851.372" z="3144.166"/>
+        <rotation yaw="45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="5" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="-3273.846" y="3251.371" z="-3127.058"/>
+        <rotation yaw="-44.99997" roll="-90.00001"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="6" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="5" connection="connectionsnap004"/>
+      <offset>
+        <position x="-3273.846" y="2851.371" z="-3127.058"/>
+        <rotation yaw="-44.99997" roll="-90.00001"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="7" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="3296.907" y="3251.372" z="-3196.064"/>
+        <rotation yaw="44.99997" roll="-89.99995"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="8" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="7" connection="connectionsnap004"/>
+      <offset>
+        <position x="3296.907" y="2851.372" z="-3196.064"/>
+        <rotation yaw="44.99997" roll="-89.99995"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="9" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="-3273.843" y="-1688.677" z="-3127.06"/>
+        <rotation yaw="-44.99997" roll="-90.00001"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="10" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="9" connection="connectionsnap004"/>
+      <offset>
+        <position x="-3273.843" y="-2088.677" z="-3127.06"/>
+        <rotation yaw="-44.99997" roll="-90.00001"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="11" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="3296.906" y="-1624.955" z="-3196.067"/>
+        <rotation yaw="44.99997" roll="-89.99995"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="12" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="11" connection="connectionsnap004"/>
+      <offset>
+        <position x="3296.906" y="-2024.955" z="-3196.067"/>
+        <rotation yaw="44.99997" roll="-89.99995"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="13" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="-3287.952" y="-1701.428" z="3144.164"/>
+        <rotation yaw="45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="14" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="13" connection="connectionsnap004"/>
+      <offset>
+        <position x="-3287.952" y="-2101.428" z="3144.163"/>
+        <rotation yaw="45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="15" macro="defence_arg_disc_01_macro">
+      <offset>
+        <position x="3294.591" y="-1762.843" z="3160.498"/>
+        <rotation yaw="-45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="16" macro="defence_arg_disc_01_macro" connection="connectionsnap003">
+      <predecessor index="15" connection="connectionsnap004"/>
+      <offset>
+        <position x="3294.591" y="-2162.843" z="3160.497"/>
+        <rotation yaw="-45" roll="-90"/>
+      </offset>
+      <upgrades>
+        <groups>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group02"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group03"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group01"/>
+          <shields macro="shield_arg_m_standard_02_mk2_macro" group="group04"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group05"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group06"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group07"/>
+          <shields macro="shield_arg_l_standard_01_mk2_macro" group="group08"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group02" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group03" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group01" exact="2"/>
+          <turrets macro="turret_arg_m_flak_02_mk1_macro" group="group04" exact="2"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group05" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group06" exact="4"/>
+          <turrets macro="turret_arg_l_beam_01_mk1_macro" group="group07" exact="4"/>
+          <turrets macro="turret_arg_l_plasma_01_mk1_macro" group="group08" exact="4"/>
+        </groups>
+      </upgrades>
+    </entry>
+    <entry index="17" macro="defence_arg_claim_01_macro">
+      <offset>
+        <position x="-47.324" y="-2976.195" z="137.402"/>
+      </offset>
+    </entry>
+    <entry index="18" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="17" connection="connectionsnap001"/>
+      <offset>
+        <position x="-47.324" y="-3376.195" z="-1262.598"/>
+      </offset>
+    </entry>
+    <entry index="19" macro="storage_tel_l_container_01_macro" connection="connectionsnap006">
+      <predecessor index="18" connection="connectionsnap003"/>
+      <offset>
+        <position x="-47.324" y="-3376.195" z="-2062.598"/>
+      </offset>
+    </entry>
+    <entry index="20" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap002">
+      <predecessor index="18" connection="connectionsnap001"/>
+      <offset>
+        <position x="-647.324" y="-2976.195" z="-1262.598"/>
+        <rotation yaw="0.000100859"/>
+      </offset>
+    </entry>
+    <entry index="21" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap001">
+      <predecessor index="18" connection="connectionsnap005"/>
+      <offset>
+        <position x="552.676" y="-2976.195" z="-1262.598"/>
+      </offset>
+    </entry>
+    <entry index="22" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="17" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="137.402"/>
+      </offset>
+    </entry>
+    <entry index="23" macro="struct_arg_cross_01_macro" connection="connectionsnap004">
+      <predecessor index="22" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="137.401"/>
+      </offset>
+    </entry>
+    <entry index="24" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="23" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-262.599"/>
+      </offset>
+    </entry>
+    <entry index="25" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="24" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-262.599"/>
+      </offset>
+    </entry>
+    <entry index="26" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="24" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-662.599"/>
+      </offset>
+    </entry>
+    <entry index="27" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="26" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-1062.599"/>
+      </offset>
+    </entry>
+    <entry index="28" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="27" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-1062.599"/>
+      </offset>
+    </entry>
+    <entry index="29" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="27" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-1462.599"/>
+      </offset>
+    </entry>
+    <entry index="30" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="29" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-1862.599"/>
+      </offset>
+    </entry>
+    <entry index="31" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="30" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-1862.599"/>
+      </offset>
+    </entry>
+    <entry index="32" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="30" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-2262.598"/>
+      </offset>
+    </entry>
+    <entry index="33" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="32" connection="connectionsnap002"/>
+      <offset>
+        <position x="-3647.324" y="-2976.195" z="-2662.598"/>
+      </offset>
+    </entry>
+    <entry index="34" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="33" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-2662.599"/>
+      </offset>
+    </entry>
+    <entry index="35" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="26" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-662.599"/>
+      </offset>
+    </entry>
+    <entry index="36" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="29" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-1462.599"/>
+      </offset>
+    </entry>
+    <entry index="37" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="32" connection="connectionsnap004"/>
+      <offset>
+        <position x="-2247.324" y="-2976.195" z="-2262.599"/>
+      </offset>
+    </entry>
+    <entry index="38" macro="prod_gen_energycells_macro" connection="connectionsnap002">
+      <predecessor index="17" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.676" y="-2976.195" z="137.402"/>
+      </offset>
+    </entry>
+    <entry index="39" macro="struct_arg_cross_01_macro" connection="connectionsnap003">
+      <predecessor index="38" connection="connectionsnap001"/>
+      <offset>
+        <position x="3552.676" y="-2976.195" z="137.401"/>
+      </offset>
+    </entry>
+    <entry index="40" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="39" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.676" y="-2976.195" z="-262.599"/>
+      </offset>
+    </entry>
+    <entry index="41" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="40" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.676" y="-2976.195" z="-262.598"/>
+      </offset>
+    </entry>
+    <entry index="42" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="40" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.676" y="-2976.195" z="-662.599"/>
+      </offset>
+    </entry>
+    <entry index="43" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="42" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.676" y="-2976.195" z="-662.598"/>
+      </offset>
+    </entry>
+    <entry index="44" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="42" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.675" y="-2976.195" z="-1062.599"/>
+      </offset>
+    </entry>
+    <entry index="45" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="44" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.675" y="-2976.195" z="-1062.598"/>
+      </offset>
+    </entry>
+    <entry index="46" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="44" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.675" y="-2976.195" z="-1462.599"/>
+      </offset>
+    </entry>
+    <entry index="47" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="46" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.674" y="-2976.195" z="-1462.598"/>
+      </offset>
+    </entry>
+    <entry index="48" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="46" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.674" y="-2976.195" z="-1862.599"/>
+      </offset>
+    </entry>
+    <entry index="49" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="48" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.674" y="-2976.195" z="-1862.598"/>
+      </offset>
+    </entry>
+    <entry index="50" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="48" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.674" y="-2976.195" z="-2262.599"/>
+      </offset>
+    </entry>
+    <entry index="51" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="50" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.673" y="-2976.195" z="-2262.597"/>
+      </offset>
+    </entry>
+    <entry index="52" macro="struct_arg_cross_01_macro" connection="connectionsnap001">
+      <predecessor index="50" connection="connectionsnap002"/>
+      <offset>
+        <position x="3552.673" y="-2976.195" z="-2662.599"/>
+      </offset>
+    </entry>
+    <entry index="53" macro="prod_gen_energycells_macro" connection="connectionsnap001">
+      <predecessor index="52" connection="connectionsnap003"/>
+      <offset>
+        <position x="2152.673" y="-2976.195" z="-2662.597"/>
+      </offset>
+    </entry>
+    <entry index="54" macro="pier_ter_harbor_04_macro">
+      <offset>
+        <position x="29.297" y="-1858.333" z="77.713"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

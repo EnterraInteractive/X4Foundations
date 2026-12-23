@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1768036518" name="Basic Recycle" description="">
+    <patches>
+      <patch extension="ego_dlc_pirate" version="900" name="Tides of Avarice"/>
+    </patches>
+    <entry index="1" macro="pier_arg_harbor_03_macro">
+      <offset>
+        <position x="-1.802" y="936.596" z="2650.674"/>
+        <rotation yaw="90.00001"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap004">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="-1.802" y="936.596" z="2250.674"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_container_01_macro" connection="connectionsnap005">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="-601.802" y="536.596" z="2250.674"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_solid_01_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap002"/>
+      <offset>
+        <position x="598.198" y="536.596" z="2250.675"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="proc_gen_scrapworks_macro" connection="connectionsnap002">
+      <predecessor index="3" connection="connectionsnap003"/>
+      <offset>
+        <position x="-601.803" y="936.597" z="250.674"/>
+        <rotation yaw="-179.99989"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="prod_gen_scrap_recycler_macro" connection="connectionsnap_02">
+      <predecessor index="5" connection="connectionsnap001"/>
+      <offset>
+        <position x="-601.805" y="936.598" z="-1749.326"/>
+      </offset>
+    </entry>
+    <entry index="7" macro="hab_pir_l_01_macro" connection="connectionsnap002">
+      <predecessor index="1" connection="connectionsnap008"/>
+      <offset>
+        <position x="-1.802" y="-63.404" z="2650.674"/>
+      </offset>
+    </entry>
+    <entry index="8" macro="proc_gen_scrapworks_macro" connection="connectionsnap002">
+      <predecessor index="4" connection="connectionsnap003"/>
+      <offset>
+        <position x="598.201" y="936.596" z="250.675"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+    <entry index="9" macro="prod_gen_scrap_recycler_macro" connection="connectionsnap_02">
+      <predecessor index="8" connection="connectionsnap001"/>
+      <offset>
+        <position x="598.203" y="936.596" z="-1749.326"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>

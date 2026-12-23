@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan id="player_1767746537" name="Mid Factory Base" description="">
+    <entry index="1" macro="pier_arg_harbor_03_macro">
+      <offset>
+        <position x="426.38" y="16.823" z="1218.448"/>
+        <rotation yaw="90.00004"/>
+      </offset>
+    </entry>
+    <entry index="2" macro="dockarea_arg_m_station_02_hightech_macro" connection="connectionsnap004">
+      <predecessor index="1" connection="connectionsnap001"/>
+      <offset>
+        <position x="426.38" y="16.823" z="818.448"/>
+        <rotation yaw="-0.000109283"/>
+      </offset>
+    </entry>
+    <entry index="3" macro="storage_tel_l_container_01_macro" connection="connectionsnap001">
+      <predecessor index="2" connection="connectionsnap001"/>
+      <offset>
+        <position x="-173.62" y="-383.177" z="818.446"/>
+        <rotation yaw="179.99976"/>
+      </offset>
+    </entry>
+    <entry index="4" macro="storage_tel_l_container_01_macro" connection="connectionsnap005">
+      <predecessor index="2" connection="connectionsnap002"/>
+      <offset>
+        <position x="1026.38" y="-383.177" z="818.449"/>
+        <rotation yaw="179.99976"/>
+      </offset>
+    </entry>
+    <entry index="5" macro="storage_tel_l_solid_01_macro" connection="connectionsnap005">
+      <predecessor index="4" connection="connectionsnap001"/>
+      <offset>
+        <position x="1826.38" y="-383.177" z="818.45"/>
+        <rotation yaw="179.99989"/>
+      </offset>
+    </entry>
+    <entry index="6" macro="storage_tel_l_liquid_01_macro" connection="connectionsnap001">
+      <predecessor index="3" connection="connectionsnap005"/>
+      <offset>
+        <position x="-973.62" y="-383.177" z="818.444"/>
+        <rotation yaw="179.99976"/>
+      </offset>
+    </entry>
+  </plan>
+</plans>
